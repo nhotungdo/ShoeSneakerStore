@@ -34,6 +34,9 @@ public class AddAccountControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         request.setCharacterEncoding("UTF-8");
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
         String user = request.getParameter("user");
         String pass = request.getParameter("pass");
         String isSell = request.getParameter("isSell");

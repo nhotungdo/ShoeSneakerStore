@@ -283,7 +283,7 @@
                                 <tbody>
                                     <tr>
                                         <th scope="row" class="w-150 dark-grey-text h6">Dimensions</th>
-                                        <td><em>50 × 60 cm</em></td>
+                                        <td><em>50 Ã— 60 cm</em></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -320,7 +320,7 @@
                                                         <strong>${a.user } </strong>
                                                     </c:if>
                                                 </c:forEach>
-                                                <span>– </span><span>${r.dateReview }</span>
+                                                <span>â€“ </span><span>${r.dateReview }</span>
                                             </p>
                                         </div>
                                         <p class="mb-0">${r.contentReview }</p>
@@ -404,7 +404,7 @@
         <script>
             window.addEventListener("load", function loadAmountCart() {
                 $.ajax({
-                    url: "/ShoeSneakerStore/loadAllAmountCart",
+                    url: "${pageContext.request.contextPath}/loadAllAmountCart",
                     type: "get", //send it through get method
                     data: {
 
@@ -418,7 +418,7 @@
             function addReview(pID) {
                 var cntReview = document.getElementById("form76").value;
                 $.ajax({
-                    url: "/ShoeSneakerStore/addReview",
+                    url: "${pageContext.request.contextPath}/addReview",
                     type: "get", //send it through get method
                     data: {
                         productID: pID,
@@ -436,7 +436,7 @@
         </script>
         <!-- SCRIPTS -->
         <!-- JQuery -->
-        <script src="../../../js/jquery-3.4.1.min.js"></script>
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
         <!-- Bootstrap tooltips -->
         <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/popper.min.js"></script>
         <!-- Bootstrap core JavaScript -->

@@ -2,25 +2,28 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package control;
 
 import dao.DAO;
+import entity.Account;
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.sql.SQLException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
+ * Xóa một tài khoản cùng toàn bộ dữ liệu liên quan. Toàn bộ việc xóa nằm trong
+ * một transaction ở DAO, nên chỉ báo thành công khi mọi bước đã commit.
  *
  * @author MY PC
  */
-@WebServlet(name="DeleteAccountControl", urlPatterns={"/deleteAccount"})
+@WebServlet(name = "DeleteAccountControl", urlPatterns = {"/deleteAccount"})
 public class DeleteAccountControl extends HttpServlet {
-   
+
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
      * methods.
@@ -32,19 +35,45 @@ public class DeleteAccountControl extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        String id = request.getParameter("id");
-        System.out.println("id: "+id);
-        DAO dao = new DAO();
-        
-        dao.deleteCartByAccountID(Integer.parseInt(id));
-        dao.deleteProductBySellID(id);
-        dao.deleteReviewByAccountID(id);
-        dao.deleteInvoiceByAccountId(id);
-        dao.deleteTongChiTieuBanHangByUserID(id);
-        dao.deleteAccount(id);
-        
-        request.setAttribute("mess", "Account Deleted!");
+        Account acc = RoleCheck.requireAdmin(request, response);
+        if (acc == null) {
+            return;
+        }
+
+        int targetID;
+        try {
+            targetID = Integer.parseInt(request.getParameter("id"));
+        } catch (NumberFormatException ex) {
+            showError(request, response, "ID tài khoản không hợp lệ!");
+            return;
+        }
+
+        if (targetID == acc.getId()) {
+            showError(request, response, "Không thể xóa tài khoản đang đăng nhập!");
+            return;
+        }
+
+        try {
+            new DAO().deleteAccountWithData(targetID);
+        } catch (SQLException ex) {
+            log("Xoa tai khoan " + targetID + " that bai", ex);
+            showError(request, response, "Xóa tài khoản thất bại, dữ liệu được giữ nguyên. "
+                    + "Vui lòng kiểm tra ràng buộc dữ liệu rồi thử lại.");
+            return;
+        }
+
+        showMessage(request, response, "Đã xóa tài khoản!");
+    }
+
+    private void showError(HttpServletRequest request, HttpServletResponse response, String message)
+            throws ServletException, IOException {
+        request.setAttribute("error", message);
+        request.getRequestDispatcher("managerAccount").forward(request, response);
+    }
+
+    private void showMessage(HttpServletRequest request, HttpServletResponse response, String message)
+            throws ServletException, IOException {
+        request.setAttribute("mess", message);
         request.getRequestDispatcher("managerAccount").forward(request, response);
     }
 

@@ -35,7 +35,10 @@ public class DoanhThuTheoThuControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         request.setCharacterEncoding("UTF-8");
-      
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
+
         DAO dao = new DAO();
         double totalMoney1 = dao.totalMoneyDay(1);
         double totalMoney2 = dao.totalMoneyDay(2);

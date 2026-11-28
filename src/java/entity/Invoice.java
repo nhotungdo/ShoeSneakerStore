@@ -8,6 +8,10 @@ public class Invoice {
     private int accountID;
     private double total;
     Date date;
+    private String receiverName;
+    private String receiverPhone;
+    private String receiverEmail;
+    private String shippingAddress;
 
     public Invoice() {
     }
@@ -49,6 +53,38 @@ public class Invoice {
 
     public void setDate(Date date) {
         this.date = date;
+    }
+
+    public String getReceiverName() {
+        return receiverName;
+    }
+
+    public void setReceiverName(String receiverName) {
+        this.receiverName = receiverName;
+    }
+
+    public String getReceiverPhone() {
+        return receiverPhone;
+    }
+
+    public void setReceiverPhone(String receiverPhone) {
+        this.receiverPhone = receiverPhone;
+    }
+
+    public String getReceiverEmail() {
+        return receiverEmail;
+    }
+
+    public void setReceiverEmail(String receiverEmail) {
+        this.receiverEmail = receiverEmail;
+    }
+
+    public String getShippingAddress() {
+        return shippingAddress;
+    }
+
+    public void setShippingAddress(String shippingAddress) {
+        this.shippingAddress = shippingAddress;
     }
 
     @Override

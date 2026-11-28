@@ -1,4 +1,4 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+﻿<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
 <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
@@ -229,7 +229,7 @@
                                 <div class="auth-form-outer">
                                     <h2 class="auth-form-title">Sign Up</h2>
                                     <form class="login-form" action="signup" method="post">
-                                        <input name="user" type="text" class="auth-form-input" placeholder="Username" required autofocus>
+                                        <input name="user" value="${signupUser}" type="text" class="auth-form-input" placeholder="Username" required autofocus>
                                         <input name="pass" type="password" class="auth-form-input" placeholder="Password" required>
                                         <input name="repass" type="password" class="auth-form-input" placeholder="Repeat Password" required>
                                         <input name="email" type="email" class="auth-form-input" placeholder="Email" required>
@@ -255,8 +255,9 @@
 
                     function toggleSignUp(e) {
                         e.preventDefault();
-                        $('#logreg-forms .form-signin').toggle(); // display:block or none
-                        $('#logreg-forms .form-signup').toggle(); // display:block or none
+                        $('#logreg-forms > .auth-wrapper > .auth-container > .auth-action-left').toggle();
+                        $('#logreg-forms > .auth-wrapper > .auth-container > .auth-action-right').toggle();
+                        $('#signup-form').toggle();
                     }
 
                     $(() => {
@@ -269,7 +270,7 @@
 
                     window.addEventListener("load", function loadAmountCart() {
                         $.ajax({
-                            url: "/ShoeSneakerStore/loadAllAmountCart",
+                            url: "${pageContext.request.contextPath}/loadAllAmountCart",
                             type: "get", //send it through get method
                             data: {
 
@@ -280,5 +281,12 @@
                         });
                     }, false);
                 </script>
+                <c:if test="${showSignup}">
+                    <script>
+                        $(function () {
+                            $('#btn-signup').trigger('click');
+                        });
+                    </script>
+                </c:if>
                 </body>
                 </html>

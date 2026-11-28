@@ -33,6 +33,9 @@ public class DeleteSupplierControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
         String idSupplier = request.getParameter("id");
         DAO dao = new DAO();
         dao.deleteSupplier(idSupplier);

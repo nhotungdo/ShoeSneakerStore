@@ -36,6 +36,10 @@ public class AddControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         request.setCharacterEncoding("UTF-8");
+        Account account = RoleCheck.requireSeller(request, response);
+        if (account == null) {
+            return;
+        }
         String pname = request.getParameter("name");
         String pimage = request.getParameter("image");
         
@@ -50,9 +54,7 @@ public class AddControl extends HttpServlet {
         String ptitle = request.getParameter("title");
         String pdescription = request.getParameter("description");
         String pcategory = request.getParameter("category");
-        HttpSession session = request.getSession();
-        Account a = (Account) session.getAttribute("acc");
-        int sid = a.getId();
+        int sid = account.getId();
         
         
         DAO dao = new DAO();

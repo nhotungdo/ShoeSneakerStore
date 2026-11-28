@@ -120,13 +120,16 @@
 
                                 <div class="p-4">
                                     <ul class="list-unstyled mb-4" id="contentTotalMoney">
-                                        <!-- <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Tổng tiền hàng</strong><strong>100 $</strong></li>
-                                 <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Phí vận chuyển</strong><strong>Free ship</strong></li>
-                                     <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">VAT</strong><strong>10 $</strong></li>
-                                      <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Tổng thanh toán</strong>
-                                     <h5 class="font-weight-bold">110 $</h5>
-                                    </li> -->
-                                    </ul><a href="order" class="btn btn-dark rounded-pill py-2 btn-block text-white">Checkout</a>
+                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Tổng tiền hàng</strong><strong>${totalMoney} $</strong></li>
+                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Phí vận chuyển</strong><strong>Free ship</strong></li>
+                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">VAT (10%)</strong><strong>${String.format("%.2f", totalMoney * 0.1)} $</strong></li>
+                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Tổng thanh toán</strong>
+                                            <h5 class="font-weight-bold">${totalMoneyVAT} $</h5>
+                                        </li>
+                                    </ul><form action="order" method="post">
+                                        <input type="hidden" name="action" value="checkout"/>
+                                        <button type="submit" class="btn btn-dark rounded-pill py-2 btn-block text-white">Checkout</button>
+                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -142,7 +145,7 @@
         <script>
         function loadTotalMoney() {
             $.ajax({
-                url: "/ShoeSneakerStore/totalMoneyCart",
+                url: "${pageContext.request.contextPath}/totalMoneyCart",
                 type: "get", //send it through get method
                 data: {
 
@@ -155,7 +158,7 @@
 
         window.addEventListener("load", function loadAmountCart() {
             $.ajax({
-                url: "/ShoeSneakerStore/loadAllAmountCart",
+                url: "${pageContext.request.contextPath}/loadAllAmountCart",
                 type: "get", //send it through get method
                 data: {
 
@@ -168,5 +171,4 @@
         </script>
     </body>
 
-</html>
 </html>

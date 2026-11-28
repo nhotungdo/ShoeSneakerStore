@@ -40,18 +40,13 @@ public class XuatExcelAccountControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
 
         DAO dao = new DAO();
         List<Account> list = dao.getAllAccount();
 
-        int maximum = 2147483647;
-        int minimum = 1;
-
-        Random rn = new Random();
-        int range = maximum - minimum + 1;
-        int randomNum = rn.nextInt(range) + minimum;
-
-        FileOutputStream file = new FileOutputStream("C:\\ExcelShoeSneaker\\" + "tai-khoan-" + Integer.toString(randomNum) + ".xlsx");
         XSSFWorkbook workbook = new XSSFWorkbook();
         XSSFSheet workSheet = workbook.createSheet("1");
         XSSFRow row;
@@ -90,12 +85,10 @@ public class XuatExcelAccountControl extends HttpServlet {
             cell4.setCellValue(acc.getEmail());
         }
 
-        workbook.write(file);
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=\"danh-sach-tai-khoan.xlsx\"");
+        workbook.write(response.getOutputStream());
         workbook.close();
-        file.close();
-
-        request.setAttribute("mess", "Đã xuất file Excel thành công!");
-        request.getRequestDispatcher("managerAccount").forward(request, response);
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

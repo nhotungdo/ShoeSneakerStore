@@ -37,7 +37,7 @@ public class CheckLoginControl extends HttpServlet {
 
         try (PrintWriter out = response.getWriter()) {
             if (session != null) {
-                Account account = (Account) session.getAttribute("username");
+                Account account = (Account) session.getAttribute("acc");
                 if (account != null) {
                     out.print("true"); // User is logged in
                 } else {

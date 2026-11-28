@@ -6,126 +6,102 @@ package control;
 
 import dao.DAO;
 import entity.Account;
-import entity.Cart;
-import entity.Email;
-import entity.EmailUtils;
-import entity.Product;
-import entity.QuantitySold;
-import entity.TotalSalesSpending;
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.sql.SQLException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.util.List;
 
 /**
+ * Luồng đặt hàng:
+ * - GET /order: chỉ hiển thị form thông tin giao hàng, không ghi dữ liệu.
+ * - POST /order với action=checkout (nút Checkout ở Cart.jsp): hiển thị form.
+ * - POST /order kèm thông tin giao hàng: tạo hóa đơn + cập nhật doanh thu + xóa giỏ
+ *   trong cùng một transaction.
  *
  * @author MY PC
  */
 @WebServlet(name = "OrderControl", urlPatterns = {"/order"})
 public class OrderControl extends HttpServlet {
 
-    /**
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
-     */
     @Override
-
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession();
-        Account a = (Account) session.getAttribute("acc");
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        Account a = getLoggedAccount(request);
         if (a == null) {
             response.sendRedirect("login");
             return;
         }
-        int accountID = a.getId();
-        DAO dao = new DAO();
-        List<Cart> list = dao.getCartByAccountID(accountID);
-        List<Product> list2 = dao.getAllProduct();
-        double totalMoney = 0;
-        for (Cart c : list) {
-            for (Product p : list2) {
-                if (c.getProductID() == p.getId()) {
-                    totalMoney = totalMoney + (p.getPrice() * c.getAmount());
-                }
+        showOrderForm(request, response, a);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
+
+        Account a = getLoggedAccount(request);
+        if (a == null) {
+            response.sendRedirect("login");
+            return;
+        }
+
+        // Nút "Checkout" ở Cart.jsp chỉ mở form, chưa tạo hóa đơn
+        if ("checkout".equals(request.getParameter("action"))) {
+            showOrderForm(request, response, a);
+            return;
+        }
+
+        String name = trim(request.getParameter("name"));
+        String phone = trim(request.getParameter("phoneNumber"));
+        String email = trim(request.getParameter("email"));
+        String address = trim(request.getParameter("deliveryAddress"));
+
+        if (name.isEmpty() || phone.isEmpty() || email.isEmpty() || address.isEmpty()) {
+            request.setAttribute("error", "Vui lòng nhập đầy đủ họ tên, số điện thoại, email và địa chỉ giao hàng.");
+            request.getRequestDispatcher("Order.jsp").forward(request, response);
+            return;
+        }
+
+        try {
+            int maHD = new DAO().placeOrder(a.getId(), name, phone, email, address);
+            if (maHD < 0) {
+                request.setAttribute("error", "Giỏ hàng của bạn đang trống.");
+                request.getRequestDispatcher("Order.jsp").forward(request, response);
+                return;
             }
+            // Chuyển hướng sau POST để refresh không tạo lại hóa đơn
+            response.sendRedirect("invoiceDetail");
+        } catch (SQLException ex) {
+            log("Dat hang that bai cho account " + a.getId(), ex);
+            request.setAttribute("error", "Đặt hàng thất bại, vui lòng thử lại sau.");
+            request.getRequestDispatcher("Order.jsp").forward(request, response);
         }
-        double totalMoneyVAT = totalMoney + totalMoney * 0.1;
+    }
 
-        double tongTienBanHangThem = 0;
-        int sell_ID;
-        for (Cart c : list) {
-            for (Product p : list2) {
-                if (c.getProductID() == p.getId()) {
-                    tongTienBanHangThem = 0;
-                    sell_ID = dao.getSellIDByProductID(p.getId());
-                    tongTienBanHangThem = tongTienBanHangThem + (p.getPrice() * c.getAmount());
-                    TotalSalesSpending t2 = dao.checkTongChiTieuBanHangExist(sell_ID);
-                    if (t2 == null) {
-                        dao.insertTongChiTieuBanHang(sell_ID, 0, tongTienBanHangThem);
-                    } else {
-                        dao.editTongBanHang(sell_ID, tongTienBanHangThem);
-                    }
-                }
-            }
+    private Account getLoggedAccount(HttpServletRequest request) {
+        HttpSession session = request.getSession();
+        return (Account) session.getAttribute("acc");
+    }
+
+    private void showOrderForm(HttpServletRequest request, HttpServletResponse response, Account a)
+            throws ServletException, IOException {
+        if (new DAO().getCartByAccountID(a.getId()).isEmpty()) {
+            request.setAttribute("error", "Giỏ hàng của bạn đang trống.");
         }
-
-        for (Cart c : list) {
-            for (Product p : list2) {
-                if (c.getProductID() == p.getId()) {
-                    QuantitySold s = dao.checkSoLuongDaBanExist(p.getId());
-                    if (s == null) {
-                        dao.insertSoLuongDaBan(p.getId(), c.getAmount());
-                    } else {
-                        dao.editSoLuongDaBan(p.getId(), c.getAmount());
-                    }
-                }
-            }
-        }
-
-        dao.insertInvoice(accountID, totalMoneyVAT);
-        TotalSalesSpending t = dao.checkTongChiTieuBanHangExist(accountID);
-        if (t == null) {
-            dao.insertTongChiTieuBanHang(accountID, totalMoneyVAT, 0);
-        } else {
-            dao.editTongChiTieu(accountID, totalMoneyVAT);
-        }
-
         request.getRequestDispatcher("Order.jsp").forward(request, response);
     }
 
-    /**
-     *
-     * @param request
-     * @param response
-     * @throws ServletException
-     * @throws IOException
-     */
+    private String trim(String value) {
+        return value == null ? "" : value.trim();
+    }
+
     @Override
-
-    /**
-     * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
-     * response)
-     */
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        // TODO Auto-generated method stub
-        try {
-            
-            
-        } catch (Exception e) {
-            
-            
-        }
-        }
-        
-        
-        
-
+    public String getServletInfo() {
+        return "Xu ly dat hang";
+    }
 }

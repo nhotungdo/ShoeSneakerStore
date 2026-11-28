@@ -37,6 +37,9 @@ public class LoadControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
+        if (RoleCheck.requireSeller(request, response) == null) {
+            return;
+        }
         String id = request.getParameter("pid");
         DAO dao = new DAO();
         Product p = dao.getProductByID(id);

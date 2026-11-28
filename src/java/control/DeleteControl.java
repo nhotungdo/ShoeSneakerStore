@@ -2,12 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package control;
 
 import dao.DAO;
 import java.io.IOException;
-import java.io.PrintWriter;
+import java.sql.SQLException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,12 +14,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
+ * Xóa một sản phẩm cùng dữ liệu liên quan (số lượng đã bán, đánh giá, giỏ hàng).
+ * Việc xóa nằm trong một transaction ở DAO nên chỉ báo thành công khi đã commit.
  *
  * @author MY PC
  */
-@WebServlet(name="DeleteControl", urlPatterns={"/delete"})
+@WebServlet(name = "DeleteControl", urlPatterns = {"/delete"})
 public class DeleteControl extends HttpServlet {
-      /**
+
+    /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
      * methods.
      *
@@ -31,14 +33,39 @@ public class DeleteControl extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        String pid = request.getParameter("pid");
-        DAO dao = new DAO();
-        dao.deleteCartByProductID(pid);
-        dao.deleteReviewByProductID(pid);
-        dao.deleteSoLuongDaBanByProductID(pid);
-        dao.deleteProduct(pid);
-        request.setAttribute("mess", "Deleted!");
+        if (RoleCheck.requireSeller(request, response) == null) {
+            return;
+        }
+
+        int productID;
+        try {
+            productID = Integer.parseInt(request.getParameter("pid"));
+        } catch (NumberFormatException ex) {
+            showError(request, response, "ID sản phẩm không hợp lệ!");
+            return;
+        }
+
+        try {
+            new DAO().deleteProductWithData(productID);
+        } catch (SQLException ex) {
+            log("Xoa san pham " + productID + " that bai", ex);
+            showError(request, response, "Xóa sản phẩm thất bại, dữ liệu được giữ nguyên. "
+                    + "Vui lòng kiểm tra ràng buộc dữ liệu rồi thử lại.");
+            return;
+        }
+
+        showMessage(request, response, "Đã xóa sản phẩm!");
+    }
+
+    private void showError(HttpServletRequest request, HttpServletResponse response, String message)
+            throws ServletException, IOException {
+        request.setAttribute("error", message);
+        request.getRequestDispatcher("manager").forward(request, response);
+    }
+
+    private void showMessage(HttpServletRequest request, HttpServletResponse response, String message)
+            throws ServletException, IOException {
+        request.setAttribute("mess", message);
         request.getRequestDispatcher("manager").forward(request, response);
     }
 

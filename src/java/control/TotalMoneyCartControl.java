@@ -41,6 +41,11 @@ public class TotalMoneyCartControl extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         HttpSession session = request.getSession();
         Account a = (Account) session.getAttribute("acc");
+        if (a == null) {
+            PrintWriter out = response.getWriter();
+            out.println(0);
+            return;
+        }
         int accountID = a.getId();
         DAO dao = new DAO();
         List<Cart> list = dao.getCartByAccountID(accountID);
@@ -55,8 +60,7 @@ public class TotalMoneyCartControl extends HttpServlet {
         	}
         }
         
-        double totalMoneyVAT=totalMoney*0.9;
-        totalMoneyVAT = Math.round(totalMoneyVAT);
+        double totalMoneyVAT = totalMoney + totalMoney * 0.1;
         
         	
         PrintWriter out = response.getWriter();

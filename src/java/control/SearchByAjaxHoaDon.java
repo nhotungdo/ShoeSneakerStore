@@ -36,7 +36,13 @@ public class SearchByAjaxHoaDon extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         request.setCharacterEncoding("UTF-8");
-        String date = request.getParameter("date");
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
+        String date = request.getParameter("ngayXuat");
+        if (date == null || date.isEmpty()) {
+            date = request.getParameter("date");
+        }
         DAO dao = new DAO();
         List<Invoice> listInvoiceByDate = dao.searchByNgayXuat(date);
         List<Account> listAllAccount = dao.getAllAccount();
@@ -52,6 +58,7 @@ public class SearchByAjaxHoaDon extends HttpServlet {
         			+ "                  <td>"+a.getUser()+"</td>\r\n"
         			+ "                  <td>"+total+"</td>\r\n"
         			+ "                  <td>"+o.getDate()+"</td> \r\n"
+        			+ "                  <td><button type=\"button\" class=\"btn btn-outline-primary btn-sm\" onclick=\"viewDetail("+o.getMaHD()+")\"><i class=\"fas fa-eye mr-1\"></i> Xem chi tiết</button></td> \r\n"
         			+ "                </tr>");
         		}
         		}

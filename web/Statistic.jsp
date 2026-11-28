@@ -1,4 +1,4 @@
-<%-- 
+﻿<%-- 
     Document   : Statistic
     Created on : Mar 18, 2025, 10:05:57 PM
     Author     : MY PC
@@ -225,7 +225,7 @@
             });
             function loadAmountCart() {
                 $.ajax({
-                    url: "/ShoeSneakerStore/loadAllAmountCart",
+                    url: "${pageContext.request.contextPath}/loadAllAmountCart",
                     type: "get", //send it through get method
                     data: {
 
@@ -241,7 +241,7 @@
             new Chart(document.getElementById("horizontalBar"), {
                 "type": "horizontalBar",
                 "data": {
-                    "labels": ["Tháng 12", "Tháng 11", "Tháng 10", "Tháng 9", "Tháng 8", "Tháng 7", "Tháng 6", "Tháng 5", "Tháng 4", "Tháng 3", "Tháng 2", "Tháng 1"],
+                    "labels": ["ThÃ¡ng 12", "ThÃ¡ng 11", "ThÃ¡ng 10", "ThÃ¡ng 9", "ThÃ¡ng 8", "ThÃ¡ng 7", "ThÃ¡ng 6", "ThÃ¡ng 5", "ThÃ¡ng 4", "ThÃ¡ng 3", "ThÃ¡ng 2", "ThÃ¡ng 1"],
                     "datasets": [{
                             "label": "Doanh thu $",
                             "data": [${totalMoneyMonth12}, ${totalMoneyMonth11}, ${totalMoneyMonth10}, ${totalMoneyMonth9}, ${totalMoneyMonth8}, ${totalMoneyMonth7}, ${totalMoneyMonth6}, ${totalMoneyMonth5}, ${totalMoneyMonth4}, ${totalMoneyMonth3}, ${totalMoneyMonth2}, ${totalMoneyMonth1}],

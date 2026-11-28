@@ -1,4 +1,4 @@
-<%-- 
+﻿<%-- 
     Document   : Order
     Created on : Mar 18, 2025, 10:36:45 PM
     Author     : MY PC
@@ -78,7 +78,7 @@
 
             window.addEventListener("load", function loadAmountCart() {
                 $.ajax({
-                    url: "/ShoeSneakerStore/loadAllAmountCart",
+                    url: "${pageContext.request.contextPath}/loadAllAmountCart",
                     type: "get", //send it through get method
                     data: {
 

@@ -36,9 +36,9 @@ public class ManagerAccountControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        HttpSession session = request.getSession();
-        Account a = (Account) session.getAttribute("acc");
-        int id = a.getId();
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
         DAO dao = new DAO();
 
         List<Account> list = dao.getAllAccount();

@@ -1,4 +1,4 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+﻿<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
@@ -345,17 +345,17 @@
                                         });
                                         function load(cateid) {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/categoryShop", // URL để xử lý yêu cầu
+                                                url: "${pageContext.request.contextPath}/categoryShop", // URL Ä‘á»ƒ xá»­ lÃ½ yÃªu cáº§u
                                                 type: "get",
                                                 data: {
-                                                    cid: cateid // Truyền ID của danh mục
+                                                    cid: cateid // Truyá»n ID cá»§a danh má»¥c
                                                 },
                                                 success: function (responseData) {
-                                                    // Cập nhật nội dung của phần tử có id="content" với dữ liệu trả về
+                                                    // Cáº­p nháº­t ná»™i dung cá»§a pháº§n tá»­ cÃ³ id="content" vá»›i dá»¯ liá»‡u tráº£ vá»
                                                     document.getElementById("content").innerHTML = responseData;
                                                 },
                                                 error: function (xhr) {
-                                                    // Xử lý lỗi nếu có
+                                                    // Xá»­ lÃ½ lá»—i náº¿u cÃ³
                                                     console.error("Error loading products: ", xhr);
                                                 }
                                             });
@@ -363,7 +363,7 @@
                                         function searchByName(param) {
                                             var txtSearch = param.value;
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxShop",
+                                                url: "${pageContext.request.contextPath}/searchAjaxShop",
                                                 type: "get", //send it through get method
                                                 data: {
                                                     txt: txtSearch
@@ -381,7 +381,7 @@
                                             var numMin = document.getElementById("priceMin").value;
                                             var numMax = document.getElementById("priceMax").value;
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxPriceMinToMax",
+                                                url: "${pageContext.request.contextPath}/searchAjaxPriceMinToMax",
                                                 type: "get", //send it through get method
                                                 data: {
                                                     priceMin: numMin,
@@ -398,7 +398,7 @@
                                         }
                                         function searchByPriceUnder100() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxPriceUnder100Shop",
+                                                url: "${pageContext.request.contextPath}/searchAjaxPriceUnder100Shop",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -414,7 +414,7 @@
                                         }
                                         function searchByPrice100To200() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxPrice100To200Shop",
+                                                url: "${pageContext.request.contextPath}/searchAjaxPrice100To200Shop",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -430,7 +430,7 @@
                                         }
                                         function searchByPriceAbove200() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxPriceAbove200Shop",
+                                                url: "${pageContext.request.contextPath}/searchAjaxPriceAbove200Shop",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -446,7 +446,7 @@
                                         }
                                         function searchByColorWhite() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxColorWhite",
+                                                url: "${pageContext.request.contextPath}/searchAjaxColorWhite",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -462,7 +462,7 @@
                                         }
                                         function searchByColorGray() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxColorGray",
+                                                url: "${pageContext.request.contextPath}/searchAjaxColorGray",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -478,7 +478,7 @@
                                         }
                                         function searchByColorBlack() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxColorBlack",
+                                                url: "${pageContext.request.contextPath}/searchAjaxColorBlack",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -494,7 +494,7 @@
                                         }
                                         function searchByColorGreen() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/searchAjaxColorGreen",
+                                                url: "${pageContext.request.contextPath}/searchAjaxColorGreen",
                                                 type: "get", //send it through get method
                                                 data: {
 
@@ -510,7 +510,7 @@
                                         }
                                         function loadAmountCart() {
                                             $.ajax({
-                                                url: "/ShoeSneakerStore/loadAllAmountCart",
+                                                url: "${pageContext.request.contextPath}/loadAllAmountCart",
                                                 type: "get", //send it through get method
                                                 data: {
 

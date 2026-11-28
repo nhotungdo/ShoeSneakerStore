@@ -2,6 +2,9 @@
 
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
         <%@page contentType="text/html" pageEncoding="UTF-8" %>
+        <c:if test="${empty categorizedProducts}">
+            <c:redirect url="home"/>
+        </c:if>
             <!DOCTYPE html>
             <html>
 

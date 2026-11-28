@@ -36,8 +36,10 @@ public class Top10SanPhamControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        
-       
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
+
         DAO dao = new DAO();
         List<Product> listAllProduct = dao.getAllProduct();
         List<QuantitySold> listTop10Product = dao.getTop10SanPhamBanChay();

@@ -54,7 +54,7 @@
             </c:choose>
             
             <br>
-            <a href="Home.jsp" class="list-group-item list-group-item-action py-2 ripple">
+            <a href="home" class="list-group-item list-group-item-action py-2 ripple">
                 <i class="fas fa-home fa-fw me-3"></i><span>Back To Home</span>
             </a>
         </div>

@@ -46,6 +46,9 @@ public class ManagerControl extends HttpServlet {
         	response.sendRedirect("login");
         	return;
         }
+        if (RoleCheck.requireSeller(request, response) == null) {
+            return;
+        }
         int id = a.getId();
         String index = request.getParameter("index");
         if(index == null) {
@@ -54,12 +57,19 @@ public class ManagerControl extends HttpServlet {
         int indexPage = Integer.parseInt(index);
         
         DAO dao = new DAO();
-        List<Product> list = dao.getProductBySellIDAndIndex(id, indexPage);
+        List<Product> list;
+        int totalProducts;
+        if (a.getIsAdmin() == 1) {
+            list = dao.getProductByIndex(indexPage);
+            totalProducts = dao.countAllProduct();
+        } else {
+            list = dao.getProductBySellIDAndIndex(id, indexPage);
+            totalProducts = dao.countAllProductBySellID(id);
+        }
         List<Category> listC = dao.getAllCategory();
-        int allProductBySellID = dao.countAllProductBySellID(id);
-        int endPage = allProductBySellID/5;
-        if(allProductBySellID % 5 != 0) {
-        	endPage++;
+        int endPage = totalProducts / 5;
+        if (totalProducts % 5 != 0) {
+            endPage++;
         }
         
         

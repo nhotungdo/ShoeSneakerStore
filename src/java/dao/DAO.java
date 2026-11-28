@@ -18,6 +18,7 @@ import entity.Account;
 import entity.Cart;
 import entity.Category;
 import entity.Invoice;
+import entity.InvoiceDetail;
 import entity.Product;
 import entity.ProductWithCategory;
 import entity.QuantitySold;
@@ -128,18 +129,16 @@ public class DAO {
     }
 
     public double totalMoneyDay(int day) {
-        String query = "select \r\n"
-                + "	SUM(total) \r\n"
-                + "from Invoice\r\n"
-                + "where DATEPART(dw,[date]) = ?\r\n"
-                + "Group by date ";
-        try {
-            conn = new DBContext().getConnection();//mo ket noi voi sql
-            ps = conn.prepareStatement(query);
-            ps.setInt(1, day);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                return rs.getDouble(1);
+        String query = "select SUM(total) from Invoice where DATEPART(dw,[date]) = ?";
+        try (Connection c = new DBContext().getConnection();
+             PreparedStatement p = c != null ? c.prepareStatement(query) : null) {
+            if (p != null) {
+                p.setInt(1, day);
+                try (ResultSet r = p.executeQuery()) {
+                    if (r.next()) {
+                        return r.getDouble(1);
+                    }
+                }
             }
         } catch (Exception e) {
         }
@@ -147,16 +146,16 @@ public class DAO {
     }
 
     public double totalMoneyMonth(int month) {
-        String query = "select SUM(total) from Invoice\r\n"
-                + "where MONTH(date)=?\r\n"
-                + "Group by MONTH(date)";
-        try {
-            conn = new DBContext().getConnection();//mo ket noi voi sql
-            ps = conn.prepareStatement(query);
-            ps.setInt(1, month);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                return rs.getDouble(1);
+        String query = "select SUM(total) from Invoice where MONTH(date)=?";
+        try (Connection c = new DBContext().getConnection();
+             PreparedStatement p = c != null ? c.prepareStatement(query) : null) {
+            if (p != null) {
+                p.setInt(1, month);
+                try (ResultSet r = p.executeQuery()) {
+                    if (r.next()) {
+                        return r.getDouble(1);
+                    }
+                }
             }
         } catch (Exception e) {
         }
@@ -603,6 +602,34 @@ public class DAO {
                         rs.getString(12),
                         rs.getString(13),
                         rs.getString(14)));
+            }
+        } catch (Exception e) {
+        }
+        return list;
+    }
+
+    public List<Product> searchColorGray() {
+        List<Product> list = new ArrayList<>();
+        String query = "select * from Product where color = 'Gray' or color = 'Grey'";
+        try (Connection c = new DBContext().getConnection();
+             PreparedStatement p = c != null ? c.prepareStatement(query) : null) {
+            if (p != null) {
+                try (ResultSet r = p.executeQuery()) {
+                    while (r.next()) {
+                        list.add(new Product(r.getInt(1),
+                                r.getString(2),
+                                r.getString(3),
+                                r.getDouble(4),
+                                r.getString(5),
+                                r.getString(6),
+                                r.getString(9),
+                                r.getString(10),
+                                r.getString(11),
+                                r.getString(12),
+                                r.getString(13),
+                                r.getString(14)));
+                    }
+                }
             }
         } catch (Exception e) {
         }
@@ -1953,5 +1980,312 @@ public class DAO {
             e.printStackTrace();
         }
         return list;
-}
+    }
+
+    public void deleteProductWithData(int productID) throws SQLException {
+        String[] queries = {
+            "delete from QuantitySold where [productID] = ?",
+            "delete from Review where [productID] = ?",
+            "delete from Cart where [productID] = ?",
+            "delete from InvoiceDetail where [productID] = ?",
+            "delete from Product where [id] = ?"
+        };
+        try (Connection c = new DBContext().getConnection()) {
+            if (c == null) {
+                throw new SQLException("Khong the ket noi co so du lieu");
+            }
+            c.setAutoCommit(false);
+            try {
+                for (String q : queries) {
+                    try (PreparedStatement p = c.prepareStatement(q)) {
+                        p.setInt(1, productID);
+                        p.executeUpdate();
+                    } catch (SQLException ex) {
+                        // Bo qua neu InvoiceDetail chua ton tai
+                        if (!q.contains("InvoiceDetail")) {
+                            throw ex;
+                        }
+                    }
+                }
+                c.commit();
+            } catch (SQLException | RuntimeException ex) {
+                try {
+                    c.rollback();
+                } catch (SQLException ignore) {}
+                throw ex;
+            }
+        }
+    }
+
+    public void deleteAccountWithData(int accountID) throws SQLException {
+        String sellerProducts = "(select id from Product where [sell_ID] = ?)";
+        String[] queries = {
+            "delete from QuantitySold where productID in " + sellerProducts,
+            "delete from Review where productID in " + sellerProducts,
+            "delete from Cart where productID in " + sellerProducts,
+            "delete from InvoiceDetail where productID in " + sellerProducts,
+            "delete from Product where [sell_ID] = ?",
+            "delete from Cart where [accountID] = ?",
+            "delete from Review where [accountID] = ?",
+            "delete from InvoiceDetail where maHD in (select maHD from Invoice where [accountID] = ?)",
+            "delete from Invoice where [accountID] = ?",
+            "delete from TotalSalesSpending where [userID] = ?",
+            "delete from Account where uID = ?"
+        };
+        try (Connection c = new DBContext().getConnection()) {
+            if (c == null) {
+                throw new SQLException("Khong the ket noi co so du lieu");
+            }
+            c.setAutoCommit(false);
+            try {
+                for (String q : queries) {
+                    try (PreparedStatement p = c.prepareStatement(q)) {
+                        p.setInt(1, accountID);
+                        p.executeUpdate();
+                    } catch (SQLException ex) {
+                        if (!q.contains("InvoiceDetail")) {
+                            throw ex;
+                        }
+                    }
+                }
+                c.commit();
+            } catch (SQLException | RuntimeException ex) {
+                try {
+                    c.rollback();
+                } catch (SQLException ignore) {}
+                throw ex;
+            }
+        }
+    }
+
+    private static class OrderLine {
+        private final int productID;
+        private final int amount;
+        private final double price;
+        private final int sellID;
+        private final String size;
+
+        private OrderLine(int productID, int amount, double price, int sellID, String size) {
+            this.productID = productID;
+            this.amount = amount;
+            this.price = price;
+            this.sellID = sellID;
+            this.size = size;
+        }
+    }
+
+    public int placeOrder(int accountID, String receiverName, String receiverPhone,
+            String receiverEmail, String shippingAddress) throws SQLException {
+        try (Connection c = new DBContext().getConnection()) {
+            if (c == null) {
+                throw new SQLException("Khong the ket noi co so du lieu");
+            }
+            c.setAutoCommit(false);
+            try {
+                List<OrderLine> lines = getCartLines(c, accountID);
+                if (lines.isEmpty()) {
+                    c.rollback();
+                    return -1;
+                }
+
+                double totalMoney = 0;
+                for (OrderLine line : lines) {
+                    totalMoney += line.price * line.amount;
+                }
+                double totalMoneyVAT = totalMoney + totalMoney * 0.1;
+
+                int maHD = insertInvoiceWithShipping(c, accountID, totalMoneyVAT, receiverName,
+                        receiverPhone, receiverEmail, shippingAddress);
+
+                for (OrderLine line : lines) {
+                    addSellerSales(c, line.sellID, line.price * line.amount);
+                    addQuantitySold(c, line.productID, line.amount);
+                    insertInvoiceDetail(c, maHD, line.productID, line.amount, line.price, line.size);
+                }
+                addTotalSpending(c, accountID, totalMoneyVAT);
+
+                try (PreparedStatement p = c.prepareStatement("delete from Cart where accountID = ?")) {
+                    p.setInt(1, accountID);
+                    p.executeUpdate();
+                }
+
+                c.commit();
+                return maHD;
+            } catch (SQLException | RuntimeException ex) {
+                try {
+                    c.rollback();
+                } catch (SQLException rollbackEx) {
+                    ex.addSuppressed(rollbackEx);
+                }
+                throw ex;
+            }
+        }
+    }
+
+    private void ensureInvoiceDetailTable(Connection conn) {
+        String sql = "IF OBJECT_ID('dbo.InvoiceDetail', 'U') IS NULL "
+                + "BEGIN "
+                + "    CREATE TABLE [dbo].[InvoiceDetail]( "
+                + "        [id] [int] IDENTITY(1,1) PRIMARY KEY NOT NULL, "
+                + "        [maHD] [int] NOT NULL, "
+                + "        [productID] [int] NOT NULL, "
+                + "        [amount] [int] NOT NULL, "
+                + "        [price] [float] NOT NULL, "
+                + "        [size] [nvarchar](10) NULL "
+                + "    ); "
+                + "END";
+        try (Statement st = conn.createStatement()) {
+            st.execute(sql);
+        } catch (SQLException ignore) {
+        }
+    }
+
+    private void insertInvoiceDetail(Connection conn, int maHD, int productID, int amount, double price, String size) throws SQLException {
+        ensureInvoiceDetailTable(conn);
+        String sql = "insert into InvoiceDetail(maHD, productID, amount, price, size) values(?,?,?,?,?)";
+        try (PreparedStatement p = conn.prepareStatement(sql)) {
+            p.setInt(1, maHD);
+            p.setInt(2, productID);
+            p.setInt(3, amount);
+            p.setDouble(4, price);
+            p.setString(5, size);
+            p.executeUpdate();
+        }
+    }
+
+    public List<InvoiceDetail> getInvoiceDetailsByInvoiceID(int maHD) {
+        List<InvoiceDetail> list = new ArrayList<>();
+        String query = "SELECT d.id, d.maHD, d.productID, p.name, p.image, d.amount, d.price, d.size "
+                + "FROM InvoiceDetail d "
+                + "LEFT JOIN Product p ON d.productID = p.id "
+                + "WHERE d.maHD = ?";
+        try (Connection c = new DBContext().getConnection()) {
+            if (c == null) return list;
+            ensureInvoiceDetailTable(c);
+            try (PreparedStatement p = c.prepareStatement(query)) {
+                p.setInt(1, maHD);
+                try (ResultSet r = p.executeQuery()) {
+                    while (r.next()) {
+                        list.add(new InvoiceDetail(
+                                r.getInt("id"),
+                                r.getInt("maHD"),
+                                r.getInt("productID"),
+                                r.getString("name"),
+                                r.getString("image"),
+                                r.getInt("amount"),
+                                r.getDouble("price"),
+                                r.getString("size")
+                        ));
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            java.util.logging.Logger.getLogger(DAO.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        return list;
+    }
+
+    private List<OrderLine> getCartLines(Connection conn, int accountID) throws SQLException {
+        List<OrderLine> lines = new ArrayList<>();
+        String query = "select c.productID, c.amount, p.price, p.sell_ID, c.size "
+                + "from Cart c inner join Product p on p.id = c.productID "
+                + "where c.accountID = ?";
+        try (PreparedStatement p = conn.prepareStatement(query)) {
+            p.setInt(1, accountID);
+            try (ResultSet r = p.executeQuery()) {
+                while (r.next()) {
+                    lines.add(new OrderLine(r.getInt("productID"),
+                            r.getInt("amount"),
+                            r.getDouble("price"),
+                            r.getInt("sell_ID"),
+                            r.getString("size")));
+                }
+            }
+        }
+        return lines;
+    }
+
+    private int insertInvoiceWithShipping(Connection conn, int accountID, double total,
+            String receiverName, String receiverPhone, String receiverEmail,
+            String shippingAddress) throws SQLException {
+        String query = "insert Invoice(accountID, total, [date], receiverName, "
+                + "receiverPhone, receiverEmail, shippingAddress) values(?,?,?,?,?,?,?)";
+        try (PreparedStatement p = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+            p.setInt(1, accountID);
+            p.setDouble(2, total);
+            p.setDate(3, getCurrentDate());
+            p.setString(4, receiverName);
+            p.setString(5, receiverPhone);
+            p.setString(6, receiverEmail);
+            p.setString(7, shippingAddress);
+            p.executeUpdate();
+            try (ResultSet r = p.getGeneratedKeys()) {
+                if (r.next()) {
+                    return r.getInt(1);
+                }
+            }
+        }
+        throw new SQLException("Khong lay duoc ma hoa don vua tao");
+    }
+
+    private void addSellerSales(Connection conn, int sellID, double amount) throws SQLException {
+        if (!existsTotalSalesSpending(conn, sellID)) {
+            insertTotalSalesSpending(conn, sellID, 0, amount);
+            return;
+        }
+        String query = "update TotalSalesSpending set TotalSales = isnull(TotalSales, 0) + ? where [userID] = ?";
+        try (PreparedStatement p = conn.prepareStatement(query)) {
+            p.setDouble(1, amount);
+            p.setInt(2, sellID);
+            p.executeUpdate();
+        }
+    }
+
+    private void addTotalSpending(Connection conn, int accountID, double amount) throws SQLException {
+        if (!existsTotalSalesSpending(conn, accountID)) {
+            insertTotalSalesSpending(conn, accountID, amount, 0);
+            return;
+        }
+        String query = "update TotalSalesSpending set TotalSpending = isnull(TotalSpending, 0) + ? where [userID] = ?";
+        try (PreparedStatement p = conn.prepareStatement(query)) {
+            p.setDouble(1, amount);
+            p.setInt(2, accountID);
+            p.executeUpdate();
+        }
+    }
+
+    private boolean existsTotalSalesSpending(Connection conn, int userID) throws SQLException {
+        String query = "select 1 from TotalSalesSpending where [userID] = ?";
+        try (PreparedStatement p = conn.prepareStatement(query)) {
+            p.setInt(1, userID);
+            try (ResultSet r = p.executeQuery()) {
+                return r.next();
+            }
+        }
+    }
+
+    private void insertTotalSalesSpending(Connection conn, int userID, double tongChiTieu,
+            double tongBanHang) throws SQLException {
+        String query = "insert TotalSalesSpending(userID, TotalSpending, TotalSales) values(?,?,?)";
+        try (PreparedStatement p = conn.prepareStatement(query)) {
+            p.setInt(1, userID);
+            p.setDouble(2, tongChiTieu);
+            p.setDouble(3, tongBanHang);
+            p.executeUpdate();
+        }
+    }
+
+    private void addQuantitySold(Connection conn, int productID, int amount) throws SQLException {
+        String query = "if exists (select 1 from QuantitySold where [productID] = ?) "
+                + "update QuantitySold set [quantity] = isnull([quantity], 0) + ? where [productID] = ? "
+                + "else insert QuantitySold([productID], [quantity]) values (?, ?)";
+        try (PreparedStatement p = conn.prepareStatement(query)) {
+            p.setInt(1, productID);
+            p.setInt(2, amount);
+            p.setInt(3, productID);
+            p.setInt(4, productID);
+            p.setInt(5, amount);
+            p.executeUpdate();
+        }
+    }
 }

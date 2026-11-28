@@ -2,26 +2,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package control;
 
 import dao.DAO;
+import entity.Account;
 import java.io.IOException;
-import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
+ * Xóa một sản phẩm khỏi giỏ hàng của chính tài khoản đang đăng nhập.
  *
  * @author MY PC
  */
-@WebServlet(name="DeleteCartControl", urlPatterns={"/deleteCart"})
+@WebServlet(name = "DeleteCartControl", urlPatterns = {"/deleteCart"})
 public class DeleteCartControl extends HttpServlet {
-   
-    
+
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
      * methods.
@@ -34,9 +34,19 @@ public class DeleteCartControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
+        request.setCharacterEncoding("UTF-8");
+        HttpSession session = request.getSession();
+        Account a = (Account) session.getAttribute("acc");
+        if (a == null) {
+            response.sendRedirect("login");
+            return;
+        }
+        int accountID = a.getId();
         int productID = Integer.parseInt(request.getParameter("productID"));
+
         DAO dao = new DAO();
-        dao.deleteCart(productID);
+        dao.deleteCartByAccountIDAndProductID(accountID, productID);
+
         request.setAttribute("mess", "Da xoa san pham khoi gio hang!");
         request.getRequestDispatcher("managerCart").forward(request, response);
     }

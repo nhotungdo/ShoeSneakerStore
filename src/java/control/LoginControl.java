@@ -8,7 +8,6 @@ package control;
 import dao.DAO;
 import entity.Account;
 import java.io.IOException;
-import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
@@ -21,28 +20,28 @@ import jakarta.servlet.http.HttpSession;
  *
  * @author MY PC
  */
-@WebServlet(name="LoginControl", urlPatterns={"/login"})
+@WebServlet(name = "LoginControl", urlPatterns = {"/login"})
 public class LoginControl extends HttpServlet {
-   
-   
-   
+
+    /**
+     * Hiển thị form đăng nhập, chỉ điền lại tên đăng nhập đã nhớ.
+     *
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
-    	//b1 get user,pass from cookie
-    	Cookie arr[] = request.getCookies();
-    	if(arr != null) {
-    		for(Cookie o : arr) {
-        		if(o.getName().equals("userC")) {
-        			request.setAttribute("username", o.getValue());
-        		}
-        		if(o.getName().equals("passC")) {
-        			request.setAttribute("password", o.getValue());
-        		}
-        	}
-    	}
-    	//b2: set user,pass to login form
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("userC".equals(cookie.getName())) {
+                    request.setAttribute("username", cookie.getValue());
+                }
+            }
+        }
         request.getRequestDispatcher("Login.jsp").forward(request, response);
     }
 
@@ -57,37 +56,46 @@ public class LoginControl extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
-    	 response.setContentType("text/html;charset=UTF-8");
-         String username = request.getParameter("user");
-         String password = request.getParameter("pass");
-         String remember =request.getParameter("remember");
-         
-         DAO dao = new DAO();
-         Account a = dao.login(username,password);
-         if (a == null) {
-             request.setAttribute("error", "Sai username hoac password!");
-             request.getRequestDispatcher("Login.jsp").forward(request, response);
-         } else {
-             HttpSession session = request.getSession();
-             session.setAttribute("acc", a);
-             session.setMaxInactiveInterval(60*60*24);
-           //luu account len tren cookie
-             Cookie u = new Cookie("userC", username);
-             Cookie p = new Cookie("passC", password);
-             if(remember != null) {
-            	 p.setMaxAge(60*60*24);
-             }else {
-            	 p.setMaxAge(0);
-             }
-             
-             u.setMaxAge(60*60*24*365);//1 nam
+        request.setCharacterEncoding("UTF-8");
 
-             response.addCookie(u);//luu u va p len Chrome
-             response.addCookie(p);
-             
-             response.sendRedirect("home");
-         }
+        String username = request.getParameter("user");
+        String password = request.getParameter("pass");
+        if (username == null || username.trim().isEmpty() || password == null || password.isEmpty()) {
+            request.setAttribute("error", "Vui lòng nhập tên đăng nhập và mật khẩu!");
+            request.getRequestDispatcher("Login.jsp").forward(request, response);
+            return;
+        }
+        username = username.trim();
+
+        Account account = new DAO().login(username, password);
+        if (account == null) {
+            request.setAttribute("error", "Tên đăng nhập hoặc mật khẩu không đúng!");
+            request.setAttribute("username", username);
+            request.getRequestDispatcher("Login.jsp").forward(request, response);
+            return;
+        }
+
+        // Tạo session mới sau khi đăng nhập để tránh session fixation
+        HttpSession oldSession = request.getSession(false);
+        if (oldSession != null) {
+            oldSession.invalidate();
+        }
+        HttpSession session = request.getSession(true);
+        session.setAttribute("acc", account);
+        session.setMaxInactiveInterval(60 * 60 * 24);
+
+        Cookie userCookie = new Cookie("userC", username);
+        if (request.getParameter("remember") != null) {
+            userCookie.setMaxAge(60 * 60 * 24 * 365);
+        }
+        response.addCookie(userCookie);
+
+        // Không lưu mật khẩu vào cookie; xóa cookie mật khẩu cũ nếu trình duyệt còn giữ
+        Cookie passwordCookie = new Cookie("passC", "");
+        passwordCookie.setMaxAge(0);
+        response.addCookie(passwordCookie);
+
+        response.sendRedirect("home");
     }
 
     /**

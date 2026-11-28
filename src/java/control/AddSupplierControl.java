@@ -34,6 +34,9 @@ public class AddSupplierControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         request.setCharacterEncoding("UTF-8");
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
         String nameSupplier = request.getParameter("nameSupplier");
         String phoneSupplier = request.getParameter("phoneSupplier");
         String emailSupplier = request.getParameter("emailSupplier");

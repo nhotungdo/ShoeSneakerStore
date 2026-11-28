@@ -1,4 +1,4 @@
-<%-- 
+﻿<%-- 
     Document   : HoaDon
     Created on : Mar 18, 2025, 9:33:37 PM
     Author     : MY PC
@@ -217,14 +217,14 @@
                         <div class="card-header py-3 row">
                             <div class="col-sm-6">
                                 <h5 class="mb-0 text-left" id="">
-                                    <strong>Hóa Đơn</strong>
+                                    <strong>HÃ³a ÄÆ¡n</strong>
                                 </h5>
                             </div>
                             <div class="col-sm-6">
                                 <h5 class="mb-0 text-right" id="">
                                     <form action="xuatExcelControl" method="get"> 
                                         <input oninput="searchByDate(this)" type="date" id="dateHoaDon" name="dateHoaDon" class="form-control mb-0" style="width:30%">
-                                        <button type="submit" class="mb-0 text-center btn btn-primary">Xuất file Excel</button> 
+                                        <button type="submit" class="mb-0 text-center btn btn-primary">Xuáº¥t file Excel</button> 
                                     </form> 
                                 </h5>
                             </div>
@@ -236,9 +236,10 @@
                                         <tr>
                                             <th scope="col"></th>
                                             <th scope="col">Mã Hóa Đơn</th>
-                                            <th scope="col">Account</th>
-                                            <th scope="col">Tổng Giá($)</th>
+                                            <th scope="col">Tài Khoản</th>
+                                            <th scope="col">Tổng Giá ($)</th>
                                             <th scope="col">Ngày Xuất</th>
+                                            <th scope="col">Thao Tác</th>
                                         </tr>
                                     </thead>
 
@@ -246,15 +247,19 @@
                                         <c:forEach items="${listAllInvoice}" var="i">
                                             <tr>
                                                 <th scope="row"></th>
-                                                <td>${i.maHD }</td>
+                                                <td>#${i.maHD }</td>
                                                 <c:forEach items="${listAllAccount}" var="a">
                                                     <c:if test="${i.accountID==a.id }">
                                                         <td>${a.user }</td>
                                                     </c:if>
-                                                        
                                                 </c:forEach>
-                                                <td>${String.format("%.02f",i.total) }</td>
+                                                <td class="font-weight-bold text-danger">$${String.format("%.02f",i.total) }</td>
                                                 <td>${i.date }</td> 
+                                                <td>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="viewDetail(${i.maHD})">
+                                                        <i class="fas fa-eye mr-1"></i> Xem chi tiết
+                                                    </button>
+                                                </td>
                                             </tr>
                                         </c:forEach>
                                     </tbody>
@@ -304,7 +309,7 @@
             function searchByDate(param) {
                 var txtSearchDate = param.value;
                 $.ajax({
-                    url: "/ShoeSneakerStore/searchAjaxHoaDon",
+                    url: "${pageContext.request.contextPath}/searchAjaxHoaDon",
                     type: "get", //send it through get method
                     data: {
                         ngayXuat: txtSearchDate
@@ -316,5 +321,52 @@
                 });
             }
         </script>
-    </body>
+    
+        <!-- Modal xem chi tiet san pham trong hoa don -->
+        <div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header bg-dark text-white">
+                        <h5 class="modal-title font-weight-bold" id="modalTitle">Chi tiết hóa đơn</h5>
+                        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body p-3" id="modalBodyContent">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Đang tải...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function viewDetail(maHD) {
+                $('#modalTitle').text('Chi tiết hóa đơn #' + maHD);
+                $('#modalBodyContent').html('<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="sr-only">Đang tải...</span></div></div>');
+                $('#detailModal').modal('show');
+
+                $.ajax({
+                    url: '${pageContext.request.contextPath}/invoiceDetail',
+                    type: 'GET',
+                    data: {
+                        action: 'detail',
+                        maHD: maHD
+                    },
+                    success: function (data) {
+                        $('#modalBodyContent').html(data);
+                    },
+                    error: function () {
+                        $('#modalBodyContent').html('<div class="alert alert-danger text-center">Không thể tải chi tiết hóa đơn. Vui lòng thử lại sau!</div>');
+                    }
+                });
+            }
+        </script>
+</body>
 </html>

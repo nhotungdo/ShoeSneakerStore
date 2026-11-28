@@ -42,20 +42,14 @@ public class XuatExcelSupplierControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-      
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
+
         DAO dao = new DAO();
         List<Supplier> listAllSupplier = dao.getAllSupplier();
         List<Category> listAllCategory = dao.getAllCategory();
         
-        int maximum=2147483647;
-        int minimum=1;
-        
-        Random rn = new Random();
-        int range = maximum - minimum + 1;
-        int randomNum =  rn.nextInt(range) + minimum;
-
-        
-        FileOutputStream file=new FileOutputStream("C:\\ExcelShoeSneaker\\"+"nha-cung-cap-"+Integer.toString(randomNum)+".xlsx");
         XSSFWorkbook workbook=new XSSFWorkbook();
         XSSFSheet workSheet=workbook.createSheet("1");
         XSSFRow row;
@@ -103,12 +97,10 @@ public class XuatExcelSupplierControl extends HttpServlet {
         	 }
         }
                
-        workbook.write(file);
-        workbook.close();
-        file.close();
-        
-        request.setAttribute("mess", "Đã xuất file Excel thành công!");
-        request.getRequestDispatcher("managerSupplier").forward(request, response); 
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=\"danh-sach-nha-cung-cap.xlsx\"");
+        workbook.write(response.getOutputStream());
+        workbook.close(); 
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

@@ -1,13 +1,10 @@
-
-
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="vi">
     <head>
-        <meta charset="ISO-8859-1">
-        <title>User Invoices</title>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta charset="UTF-8">
+        <title>Hóa đơn của tôi - Shoe Sneaker Store</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta http-equiv="x-ua-compatible" content="ie=edge">
 
@@ -24,99 +21,129 @@
 
         <style>
             body {
-                margin: 0;
-                padding: 0;
-                background-color: #fbfbfb;
+                background-color: #f8f9fa;
+                padding-top: 80px;
             }
-            @media (min-width: 991.98px) {
-                main {
-                    padding-left: 240px;
-                }
+            .invoice-card {
+                border: none;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             }
-
-            /* Sidebar styles if needed */
-            .sidebar {
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                padding: 58px 0 0;
-                box-shadow: 0 2px 5px 0 rgb(0 0 0 / 5%), 0 2px 10px 0 rgb(0 0 0 / 5%);
-                width: 240px;
-                z-index: 600;
+            .invoice-card .card-header {
+                background: linear-gradient(135deg, #212529, #343a40);
+                color: #fff;
+                border-radius: 12px 12px 0 0;
             }
         </style>
     </head>
     <body>
-        <!--Main Navigation-->
-        <header>
-            <jsp:include page="LeftAdmin.jsp"></jsp:include>
-            </header>
-            <!--Main Navigation-->
+        <jsp:include page="Menu.jsp"></jsp:include>
 
-            <!--Main layout-->
-            <main>
-      
-            
-            <div class="container pt-4">
-                <!--Section: User Invoices-->
-                <section class="mb-4">
-                    <div class="card">
-                        <div class="card-header py-3">
-                            <h5 class="mb-0 text-center"><strong>Hóa Đơn của bạn: ${user}</strong></h5>
+        <div class="container my-5">
+            <div class="card invoice-card">
+                <div class="card-header py-3">
+                    <h4 class="mb-0 text-center font-weight-bold"><i class="fas fa-file-invoice-dollar mr-2"></i> Lịch Sử Đơn Hàng Của Bạn: ${user}</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <c:if test="${mess != null}">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            ${mess}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
                         </div>
+                    </c:if>
 
-                        <c:if test="${mess!=null}">
-                            <div class="alert alert-success" role="alert">
-                                ${mess}
-                            </div>
-                        </c:if>
+                    <div class="table-responsive">
+                        <table class="table table-hover text-center align-middle">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th scope="col">Mã Đơn</th>
+                                    <th scope="col">Ngày Đặt</th>
+                                    <th scope="col">Tổng Tiền (Gồm VAT)</th>
+                                    <th scope="col">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach items="${invoices}" var="invoice">
+                                    <tr>
+                                        <td><strong>#${invoice.maHD}</strong></td>
+                                        <td>${invoice.date}</td>
+                                        <td class="text-danger font-weight-bold">$${String.format("%.2f", invoice.total)}</td>
+                                        <td>
+                                            <button class="btn btn-outline-primary btn-sm waves-effect" onclick="viewDetail(${invoice.maHD})">
+                                                <i class="fas fa-eye mr-1"></i> Xem chi tiết
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </c:forEach>
+                                <c:if test="${empty invoices}">
+                                    <tr>
+                                        <td colspan="4" class="py-5 text-muted">
+                                            <i class="fas fa-shopping-bag fa-3x mb-3 d-block text-secondary"></i>
+                                            Bạn chưa có đơn hàng nào. <a href="shop" class="font-weight-bold text-primary">Mua sắm ngay!</a>
+                                        </td>
+                                    </tr>
+                                </c:if>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover text-nowrap">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Mã Hóa Đơn</th>
-                                            <th scope="col">Ngày Xuất</th>
-                                            <th scope="col">Tổng Giá($)</th>
-                                            <th scope="col">Chi tiết</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <c:forEach items="${invoices}" var="invoice">
-                                            <tr>
-                                                <td>${invoice.maHD}</td>
-                                                <td>${invoice.date}</td>
-                                                <td>$${invoice.total}</td>
-                                               
-                                            </tr>
-                                        </c:forEach>
-                                        <c:if test="${empty invoices}">
-                                            <tr>
-                                                <td colspan="4" class="text-center">Không tìm thấy hóa đơn nào</td>
-                                            </tr>
-                                        </c:if>
-                                    </tbody>
-                                </table>
+        <!-- Modal xem chi tiết sản phẩm trong hóa đơn -->
+        <div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-header bg-dark text-white">
+                        <h5 class="modal-title font-weight-bold" id="modalTitle">Chi tiết đơn hàng</h5>
+                        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body p-3" id="modalBodyContent">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Đang tải...</span>
                             </div>
                         </div>
                     </div>
-                </section>
-                <!--Section: User Invoices-->
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
             </div>
-        </main>
+        </div>
 
-        <!-- SCRIPTS -->
-        <!-- JQuery -->
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <!-- Bootstrap tooltips -->
+        <jsp:include page="Footer.jsp"></jsp:include>
+
+        <!-- Scripts -->
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-        <!-- Bootstrap core JavaScript -->
-        <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-        <!-- MDB core JavaScript -->
-        <script type="text/javascript" src="js/mdb.min.js"></script>
-        <!-- Custom scripts -->
-        <script src="js/manager.js" type="text/javascript"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+        <script>
+            function viewDetail(maHD) {
+                $('#modalTitle').text('Chi tiết đơn hàng #' + maHD);
+                $('#modalBodyContent').html('<div class="text-center py-4"><div class="spinner-border text-primary" role="status"><span class="sr-only">Đang tải...</span></div></div>');
+                $('#detailModal').modal('show');
+
+                $.ajax({
+                    url: '${pageContext.request.contextPath}/invoiceDetail',
+                    type: 'GET',
+                    data: {
+                        action: 'detail',
+                        maHD: maHD
+                    },
+                    success: function (data) {
+                        $('#modalBodyContent').html(data);
+                    },
+                    error: function () {
+                        $('#modalBodyContent').html('<div class="alert alert-danger text-center">Không thể tải chi tiết đơn hàng. Vui lòng thử lại sau!</div>');
+                    }
+                });
+            }
+        </script>
     </body>
 </html>

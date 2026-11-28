@@ -124,9 +124,11 @@
                                 <div class="col-sm-9 text-right">
                                     <a href="#addEmployeeModal"  class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i></a>
 
-                                    <form action="xuatExcelProductControl" method="get"> 
-                                        <button type="submit" class="mb-0 text-center btn btn-primary">Xuất file Excel</button> 
-                                    </form>   
+                                    <c:if test="${sessionScope.acc.isAdmin == 1}">
+                                        <form action="xuatExcelProductControl" method="get"> 
+                                            <button type="submit" class="mb-0 text-center btn btn-primary">Xuất file Excel</button> 
+                                        </form>   
+                                    </c:if>
                                 </div>
                             </div>
 

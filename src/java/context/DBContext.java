@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package context;
 
 import java.sql.Connection;
@@ -16,40 +12,51 @@ public class DBContext {
 
     public DBContext() {
         try {
-            // Thông tin kết nối cơ sở dữ liệu
-            String user = "sa";
-            String pass = "123";
-      
-            String url = "jdbc:sqlserver://NHOTUNG\\SQLEXPRESS:1433;databaseName=ShoeStoreDBMS";
-
-        
-            
-            // Đăng ký driver
             Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-            
-            // Tạo kết nối
-            connection = DriverManager.getConnection(url, user, pass);
-        } catch (ClassNotFoundException | SQLException ex) {
-            Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
+            String user = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "sa";
+            String pass = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : "123";
+
+            String customUrl = System.getenv("DB_URL");
+            String[] urls;
+            if (customUrl != null && !customUrl.trim().isEmpty()) {
+                urls = new String[]{customUrl};
+            } else {
+                urls = new String[]{
+                    "jdbc:sqlserver://NHOTUNG\\SQLEXPRESS:1433;databaseName=ShoeStoreDBMS;encrypt=false;trustServerCertificate=true",
+                    "jdbc:sqlserver://localhost:1433;databaseName=ShoeStoreDBMS;encrypt=false;trustServerCertificate=true",
+                    "jdbc:sqlserver://127.0.0.1:1433;databaseName=ShoeStoreDBMS;encrypt=false;trustServerCertificate=true",
+                    "jdbc:sqlserver://localhost\\SQLEXPRESS:1433;databaseName=ShoeStoreDBMS;encrypt=false;trustServerCertificate=true"
+                };
+            }
+
+            for (String url : urls) {
+                try {
+                    DriverManager.setLoginTimeout(3);
+                    connection = DriverManager.getConnection(url, user, pass);
+                    if (connection != null && !connection.isClosed()) {
+                        break;
+                    }
+                } catch (SQLException ignore) {
+                    // Thu endpoint tiep theo
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, "Khong tim thay driver SQL Server", ex);
         }
     }
 
-    // Phương thức để lấy kết nối
     public Connection getConnection() {
         return connection;
     }
 
-    // Phương thức kiểm tra kết nối
     public boolean isConnected() {
         try {
             return connection != null && !connection.isClosed();
         } catch (SQLException ex) {
-            Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
             return false;
         }
     }
 
-    // Phương thức đóng kết nối
     public void closeConnection() {
         if (connection != null) {
             try {
@@ -60,14 +67,13 @@ public class DBContext {
         }
     }
 
-    // Phương thức main để kiểm tra kết nối
     public static void main(String[] args) {
         DBContext dbContext = new DBContext();
         if (dbContext.isConnected()) {
-            System.out.println("Kết nối cơ sở dữ liệu thành công!");
+            System.out.println("Ket noi co so du lieu thanh cong!");
         } else {
-            System.out.println("Kết nối cơ sở dữ liệu thất bại.");
+            System.out.println("Ket noi co so du lieu that bai.");
         }
-        dbContext.closeConnection(); // Đóng kết nối sau khi sử dụng
+        dbContext.closeConnection();
     }
 }

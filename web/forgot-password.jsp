@@ -1,4 +1,4 @@
-<%-- 
+﻿<%-- 
     Document   : forgot_password
     Created on : Mar 18, 2025, 9:31:57 PM
     Author     : MY PC
@@ -82,7 +82,7 @@ src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 
             window.addEventListener("load", function loadAmountCart() {
                 $.ajax({
-                    url: "/ShoeSneakerStore/loadAllAmountCart",
+                    url: "${pageContext.request.contextPath}/loadAllAmountCart",
                     type: "get", //send it through get method
                     data: {
 

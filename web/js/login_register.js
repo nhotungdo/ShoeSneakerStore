@@ -10,7 +10,11 @@ window.addEventListener("load", function () {
     const showPasswordIcon =
             loginForm && loginForm.querySelector(".show-password");
     const inputPassword =
-            loginForm && loginForm.querySelector('input[type="password"');
+            loginForm && loginForm.querySelector('input[type="password"]');
+    if (!showPasswordIcon || !inputPassword) {
+        return;
+    }
+
     showPasswordIcon.addEventListener("click", function () {
         const inputPasswordType = inputPassword.getAttribute("type");
         inputPasswordType === "password"

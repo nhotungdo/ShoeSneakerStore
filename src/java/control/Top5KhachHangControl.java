@@ -37,7 +37,10 @@ public class Top5KhachHangControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-      
+        if (RoleCheck.requireAdmin(request, response) == null) {
+            return;
+        }
+
         DAO dao = new DAO();
 
         List<Account> listAllAccount = dao.getAllAccount();
