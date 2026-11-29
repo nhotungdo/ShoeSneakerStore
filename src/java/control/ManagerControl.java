@@ -54,23 +54,23 @@ public class ManagerControl extends HttpServlet {
         if(index == null) {
         	index="1";
         }
-        int indexPage = Integer.parseInt(index);
+        int indexPage;
+        try {
+            indexPage = Math.max(1, Integer.parseInt(index));
+        } catch (NumberFormatException ex) {
+            indexPage = 1;
+        }
         
         DAO dao = new DAO();
         List<Product> list;
         int totalProducts;
-        if (a.getIsAdmin() == 1) {
-            list = dao.getProductByIndex(indexPage);
-            totalProducts = dao.countAllProduct();
-        } else {
-            list = dao.getProductBySellIDAndIndex(id, indexPage);
-            totalProducts = dao.countAllProductBySellID(id);
-        }
+        int pageSize = a.getIsAdmin() == 1 ? 9 : 5;
+        totalProducts = a.getIsAdmin() == 1 ? dao.countAllProduct() : dao.countAllProductBySellID(id);
         List<Category> listC = dao.getAllCategory();
-        int endPage = totalProducts / 5;
-        if (totalProducts % 5 != 0) {
-            endPage++;
-        }
+        int endPage = Math.max(1, (totalProducts + pageSize - 1) / pageSize);
+        indexPage = Math.min(indexPage, endPage);
+        list = a.getIsAdmin() == 1 ? dao.getProductByIndex(indexPage)
+                : dao.getProductBySellIDAndIndex(id, indexPage);
         
         
         request.setAttribute("tag", indexPage);

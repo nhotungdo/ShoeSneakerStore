@@ -47,16 +47,23 @@ public class ShopControl extends HttpServlet {
         if(index == null) {
         	index="1";
         }
-        int indexPage = Integer.parseInt(index);
+        int indexPage;
+        try {
+            indexPage = Math.max(1, Integer.parseInt(index));
+        } catch (NumberFormatException ex) {
+            indexPage = 1;
+        }
         
       
-        List<Product> list = dao.getProductByIndex(indexPage);
 //        List<Category> listC = dao.getAllCategory();
         int allProduct = dao.countAllProduct();
         int endPage = allProduct/9;
         if(allProduct % 9 != 0) {
         	endPage++;
         }
+        endPage = Math.max(1, endPage);
+        indexPage = Math.min(indexPage, endPage);
+        List<Product> list = dao.getProductByIndex(indexPage);
         
         
         request.setAttribute("tag", indexPage);

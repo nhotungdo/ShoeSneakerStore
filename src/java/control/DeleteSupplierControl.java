@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.SupplierDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -37,7 +37,7 @@ public class DeleteSupplierControl extends HttpServlet {
             return;
         }
         String idSupplier = request.getParameter("id");
-        DAO dao = new DAO();
+        SupplierDAO dao = new SupplierDAO();
         dao.deleteSupplier(idSupplier);
         request.setAttribute("mess", "Supplier Deleted!");
         request.getRequestDispatcher("managerSupplier").forward(request, response);

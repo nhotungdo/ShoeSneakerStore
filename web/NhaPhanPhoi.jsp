@@ -1,262 +1,157 @@
-<%-- 
-    Document   : NhaPhanPhoi
-    Created on : Mar 19, 2025, 11:42:05 PM
-    Author     : MY PC
---%>
-
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<c:set var="adminTitle" value="Quản lý nhà cung cấp" scope="request" />
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="ISO-8859-1">
-        <title>Statistic</title>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-        <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-        <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-        <!------ Include the above in your HEAD tag ------>
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-        <link href="css/style.css" rel="stylesheet" type="text/css"/> 
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý nhà cung cấp | Shoes Sneaker</title>
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
+    <%@ include file="/WEB-INF/jspf/admin-head.jspf" %>
+</head>
+<body class="ss-admin">
+    <jsp:include page="LeftAdmin.jsp" />
+    <main>
+        <div class="container">
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h5><strong>Quản lý đối tác & Nhà cung cấp</strong></h5>
+                        <p>Danh sách các đối tác cung ứng giày và thương hiệu cho cửa hàng</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#addSupplierModal">
+                            <i class="fas fa-plus mr-1" aria-hidden="true"></i> Thêm nhà cung cấp mới
+                        </button>
+                        <form action="xuatExcelSupplierControl" method="get" class="m-0"> 
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-file-excel mr-1" aria-hidden="true"></i> Xuất Excel
+                            </button> 
+                        </form>    
+                    </div>
+                </div>
 
-        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+                <c:if test="${not empty error}">
+                    <div class="alert alert-danger" role="alert">
+                        <c:out value="${error}" />
+                    </div>
+                </c:if>
+                <c:if test="${not empty mess}">
+                    <div class="alert alert-success" role="alert">
+                        <c:out value="${mess}" />
+                    </div>
+                </c:if>
 
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover text-nowrap">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="width: 70px;">Mã</th>
+                                    <th scope="col">Tên nhà cung cấp</th>
+                                    <th scope="col">Số điện thoại</th>
+                                    <th scope="col">Email</th> 
+                                    <th scope="col">Địa chỉ kho / trụ sở</th> 
+                                    <th scope="col">Thương hiệu cung ứng</th> 
+                                    <th scope="col" style="width: 100px;" class="text-center">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <c:forEach items="${listAllSupplier}" var="o">
+                                    <tr>
+                                        <td><strong>#${o.idSupplier}</strong></td>
+                                        <td>
+                                            <div class="font-weight-bold text-dark">
+                                                <i class="fas fa-building text-secondary mr-1"></i> <c:out value="${o.nameSupplier}" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a href="tel:${o.phoneSupplier}" class="text-primary font-weight-bold">
+                                                <i class="fas fa-phone-alt mr-1"></i> <c:out value="${o.phoneSupplier}" />
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="mailto:${o.emailSupplier}" class="text-dark">
+                                                <i class="far fa-envelope mr-1 text-muted"></i> <c:out value="${o.emailSupplier}" />
+                                            </a>
+                                        </td>
+                                        <td><c:out value="${o.addressSupplier}" /></td> 
+                                        <td>
+                                            <c:forEach items="${listAllCategory}" var="t">
+                                                <c:if test="${o.cateID == t.cid}">
+                                                    <span class="badge badge-light border text-dark font-weight-bold px-2 py-1">
+                                                        <i class="fas fa-tag mr-1 text-danger"></i> <c:out value="${t.cname}" />
+                                                    </span>
+                                                </c:if> 
+                                            </c:forEach> 
+                                        </td>
+                                        <td class="text-center">
+                                            <a href="deleteSupplier?id=${o.idSupplier}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp #${o.idSupplier} (${o.nameSupplier})?');" title="Xóa nhà cung cấp">
+                                                <i class="fas fa-trash-alt" aria-hidden="true"></i> Xóa
+                                            </a>
+                                        </td> 
+                                    </tr>
+                                </c:forEach>
+                                <c:if test="${empty listAllSupplier}">
+                                    <tr class="admin-empty">
+                                        <td colspan="7">Chưa có nhà cung cấp nào trong danh sách.</td>
+                                    </tr>
+                                </c:if>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
 
-        <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
-        <!-- Bootstrap core CSS -->
-        <link rel="stylesheet" href="https://mdbootstrap.com/previews/ecommerce-demo/css/bootstrap.min.css">
-        <!-- Material Design Bootstrap -->
-        <link rel="stylesheet" href="https://mdbootstrap.com/previews/ecommerce-demo/css/mdb-pro.min.css">
-        <!-- Material Design Bootstrap Ecommerce -->
-        <link rel="stylesheet" href="https://mdbootstrap.com/previews/ecommerce-demo/css/mdb.ecommerce.min.css">
-        <!-- Your custom styles (optional) -->
-        <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-        <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-        <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-        <!------ Include the above in your HEAD tag ------>
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-        <link href="css/style.css" rel="stylesheet" type="text/css"/> 
-        <link href="css/manager.css" rel="stylesheet" type="text/css"/>
-
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
-            }
-        </style>
-        <link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css"><link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap"><link rel="stylesheet" type="text/css" href="https://mdbootstrap.com/wp-content/themes/mdbootstrap4/css/mdb5/3.8.1/compiled.min.css"><link rel="stylesheet" type="text/css" href="https://mdbootstrap.com/wp-content/themes/mdbootstrap4/css/mdb-plugins-gathered.min.css"><style>body {
-                background-color: #fbfbfb;
-            }
-            @media (min-width: 991.98px) {
-                main {
-                    padding-left: 240px;
-                }
-            }
-
-            /* Sidebar */
-            .sidebar {
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                padding: 58px 0 0; /* Height of navbar */
-                box-shadow: 0 2px 5px 0 rgb(0 0 0 / 5%), 0 2px 10px 0 rgb(0 0 0 / 5%);
-                width: 240px;
-                z-index: 600;
-            }
-
-            @media (max-width: 991.98px) {
-                .sidebar {
-                    width: 100%;
-                }
-            }
-            .sidebar .active {
-                border-radius: 5px;
-                box-shadow: 0 2px 5px 0 rgb(0 0 0 / 16%), 0 2px 10px 0 rgb(0 0 0 / 12%);
-            }
-
-            .sidebar-sticky {
-                position: relative;
-                top: 0;
-                height: calc(100vh - 48px);
-                padding-top: 0.5rem;
-                overflow-x: hidden;
-                overflow-y: auto; /* Scrollable contents if viewport is shorter than content. */
-            }</style>
-    </head>
-    <body>
-
-        <!--Main Navigation-->
-        <header>
-            <jsp:include page="LeftAdmin.jsp"></jsp:include>
-
-
-            </header>
-            <!--Main Navigation-->
-
-            <!--Main layout-->
-            <main>
-                <div class="container pt-4">
-
-
-
-
-                    <!--Section: Quan Ly tai Khoan-->
-                    <section class="mb-4">
-                        <div class="card">
-                            <div class="card-header py-3 row">
-                                <div class="col-sm-3">
-                                    <h5 class="mb-0 text-left" id="">
-                                        <strong>Quản lý nhà cung cấp</strong>
-                                    </h5>
-                                </div>
-
-                                <div class="col-sm-9 text-right">
-                                    <a href="#addEmployeeModal"  class="btn btn-success" data-toggle="modal"><i class="material-icons">&#xE147;</i></a>
-
-                                    <form action="xuatExcelSupplierControl" method="get"> 
-                                        <button type="submit" class="mb-0 text-center btn btn-primary">Xuất file Excel</button> 
-                                    </form>    
-                                </div>
-
-                            </div>
-
-                        <c:if test="${error!=null }">
-                            <div class="alert alert-danger" role="alert">
-                                ${error}
-                            </div>
-                        </c:if>
-                        <c:if test="${mess!=null }">
-                            <div class="alert alert-success" role="alert">
-                                ${mess}
-                            </div>
-                        </c:if>
-
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover text-nowrap">
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">ID</th>
-                                            <th scope="col">Tên nhà cung cấp</th>
-                                            <th scope="col">Số điện thoại</th>
-                                            <th scope="col">Email</th> 
-                                            <th scope="col">Địa chỉ</th> 
-                                            <th scope="col">Phân phối cho</th> 
-                                            <th scope="col">Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <c:forEach items="${listAllSupplier}" var="o">
-
-                                            <tr>
-                                                <td>${o.idSupplier}</td>
-                                                <td>${o.nameSupplier}</td>
-                                                <td>${o.phoneSupplier}</td>
-                                                <td>${o.emailSupplier}</td>
-                                                <td>${o.addressSupplier}</td> 
-                                                <c:forEach items="${listAllCategory}" var="t">
-                                                    <c:if test="${o.cateID==t.cid }">
-                                                        <td>${t.cname }</td>
-                                                    </c:if> 
-                                                </c:forEach> 
-                                                <td>
-                                                    <a href="deleteSupplier?id=${o.idSupplier}"><button type="button" class="btn btn-danger"><i class="material-icons" data-toggle="tooltip" title="Delete">&#xE872;</i></button></a>
-                                                </td> 
-                                            </tr>
-                                        </c:forEach>
-
-
-                                    </tbody>
-                                </table>
-                            </div>
+    <!-- Modal Thêm Nhà Cung Cấp -->
+    <div id="addSupplierModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <form action="addSupplier" method="post">
+                    <div class="modal-header">						
+                        <h5 class="modal-title font-weight-bold">Thêm nhà cung cấp mới</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Đóng">&times;</button>
+                    </div>
+                    <div class="modal-body">					
+                        <div class="form-group">
+                            <label class="font-weight-bold">Tên nhà cung cấp (*)</label>
+                            <input name="nameSupplier" type="text" class="form-control" placeholder="Ví dụ: Công ty TNHH Phân Phối Nike VN" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Số điện thoại (*)</label>
+                            <input name="phoneSupplier" type="tel" class="form-control" placeholder="Ví dụ: 0912345678" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Email liên hệ (*)</label>
+                            <input name="emailSupplier" type="email" class="form-control" placeholder="contact@supplier.vn" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Địa chỉ kho / trụ sở (*)</label>
+                            <input name="addressSupplier" type="text" class="form-control" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành..." required>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Phân phối thương hiệu</label>
+                            <select name="cateID" class="form-control">
+                                <c:forEach items="${listAllCategory}" var="t">
+                                    <option value="${t.cid}"><c:out value="${t.cname}" /></option>
+                                </c:forEach>
+                            </select>
                         </div>
                     </div>
-                </section>
-                <!--Section: Quan Ly tai Khoan-->
-            </div>
-
-
-        </main>
-
-        <!-- Edit Modal HTML -->
-        <div id="addEmployeeModal" class="modal fade">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <form action="addSupplier" method="post">
-                        <div class="modal-header">						
-                            <h4 class="modal-title">Thêm nhà cung cấp</h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                        </div>
-                        <div class="modal-body">					
-                            <div class="form-group">
-                                <label>Tên nhà cung cấp</label>
-                                <input name="nameSupplier" type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Số điện thoại</label>
-                                <input name="phoneSupplier" type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Email</label>
-                                <input name="emailSupplier" type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Địa chỉ</label>
-                                <input name="addressSupplier" type="text" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Cung cấp cho</label>
-                                <select name="cateID" class="form-select" aria-label="Default select example">
-                                    <c:forEach items="${listAllCategory}" var="t">
-                                        <option value="${t.cid}">${t.cname}</option>
-                                    </c:forEach>
-                                </select>
-                            </div>
-
-
-
-
-                        </div>
-                        <div class="modal-footer">
-                            <input type="button" class="btn btn-default" data-dismiss="modal" value="Cancel">
-                            <input type="submit" class="btn btn-success" value="Add">
-                        </div>
-                    </form>
-                </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Hủy bỏ</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-check mr-1"></i> Thêm đối tác</button>
+                    </div>
+                </form>
             </div>
         </div>
+    </div>
 
-        <script src="js/manager.js" type="text/javascript"></script>
-
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <!--Main layout-->
-        <!-- SCRIPTS -->
-        <!-- JQuery -->
-        <script src="https://mdbootstrap.com/previews/ecommerce-demo/js/jquery-3.4.1.min.js"></script>
-        <!-- Bootstrap tooltips -->
-        <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/popper.min.js"></script>
-        <!-- Bootstrap core JavaScript -->
-        <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/bootstrap.js"></script>
-        <!-- MDB core JavaScript -->
-        <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/mdb.min.js"></script>
-        <!-- MDB Ecommerce JavaScript -->
-        <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/mdb.ecommerce.min.js"></script>
-        <!-- MDB -->
-        <script type="text/javascript" src="js/mdb.min.js"></script>
-
-        <script src="https://mdbootstrap.com/api/snippets/static/download/MDB5-Free_3.8.1/js/mdb.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
-
-
-        <script type="text/javascript" src="https://mdbootstrap.com/wp-content/themes/mdbootstrap4/js/plugins/mdb-plugins-gathered.min.js"></script>
-        <!-- MDB -->
-        <script type="text/javascript" src="js/mdb.min.js"></script>
-
-    </body>
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180" role="img" aria-label="Chưa có hình ảnh">
+  <rect width="240" height="180" fill="#f0f2f5"/>
+  <g fill="none" stroke="#c3c8d2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 118h60l22-16 26 8c8 3 12 8 12 14v6H62z"/>
+    <path d="M62 118V96c0-4 3-7 7-7h10"/>
+    <path d="M96 130v-6M120 130v-6M144 130v-6"/>
+  </g>
+  <text x="120" y="156" font-family="Inter, Arial, sans-serif" font-size="12" fill="#9aa1ac" text-anchor="middle">Chưa có hình ảnh</text>
+</svg>

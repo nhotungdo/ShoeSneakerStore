@@ -16,6 +16,8 @@ public class ProductWithCategory {
     private double price;
     private String title;
     private String description;
+    private Integer cateID;
+    private Integer sellID;
     private String model;
     private String color;
     private String delivery;
@@ -39,6 +41,14 @@ public class ProductWithCategory {
         this.image3 = image3;
         this.image4 = image4;
         this.cname = cname;
+    }
+
+    public ProductWithCategory(int id, String name, String image, double price, String title, String description,
+            Integer cateID, Integer sellID, String model, String color, String delivery,
+            String image2, String image3, String image4, String cname) {
+        this(id, name, image, price, title, description, model, color, delivery, image2, image3, image4, cname);
+        this.cateID = cateID;
+        this.sellID = sellID;
     }
 
     public ProductWithCategory() {
@@ -90,6 +100,22 @@ public class ProductWithCategory {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Integer getCateID() {
+        return cateID;
+    }
+
+    public void setCateID(Integer cateID) {
+        this.cateID = cateID;
+    }
+
+    public Integer getSellID() {
+        return sellID;
+    }
+
+    public void setSellID(Integer sellID) {
+        this.sellID = sellID;
     }
 
     public String getModel() {
@@ -152,4 +178,4 @@ public class ProductWithCategory {
     public String toString() {
         return "ProductWithCategory{" + "id=" + id + ", name=" + name + ", image=" + image + ", price=" + price + ", title=" + title + ", description=" + description + ", model=" + model + ", color=" + color + ", delivery=" + delivery + ", image2=" + image2 + ", image3=" + image3 + ", image4=" + image4 + ", cname=" + cname + '}';
     }
-} 
+}

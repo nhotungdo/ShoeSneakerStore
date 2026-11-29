@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -45,7 +45,7 @@ public class AddAccountControl extends HttpServlet {
        
         
         
-        DAO dao = new DAO();
+        AccountDAO dao = new AccountDAO();
         dao.insertAccount(user, pass, isSell, isAdmin, email);
         request.setAttribute("mess", "Account Added!");
 

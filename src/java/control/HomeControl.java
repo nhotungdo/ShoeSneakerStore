@@ -6,9 +6,9 @@
 package control;
 
 import dao.DAO;
+import context.DBContext;
 import entity.Category;
 import entity.Product;
-import entity.ProductWithCategory;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
+import java.util.Collections;
 
 /**
  *
@@ -42,50 +42,21 @@ public class HomeControl extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         
         //b1: get data from dao
-        DAO dao = new DAO();
-        List<Category> listC = dao.getAllCategory();
-        
-        // Lấy sản phẩm theo từng thương hiệu
-        List<ProductWithCategory> nikeProducts = dao.getNikeProducts();
-        List<ProductWithCategory> adidasProducts = dao.getAdidasProducts();
-        List<ProductWithCategory> mlbProducts = dao.getMLBProducts();
-        List<ProductWithCategory> pumaProducts = dao.getPumaProducts();
-        List<ProductWithCategory> filaProducts = dao.getFilaProducts();
-        List<ProductWithCategory> newBalanceProducts = dao.getNewBalanceProducts();
-        List<ProductWithCategory> otherProducts = dao.getOtherProducts();
-        
-        // Tạo map phân loại sản phẩm
-        Map<String, List<ProductWithCategory>> categorizedProducts = new HashMap<>();
-        if (!nikeProducts.isEmpty()) {
-            categorizedProducts.put("Giày Nike", nikeProducts);
+        List<Category> listC = Collections.emptyList();
+        Map<String, List<entity.ProductWithCategory>> categorizedProducts = Collections.emptyMap();
+        List<Product> allProducts = Collections.emptyList();
+        DBContext database = new DBContext();
+        if (database.isConnected()) {
+            database.closeConnection();
+            DAO dao = new DAO();
+            listC = dao.getAllCategory();
+            categorizedProducts = dao.getProductsGroupedByCategory();
+            allProducts = dao.getAllProduct();
+        } else {
+            request.setAttribute("databaseUnavailable", true);
         }
-        if (!adidasProducts.isEmpty()) {
-            categorizedProducts.put("Giày Adidas", adidasProducts);
-        }
-        if (!mlbProducts.isEmpty()) {
-            categorizedProducts.put("Giày MLB", mlbProducts);
-        }
-        if (!pumaProducts.isEmpty()) {
-            categorizedProducts.put("Giày Puma", pumaProducts);
-        }
-        if (!filaProducts.isEmpty()) {
-            categorizedProducts.put("Giày Fila", filaProducts);
-        }
-        if (!newBalanceProducts.isEmpty()) {
-            categorizedProducts.put("Giày New Balance", newBalanceProducts);
-        }
-        if (!otherProducts.isEmpty()) {
-            categorizedProducts.put("Giày Khác", otherProducts);
-        }
-        
-        // Get total number of products
-        int totalProduct = dao.countAllProduct();
-        
-        // Get top selling products for banner section
-        List<Product> topProducts = dao.getTop3();
-        
-        // Get all products for fallback
-        List<Product> allProducts = dao.getAllProduct();
+        int totalProduct = allProducts.size();
+        List<Product> topProducts = allProducts.subList(0, Math.min(3, allProducts.size()));
         
         //b2: set data to jsp
         request.setAttribute("listCC", listC);

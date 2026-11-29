@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.ProductDAO;
 import entity.Product;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -37,29 +37,14 @@ public class CategoryControl extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         String cateID = request.getParameter("cid");
         //da lay dc category id ve roi
-        DAO dao = new DAO();
+        ProductDAO dao = new ProductDAO();
         List<Product> list = dao.getProductByCID(cateID);
         //in list p day
-        PrintWriter out = response.getWriter();
-        for(Product o : list) {
-        	out.println(" <div class=\"product col-12 col-md-6 col-lg-4\">\r\n"
-        			+ "                                <div class=\"card\">\r\n"
-        			+ "                                    <img class=\"card-img-top\" src=\""+o.getImage()+"\" alt=\"Card image cap\">\r\n"
-        			+ "                                    <div class=\"card-body\">\r\n"
-        			+ "                                        <h4 class=\"card-title show_txt\"><a href=\"detail?pid="+o.getId()+"\" title=\"View Product\">"+o.getName()+"</a></h4>\r\n"
-        			+ "                                        <p class=\"card-text show_txt\">"+o.getTitle()+"</p>\r\n"
-        			+ "                                        <div class=\"row\">\r\n"
-        			+ "                                            <div class=\"col\">\r\n"
-        			+ "                                                <p class=\"btn btn-danger btn-block\">"+o.getPrice()+" $</p>\r\n"
-        			+ "                                            </div>\r\n"
-        			+ "                                            <div class=\"col\">\r\n"
-        			+ "                                                <a href=\"#\" class=\"btn btn-success btn-block\">Add to cart</a>\r\n"
-        			+ "                                            </div>\r\n"
-        			+ "                                        </div>\r\n"
-        			+ "                                    </div>\r\n"
-        			+ "                                </div>\r\n"
-        			+ "                            </div>");
-        }
+
+        // Dung chung fragment productGrid.jsp -> card giong het card server-render
+        request.setAttribute("listP", list);
+        request.getRequestDispatcher("/WEB-INF/jspf/productGrid.jsp").forward(request, response);
+
         
         
 

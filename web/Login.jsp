@@ -1,292 +1,71 @@
-﻿<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-<!------ Include the above in your HEAD tag ---------->
-
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:set var="showSignup" value="${showSignup or (pageContext.request.method eq 'GET' and (param.mode eq 'signup' or requestScope['jakarta.servlet.forward.servlet_path'] eq '/signup'))}" />
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
-        
-
-        <title>Login Form</title>
-        <style>
-           
-            .auth-wrapper {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 100vh;
-                background-color: #f5f5f5;
-            }
-
-            .auth-container {
-                background: #fff;
-                padding: 2rem;
-                border-radius: 8px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-                width: 100%;
-                max-width: 400px;
-            }
-
-            .auth-form-outer {
-                text-align: center;
-            }
-
-            .auth-form-title {
-                font-size: 1.5rem;
-                margin-bottom: 1.5rem;
-                color: #333;
-            }
-
-            .auth-external-container {
-                margin-bottom: 1.5rem;
-            }
-
-            .auth-external-list ul {
-                list-style: none;
-                padding: 0;
-                display: flex;
-                justify-content: center;
-                gap: 1rem;
-            }
-
-            .auth-external-list ul li a {
-                color: #333;
-                font-size: 1.2rem;
-            }
-
-            .auth-sgt {
-                font-size: 0.9rem;
-                color: #666;
-                margin-top: 0.5rem;
-            }
-
-            .auth-form-input {
-                width: 100%;
-                padding: 0.75rem;
-                margin-bottom: 1rem;
-                border: 1px solid #ddd;
-                border-radius: 4px;
-                font-size: 1rem;
-            }
-
-            .input-icon {
-                position: relative;
-            }
-
-            .input-icon .show-password {
-                position: absolute;
-                right: 10px;
-                top: 50%;
-                transform: translateY(-50%);
-                cursor: pointer;
-                color: #666;
-            }
-
-            .btn.active {
-                display: flex;
-                align-items: center;
-                margin-bottom: 1rem;
-                font-size: 0.9rem;
-                color: #666;
-            }
-
-            .btn.active input {
-                margin-right: 0.5rem;
-            }
-
-            .footer-action {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-
-            .auth-submit {
-                background-color: #007bff;
-                color: #fff;
-                border: none;
-                padding: 0.75rem 1.5rem;
-                border-radius: 4px;
-                cursor: pointer;
-                font-size: 1rem;
-            }
-
-            .auth-btn-direct {
-                color: #007bff;
-                text-decoration: none;
-                font-size: 1rem;
-            }
-
-            .auth-forgot-password {
-                margin-top: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .auth-forgot-password a {
-                color: #007bff;
-                text-decoration: none;
-            }
-
-       
-            .auth-action-right {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 50%; 
-                background-color: #f8f9fa; 
-                padding: 2rem;
-            }
-
-            .auth-image {
-                max-width: 100%;
-                height: auto;
-            }
-
-            .auth-image img {
-                width: 100%;
-                height: auto;
-                border-radius: 8px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
-            }
-
-    
-            .auth-container {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                background: #fff;
-                border-radius: 8px;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-                width: 100%;
-                max-width: 800px; 
-            }
-
-     
-            .auth-action-left {
-                width: 50%; 
-                padding: 2rem;
-            }
-        </style>
-    </head>
-    <body>
-        <jsp:include page="Menu.jsp"></jsp:include>
-
-            <div id="logreg-forms">
-            <c:if test="${error!=null }">
-                <div class="alert alert-danger" role="alert">
-                    ${error}
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${showSignup ? 'Đăng ký' : 'Đăng nhập'} | Shoes Sneaker</title>
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css">
+    <script src="${pageContext.request.contextPath}/js/login_register.js" defer></script>
+</head>
+<body class="auth-page">
+    <header class="auth-nav">
+        <a class="auth-brand" href="${pageContext.request.contextPath}/home" aria-label="Shoes Sneaker - Trang chủ"><span>S</span> Shoes<em>Sneaker</em></a>
+        <a class="auth-back" href="${pageContext.request.contextPath}/shop">Khám phá cửa hàng <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="auth-layout" id="logreg-forms" data-auth-mode="${showSignup ? 'signup' : 'login'}">
+        <aside class="auth-story" aria-label="Shoes Sneaker">
+            <img class="auth-story__image" src="${pageContext.request.contextPath}/images/vector.jpg" alt="Bộ sưu tập giày sneaker nhiều phong cách">
+            <div class="auth-story__content">
+                <span class="auth-kicker">FOR EVERY STEP.</span>
+                <h1>Phong cách riêng.<br>Dấu ấn của bạn.</h1>
+                <p>Đôi giày phù hợp cho mọi hành trình. Khám phá bộ sưu tập và tìm phong cách thuộc về bạn.</p>
+                <div class="auth-story__tags"><span>Đa dạng thương hiệu</span><span>Đổi hàng dễ dàng</span></div>
+            </div>
+            <span class="auth-story__edition">SHOES SNEAKER / EVERYDAY COLLECTION</span>
+        </aside>
+        <div class="auth-content">
+            <div class="auth-form-card">
+                <div class="auth-tabs" aria-label="Tài khoản">
+                    <a href="${pageContext.request.contextPath}/login" data-auth-tab="login" class="${showSignup ? '' : 'is-active'}" ${showSignup ? '' : 'aria-current="page"'}>Đăng nhập</a>
+                    <a href="${pageContext.request.contextPath}/login?mode=signup" data-auth-tab="signup" class="${showSignup ? 'is-active' : ''}" ${showSignup ? 'aria-current="page"' : ''}>Đăng ký</a>
                 </div>
-            </c:if>
-            <c:if test="${mess!=null }">
-                <div class="alert alert-success" role="alert">
-                    ${mess}
-                </div>
-            </c:if>
-            <div class="auth-wrapper">
-                <div class="auth-container">
-                    <div class="auth-action-left">
-                        <div class="auth-form-outer">
-                            <h2 class="auth-form-title">Sign In</h2>
-                           
-                            <form class="login-form" action="login" method="post">
-                                <input name="user" value="${username}" type="text" class="auth-form-input" placeholder="Username" required autofocus>
-                                <div class="input-icon">
-                                    <input name="pass" value="${password}" type="password" class="auth-form-input" placeholder="Password" required>
-                                    <i class="fa fa-eye show-password"></i>
-                                </div>
-                                <label class="btn active">
-                                    <input type="checkbox" name="remember" value="1">
-                                    <i class="fa fa-square-o"></i><i class="fa fa-check-square-o"></i> 
-                                    <span> Remember me</span>
-                                </label>
-                                <div class="footer-action">
-                                    <input type="submit" value="Sign In" class="auth-submit">
-                                    <a href="#" id="btn-signup" class="auth-btn-direct">Sign Up</a>
-                                </div>
-                            </form>
-                            <div class="auth-forgot-password">
-                                <a href="forgot-password.jsp">Forgot Password?</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="auth-action-right">
-                        <div class="auth-image">
-                            <img src="<c:url value='images/vector.jpg'/>" alt="login">
-                        </div>
-                    </div>
-                    <script src="<c:url value='js/login_register.js'/>"></script>
+                <c:if test="${not empty error}"><div class="auth-alert auth-alert--error" role="alert"><c:out value="${error}" /></div></c:if>
+                <c:if test="${not empty mess}"><div class="auth-alert auth-alert--success" role="status"><c:out value="${mess}" /></div></c:if>
 
-                    <!-- Form Sign Up -->
-                    <div class="auth-wrapper" id="signup-form" style="display: none;">
-                        <div class="auth-container">
-                            <div class="auth-action-left">
-                                <div class="auth-form-outer">
-                                    <h2 class="auth-form-title">Sign Up</h2>
-                                    <form class="login-form" action="signup" method="post">
-                                        <input name="user" value="${signupUser}" type="text" class="auth-form-input" placeholder="Username" required autofocus>
-                                        <input name="pass" type="password" class="auth-form-input" placeholder="Password" required>
-                                        <input name="repass" type="password" class="auth-form-input" placeholder="Repeat Password" required>
-                                        <input name="email" type="email" class="auth-form-input" placeholder="Email" required>
-                                        <div class="footer-action">
-                                            <input type="submit" value="Sign Up" class="auth-submit">
-                                            <a href="#" id="cancel_signup" class="auth-btn-direct">Back</a>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <section id="login-panel" ${showSignup ? 'hidden' : ''}>
+                    <span class="auth-kicker auth-kicker--accent">CHÀO MỪNG TRỞ LẠI</span>
+                    <h2>Đăng nhập tài khoản</h2>
+                    <p class="auth-description">Tiếp tục hành trình tìm kiếm đôi giày yêu thích.</p>
+                    <form class="login-form auth-form" action="${pageContext.request.contextPath}/login" method="post">
+                        <div class="auth-field"><label for="login-user">Tên đăng nhập</label><input id="login-user" name="user" value="<c:out value='${username}'/>" type="text" placeholder="Nhập tên đăng nhập" autocomplete="username" required></div>
+                        <div class="auth-field"><label for="login-pass">Mật khẩu</label><div class="auth-password"><input id="login-pass" name="pass" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required><button type="button" data-password-toggle="login-pass" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button></div></div>
+                        <div class="auth-options"><label class="auth-check"><input type="checkbox" name="remember" value="1" ${not empty cookie.userC.value ? 'checked' : ''}> Ghi nhớ đăng nhập</label><a href="${pageContext.request.contextPath}/forgotPassword">Quên mật khẩu?</a></div>
+                        <button type="submit" class="auth-submit">Đăng nhập <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="auth-switch">Chưa có tài khoản? <a id="btn-signup" href="${pageContext.request.contextPath}/login?mode=signup" data-auth-tab="signup">Đăng ký ngay</a></p>
+                </section>
 
-                </div>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-                <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-                <script>
-                    function toggleResetPswd(e) {
-                        e.preventDefault();
-                        $('#logreg-forms .form-signin').toggle(); // display:block or none
-                        $('#logreg-forms .form-reset').toggle(); // display:block or none
-                    }
-
-                    function toggleSignUp(e) {
-                        e.preventDefault();
-                        $('#logreg-forms > .auth-wrapper > .auth-container > .auth-action-left').toggle();
-                        $('#logreg-forms > .auth-wrapper > .auth-container > .auth-action-right').toggle();
-                        $('#signup-form').toggle();
-                    }
-
-                    $(() => {
-                        // Login Register Form
-                        $('#logreg-forms #forgot_pswd').click(toggleResetPswd);
-                        $('#logreg-forms #cancel_reset').click(toggleResetPswd);
-                        $('#logreg-forms #btn-signup').click(toggleSignUp);
-                        $('#logreg-forms #cancel_signup').click(toggleSignUp);
-                    });
-
-                    window.addEventListener("load", function loadAmountCart() {
-                        $.ajax({
-                            url: "${pageContext.request.contextPath}/loadAllAmountCart",
-                            type: "get", //send it through get method
-                            data: {
-
-                            },
-                            success: function (responseData) {
-                                document.getElementById("amountCart").innerHTML = responseData;
-                            }
-                        });
-                    }, false);
-                </script>
-                <c:if test="${showSignup}">
-                    <script>
-                        $(function () {
-                            $('#btn-signup').trigger('click');
-                        });
-                    </script>
-                </c:if>
-                </body>
-                </html>
+                <section id="signup-panel" ${showSignup ? '' : 'hidden'}>
+                    <span class="auth-kicker auth-kicker--accent">BẮT ĐẦU HÀNH TRÌNH MỚI</span>
+                    <h2>Tạo tài khoản của bạn</h2>
+                    <p class="auth-description">Gia nhập Shoes Sneaker để mua sắm và theo dõi đơn hàng dễ dàng hơn.</p>
+                    <form class="auth-form" id="signup-form" action="${pageContext.request.contextPath}/signup" method="post">
+                        <div class="auth-field"><label for="signup-user">Tên đăng nhập</label><input id="signup-user" name="user" value="<c:out value='${signupUser}'/>" type="text" placeholder="Chọn tên đăng nhập" autocomplete="username" required></div>
+                        <div class="auth-field"><label for="signup-email">Địa chỉ email</label><input id="signup-email" name="email" value="<c:out value='${showSignup ? param.email : ""}'/>" type="email" placeholder="ban@example.com" autocomplete="email" required></div>
+                        <div class="auth-field"><label for="signup-pass">Mật khẩu</label><div class="auth-password"><input id="signup-pass" name="pass" type="password" placeholder="Tạo mật khẩu" autocomplete="new-password" required><button type="button" data-password-toggle="signup-pass" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button></div></div>
+                        <div class="auth-field"><label for="signup-repass">Xác nhận mật khẩu</label><div class="auth-password"><input id="signup-repass" name="repass" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" aria-describedby="password-match" required><button type="button" data-password-toggle="signup-repass" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button></div><small id="password-match" aria-live="polite"></small></div>
+                        <button type="submit" class="auth-submit">Tạo tài khoản <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="auth-switch">Đã có tài khoản? <a id="cancel_signup" href="${pageContext.request.contextPath}/login" data-auth-tab="login">Đăng nhập</a></p>
+                </section>
+                <div class="auth-form-foot"><span aria-hidden="true">◇</span> Mua sắm dễ dàng. Phong cách mỗi ngày.</div>
+            </div>
+        </div>
+    </main>
+    <footer class="auth-footer"><span>© Shoes Sneaker</span><span>YOUR STYLE. YOUR NEXT STEP.</span></footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import entity.Account;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -40,9 +40,30 @@ public class EditProfileControl extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
         String email = request.getParameter("email");
-        DAO dao = new DAO();
+        AccountDAO dao = new AccountDAO();
 
-        dao.editProfile(username, password, email, id);
+        username = username == null ? "" : username.trim();
+        email = email == null ? "" : email.trim();
+        if (username.isEmpty() || password == null || password.isEmpty()
+                || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            request.setAttribute("error", "Vui lòng nhập tên đăng nhập, mật khẩu và email hợp lệ.");
+            request.getRequestDispatcher("EditProfile.jsp").forward(request, response);
+            return;
+        }
+        Account existing = dao.checkAccountExist(username);
+        if (existing != null && existing.getId() != id) {
+            request.setAttribute("error", "Tên đăng nhập đã được sử dụng.");
+            request.getRequestDispatcher("EditProfile.jsp").forward(request, response);
+            return;
+        }
+        try {
+            dao.saveProfile(username, password, email, id);
+        } catch (java.sql.SQLException ex) {
+            log("Khong the cap nhat ho so", ex);
+            request.setAttribute("error", "Không thể cập nhật tài khoản. Vui lòng thử lại.");
+            request.getRequestDispatcher("EditProfile.jsp").forward(request, response);
+            return;
+        }
 
         // Cap nhat lai doi tuong trong session
         a.setUser(username);

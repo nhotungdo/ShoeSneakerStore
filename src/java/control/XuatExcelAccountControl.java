@@ -4,7 +4,7 @@
  */
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import entity.Account;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -44,7 +44,7 @@ public class XuatExcelAccountControl extends HttpServlet {
             return;
         }
 
-        DAO dao = new DAO();
+        AccountDAO dao = new AccountDAO();
         List<Account> list = dao.getAllAccount();
 
         XSSFWorkbook workbook = new XSSFWorkbook();

@@ -1,97 +1,77 @@
-﻿<%-- 
-    Document   : forgot_password
-    Created on : Mar 18, 2025, 9:31:57 PM
-    Author     : MY PC
---%>
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-         pageEncoding="ISO-8859-1"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<link
-    href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-    rel="stylesheet" id="bootstrap-css">
-<script
-src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-<script
-src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-<!------ Include the above in your HEAD tag ---------->
-
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <link rel="stylesheet"
-              href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-              integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
-              crossorigin="anonymous">
-        <link rel="stylesheet"
-              href="https://use.fontawesome.com/releases/v5.3.1/css/all.css"
-              integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU"
-              crossorigin="anonymous">
-        <link href="css/login.css" rel="stylesheet" type="text/css" />
-        <title>Forgot Password Form</title>
-    </head>
-    <body>
-        <jsp:include page="Menu.jsp"></jsp:include>
-            <div id="logreg-forms">
-                <form class="form-signin" action="forgotPassword" method="post">
-                    <h1 class="h3 mb-3 font-weight-normal" style="text-align: center"> Forgot Password</h1>
-                    <p class="text-success">${mess}</p>
-                <p class="text-danger">${error}</p>
-                <label for="username">Username</label>
-                <input name="username" type="text" id="username" class="form-control" placeholder="Username" required="" autofocus="">
-                <label for="email">Email</label>
-                <input name="email" type="text" id="email" class="form-control" placeholder="Email" required="" autofocus="">
-                <button class="btn btn-success btn-block" type="submit"><i class="fas fa-sign-in-alt"></i> Retrieve</button> 
-            </form>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quên mật khẩu | Shoes Sneaker</title>
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css" />
+</head>
 
+<body class="auth-page">
+    <header class="auth-nav">
+        <a class="auth-brand" href="${pageContext.request.contextPath}/home"
+            aria-label="Shoes Sneaker - Trang chủ"><span>S</span> Shoes<em>Sneaker</em></a>
+        <a class="auth-back" href="${pageContext.request.contextPath}/login">Quay lại đăng nhập
+            <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="auth-layout">
+        <aside class="auth-story" aria-label="Shoes Sneaker">
+            <img class="auth-story__image" src="${pageContext.request.contextPath}/images/vector.jpg"
+                alt="Bộ sưu tập giày sneaker nhiều phong cách" />
+            <div class="auth-story__content">
+                <span class="auth-kicker">KHÔI PHỤC TÀI KHOẢN</span>
+                <h1>Quên mật khẩu?<br>Không sao cả.</h1>
+                <p>
+                    Nhập đúng tên đăng nhập và email bạn đã dùng khi tạo tài khoản, chúng tôi sẽ gửi
+                    mật khẩu vào hộp thư đó.
+                </p>
+                <div class="auth-story__tags"><span>Gửi qua email</span><span>Hỗ trợ 8:00 - 22:00</span></div>
+            </div>
+            <span class="auth-story__edition">SHOES SNEAKER / ACCOUNT RECOVERY</span>
+        </aside>
+
+        <div class="auth-content">
+            <div class="auth-form-card">
+                <span class="auth-kicker auth-kicker--accent">LẤY LẠI MẬT KHẨU</span>
+                <h2>Quên mật khẩu</h2>
+                <p class="auth-description">Mật khẩu sẽ được gửi tới email bạn đăng ký.</p>
+
+                <c:if test="${not empty error}">
+                    <div class="auth-alert auth-alert--error" role="alert"><c:out value="${error}" /></div>
+                </c:if>
+                <c:if test="${not empty mess}">
+                    <div class="auth-alert auth-alert--success" role="status"><c:out value="${mess}" /></div>
+                </c:if>
+
+                <form class="auth-form" action="forgotPassword" method="post">
+                    <div class="auth-field">
+                        <label for="username">Tên đăng nhập</label>
+                        <input id="username" name="username" type="text" placeholder="Tên đăng nhập của bạn"
+                            autocomplete="username" required autofocus />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="ban@example.com"
+                            autocomplete="email" required />
+                    </div>
+
+                    <button class="auth-submit" type="submit">Gửi mật khẩu qua email <span
+                            aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="auth-switch">Đã nhớ ra? <a href="${pageContext.request.contextPath}/login">Đăng nhập</a></p>
+                <div class="auth-form-foot"><span aria-hidden="true">◇</span> Mua sắm dễ dàng. Phong cách mỗi ngày.</div>
+            </div>
         </div>
+    </main>
 
+    <footer class="auth-footer"><span>© Shoes Sneaker</span><span>YOUR STYLE. YOUR NEXT STEP.</span></footer>
+</body>
 
-        <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-        <script
-            src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
-        <script>
-            function toggleResetPswd(e) {
-                e.preventDefault();
-                $('#logreg-forms .form-signin').toggle(); // display:block or none
-                $('#logreg-forms .form-reset').toggle() ;// display:block or none
-            }
-
-            function toggleSignUp(e) {
-                e.preventDefault();
-                $('#logreg-forms .form-signin').toggle(); // display:block or none
-                $('#logreg-forms .form-signup').toggle(); // display:block or none
-            }
-
-            $(() => {
-                // Login Register Form
-                $('#logreg-forms #forgot_pswd').click(toggleResetPswd);
-                $('#logreg-forms #cancel_reset').click(toggleResetPswd);
-                $('#logreg-forms #btn-signup').click(toggleSignUp);
-                $('#logreg-forms #cancel_signup').click(toggleSignUp);
-            });
-
-            window.addEventListener("load", function loadAmountCart() {
-                $.ajax({
-                    url: "${pageContext.request.contextPath}/loadAllAmountCart",
-                    type: "get", //send it through get method
-                    data: {
-
-                    },
-                    success: function (responseData) {
-                        document.getElementById("amountCart").innerHTML = responseData;
-                    }
-                });
-            }, false);
-        </script>
-    </body>
 </html>

@@ -61,8 +61,10 @@ public class OrderControl extends HttpServlet {
         String email = trim(request.getParameter("email"));
         String address = trim(request.getParameter("deliveryAddress"));
 
-        if (name.isEmpty() || phone.isEmpty() || email.isEmpty() || address.isEmpty()) {
-            request.setAttribute("error", "Vui lòng nhập đầy đủ họ tên, số điện thoại, email và địa chỉ giao hàng.");
+        if (name.isEmpty() || name.length() > 100 || address.isEmpty() || address.length() > 255
+                || !phone.matches("\\+?[0-9 ()-]{8,20}") || email.length() > 150
+                || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            request.setAttribute("error", "Vui lòng nhập họ tên, số điện thoại, email và địa chỉ giao hàng hợp lệ.");
             request.getRequestDispatcher("Order.jsp").forward(request, response);
             return;
         }
@@ -90,8 +92,25 @@ public class OrderControl extends HttpServlet {
 
     private void showOrderForm(HttpServletRequest request, HttpServletResponse response, Account a)
             throws ServletException, IOException {
-        if (new DAO().getCartByAccountID(a.getId()).isEmpty()) {
+        DAO dao = new DAO();
+        java.util.List<entity.Cart> cart = dao.getCartByAccountID(a.getId());
+        if (cart.isEmpty()) {
             request.setAttribute("error", "Giỏ hàng của bạn đang trống.");
+        } else {
+            java.util.List<entity.Product> listProduct = dao.getAllProduct();
+            double totalMoney = 0;
+            for (entity.Cart c : cart) {
+                for (entity.Product p : listProduct) {
+                    if (c.getProductID() == p.getId()) {
+                        totalMoney += p.getPrice() * c.getAmount();
+                    }
+                }
+            }
+            double totalMoneyVAT = totalMoney * 1.1;
+            request.setAttribute("listCart", cart);
+            request.setAttribute("listProduct", listProduct);
+            request.setAttribute("totalMoney", totalMoney);
+            request.setAttribute("totalMoneyVAT", totalMoneyVAT);
         }
         request.getRequestDispatcher("Order.jsp").forward(request, response);
     }

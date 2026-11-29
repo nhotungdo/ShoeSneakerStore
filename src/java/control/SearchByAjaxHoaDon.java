@@ -44,7 +44,18 @@ public class SearchByAjaxHoaDon extends HttpServlet {
             date = request.getParameter("date");
         }
         DAO dao = new DAO();
-        List<Invoice> listInvoiceByDate = dao.searchByNgayXuat(date);
+        List<Invoice> listInvoiceByDate;
+        if (date == null || date.trim().isEmpty()) {
+            listInvoiceByDate = dao.getAllInvoice();
+        } else {
+            try {
+                date = java.time.LocalDate.parse(date).toString();
+            } catch (java.time.format.DateTimeParseException ex) {
+                response.sendError(400, "Ngay khong hop le");
+                return;
+            }
+            listInvoiceByDate = dao.searchByNgayXuat(date);
+        }
         List<Account> listAllAccount = dao.getAllAccount();
         PrintWriter out = response.getWriter(); 
         double total;
@@ -55,8 +66,8 @@ public class SearchByAjaxHoaDon extends HttpServlet {
         	out.println("<tr>\r\n"
         			+ "                  <th scope=\"row\"></th>\r\n"
         			+ "                  <td>"+o.getMaHD()+"</td>\r\n"
-        			+ "                  <td>"+a.getUser()+"</td>\r\n"
-        			+ "                  <td>"+total+"</td>\r\n"
+                    + "                  <td>"+Html.escape(a.getUser())+"</td>\r\n"
+                    + "                  <td>"+Html.money(total)+"</td>\r\n"
         			+ "                  <td>"+o.getDate()+"</td> \r\n"
         			+ "                  <td><button type=\"button\" class=\"btn btn-outline-primary btn-sm\" onclick=\"viewDetail("+o.getMaHD()+")\"><i class=\"fas fa-eye mr-1\"></i> Xem chi tiết</button></td> \r\n"
         			+ "                </tr>");

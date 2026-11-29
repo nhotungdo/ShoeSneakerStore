@@ -1,0 +1,40 @@
+<%@ page pageEncoding="UTF-8" %>
+<%--
+    productCard.jspf - Mot card san pham dung chung cho Home / Shop / Detail
+    va cho fragment AJAX productGrid.jsp.
+
+    File nay duoc include TINH (compile-time) ben trong <c:forEach var="o">,
+    nen no doc truc tiep doi tuong page-scope "o" (entity.Product).
+
+    Yeu cau truoc khi include:
+      - bien page-scope "ssCtx" (da dat trong head.jspf)
+      - da include /WEB-INF/jspf/money.jspf de co taglib "fmt"
+    Van phai giu directive pageEncoding de Jasper doc dung tieng Viet trong file.
+--%>
+<article class="ss-product-card">
+    <div class="ss-product-card__media">
+        <a href="${ssCtx}/detail?pid=${o.id}" tabindex="-1" aria-hidden="true">
+            <c:set var="ssCardImage" value="${empty o.image ? ssCtx.concat('/images/placeholder.svg') : o.image}" />
+            <img src="${ssCardImage}" alt="<c:out value='${o.name}' />" loading="lazy" />
+        </a>
+    </div>
+
+    <div class="ss-product-card__body">
+        <h3 class="ss-product-card__title">
+            <a href="${ssCtx}/detail?pid=${o.id}"><c:out value="${o.name}" /></a>
+        </h3>
+
+        <c:if test="${not empty o.title}">
+            <p class="ss-product-card__meta"><c:out value="${o.title}" /></p>
+        </c:if>
+
+        <p class="ss-price">
+            <span class="ss-price__now"><fmt:formatNumber value="${o.price}" maxFractionDigits="0" />đ</span>
+        </p>
+
+        <a class="ss-btn ss-btn--primary ss-btn--sm ss-btn--block ss-product-card__cta"
+            href="${ssCtx}/detail?pid=${o.id}">
+            <i class="fa fa-shopping-cart" aria-hidden="true"></i> Xem chi tiết
+        </a>
+    </div>
+</article>

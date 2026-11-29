@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.CartDAO;
 import entity.Account;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -43,13 +43,16 @@ public class SubAmountCartControl extends HttpServlet {
         	return;
         }
         int accountID = a.getId();
-        int productID = Integer.parseInt(request.getParameter("productID"));
-        int amount = Integer.parseInt(request.getParameter("amount"));
-        amount-=1;
-        DAO dao = new DAO();
-        dao.editAmountCart(accountID, productID, amount);
-        request.setAttribute("mess", "Da giam so luong!");
-        request.getRequestDispatcher("managerCart").forward(request, response);
+        try {
+            int cartID = Integer.parseInt(request.getParameter("cartID"));
+            new CartDAO().changeQuantity(accountID, cartID, -1);
+            response.sendRedirect("managerCart");
+        } catch (NumberFormatException ex) {
+            response.sendError(400, "Ma gio hang khong hop le");
+        } catch (java.sql.SQLException ex) {
+            log("Khong the giam so luong", ex);
+            response.sendError(500, "Khong the cap nhat gio hang");
+        }
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
@@ -64,7 +67,7 @@ public class SubAmountCartControl extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
     }
 
     /**

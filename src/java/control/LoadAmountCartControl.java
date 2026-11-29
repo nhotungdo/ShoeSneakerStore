@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.CartDAO;
 import entity.Account;
 import entity.Cart;
 import java.io.IOException;
@@ -46,7 +46,7 @@ public class LoadAmountCartControl extends HttpServlet {
         	return;
         }
         int accountID = a.getId();
-        DAO dao = new DAO();
+        CartDAO dao = new CartDAO();
         List<Cart> list = dao.getCartByAccountID(accountID);
         totalAmountCart = list.size();
         

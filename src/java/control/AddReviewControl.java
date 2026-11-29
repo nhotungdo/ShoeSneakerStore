@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.ReviewDAO;
 import entity.Account;
 import entity.Review;
 import java.io.IOException;
@@ -36,21 +36,36 @@ public class AddReviewControl extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
+        request.setCharacterEncoding("UTF-8");
         HttpSession session = request.getSession();
         Account a = (Account) session.getAttribute("acc");
         if(a==null) {
-        	response.sendRedirect("login");
+            response.sendError(401, "Vui long dang nhap de danh gia");
         	return;
         }
         int accountID = a.getId();
         String contentReview = request.getParameter("contentReview");
-        int productID = Integer.parseInt(request.getParameter("productID"));
-        
-        DAO dao = new DAO();
-        dao.insertReview(accountID, productID, contentReview);
-      
-        Review newReview = new Review();
-        newReview = dao.getNewReview(accountID, productID);
+        ReviewDAO dao = new ReviewDAO();
+        Review newReview;
+        try {
+            int productID = Integer.parseInt(request.getParameter("productID"));
+            if (contentReview == null || contentReview.trim().isEmpty() || contentReview.length() > 5000) {
+                response.sendError(400, "Danh gia phai co tu 1 den 5000 ky tu");
+                return;
+            }
+            if (!dao.hasPurchased(accountID, productID)) {
+                response.sendError(403, "Ban chi co the danh gia san pham da mua");
+                return;
+            }
+            newReview = dao.createReview(accountID, productID, contentReview.trim());
+        } catch (NumberFormatException ex) {
+            response.sendError(400, "San pham khong hop le");
+            return;
+        } catch (java.sql.SQLException ex) {
+            log("Khong the luu danh gia", ex);
+            response.sendError(500, "Khong the luu danh gia");
+            return;
+        }
         PrintWriter out = response.getWriter();
 
         
@@ -60,11 +75,11 @@ public class AddReviewControl extends HttpServlet {
             		+ "              <div class=\"media-body\">\r\n"
             		+ "                <div class=\"d-flex justify-content-between\">\r\n"
             		+ "                  <p class=\"mt-1 mb-2\">\r\n"
-            		+ "                    <strong>"+a.getUser()+"</strong>\r\n"
-            		+ "                    <span>� </span><span>"+newReview.getDateReview()+"</span>\r\n"
+                    + "                    <strong>"+Html.escape(a.getUser())+"</strong>\r\n"
+                    + "                    <span>&middot; </span><span>"+newReview.getDateReview()+"</span>\r\n"
             		+ "                  </p>\r\n"
             		+ "                </div>\r\n"
-            		+ "                <p class=\"mb-0\">"+newReview.getContentReview()+"</p>\r\n"
+                    + "                <p class=\"mb-0\">"+Html.escape(newReview.getContentReview())+"</p>\r\n"
             		+ "              </div>\r\n"
             		+ "            </div>\r\n"
             		+ "            <hr>    ");
@@ -83,7 +98,7 @@ public class AddReviewControl extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
     }
 
     /**

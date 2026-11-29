@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.SupplierDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -43,7 +43,7 @@ public class AddSupplierControl extends HttpServlet {
         String addressSupplier = request.getParameter("addressSupplier");
         String cateID = request.getParameter("cateID");
         
-        DAO dao = new DAO();
+        SupplierDAO dao = new SupplierDAO();
         dao.insertSupplier(nameSupplier, phoneSupplier, emailSupplier, addressSupplier, cateID);
         request.setAttribute("mess", "Supplier Added!");
         request.getRequestDispatcher("managerSupplier").forward(request, response);

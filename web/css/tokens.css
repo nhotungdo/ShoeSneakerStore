@@ -1,0 +1,98 @@
+/* ==========================================================================
+   ShoeSneakerStore - Design tokens
+   Phase 0 cua ke hoach lam lai giao dien. Moi gia tri thiet ke dung chung
+   deu khai bao o day, khong hard-code mau/kich thuoc trong trang.
+   ========================================================================== */
+
+:root {
+    /* ---- Brand ---- */
+    --ss-brand-900: #0b0d11;
+    --ss-brand-800: #111318;
+    --ss-brand-700: #1b1f26;
+    --ss-brand-600: #23272f;
+    --ss-brand-500: #343a44;
+
+    /* ---- Accent (CTA) ---- */
+    --ss-accent-700: #a82f1b;
+    --ss-accent-600: #c93a23;
+    --ss-accent-500: #e8452c;
+    --ss-accent-400: #ff6a4d;
+    --ss-accent-100: #ffe7e1;
+
+    /* ---- Surface ---- */
+    --ss-bg: #f6f7f9;
+    --ss-surface: #ffffff;
+    --ss-surface-2: #f0f2f5;
+    --ss-surface-3: #e9ecf1;
+
+    /* ---- Text & border ---- */
+    --ss-text: #14161a;
+    --ss-text-muted: #6b7280;
+    --ss-text-soft: #9aa1ac;
+    --ss-text-invert: #ffffff;
+    --ss-text-invert-muted: #b3b9c4;
+    --ss-border: #e5e7eb;
+    --ss-border-strong: #d3d7de;
+
+    /* ---- Status ---- */
+    --ss-success: #12a150;
+    --ss-success-bg: #e6f7ee;
+    --ss-warning: #b7791f;
+    --ss-warning-bg: #fdf5e4;
+    --ss-danger: #dc2626;
+    --ss-danger-bg: #fdecec;
+    --ss-info: #2563eb;
+    --ss-info-bg: #e8f0fe;
+
+    /* ---- Radius ---- */
+    --ss-r-sm: 6px;
+    --ss-r-md: 10px;
+    --ss-r-lg: 16px;
+    --ss-r-pill: 999px;
+
+    /* ---- Shadow ---- */
+    --ss-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.06);
+    --ss-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+    --ss-shadow-md: 0 4px 10px rgba(16, 24, 40, 0.07), 0 10px 24px rgba(16, 24, 40, 0.06);
+    --ss-shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.14);
+
+    /* ---- Spacing scale (4px base) ---- */
+    --ss-sp-1: 4px;
+    --ss-sp-2: 8px;
+    --ss-sp-3: 12px;
+    --ss-sp-4: 16px;
+    --ss-sp-5: 24px;
+    --ss-sp-6: 32px;
+    --ss-sp-7: 48px;
+    --ss-sp-8: 64px;
+
+    /* ---- Layout ---- */
+    --ss-container: 1200px;
+    --ss-header-h: 72px;
+    --ss-header-h-sm: 56px;
+    --ss-sidebar-w: 240px;
+
+    /* ---- Typography ---- */
+    --ss-font: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ss-font-display: var(--ss-font);
+    --ss-fs-xs: 12px;
+    --ss-fs-sm: 14px;
+    --ss-fs-md: 16px;
+    --ss-fs-lg: 18px;
+    --ss-fs-xl: 24px;
+    --ss-fs-2xl: 32px;
+    --ss-fs-3xl: 48px;
+    --ss-fs-4xl: 64px;
+    --ss-lh-tight: 1.2;
+    --ss-lh-base: 1.6;
+    --ss-lh-loose: 1.75;
+
+    /* ---- Motion ---- */
+    --ss-t-fast: 150ms ease;
+    --ss-t: 250ms ease;
+
+    /* ---- Layers ---- */
+    --ss-z-header: 1030;
+    --ss-z-drawer: 1040;
+    --ss-z-top: 1050;
+}

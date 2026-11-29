@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import entity.Account;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -67,7 +67,7 @@ public class LoginControl extends HttpServlet {
         }
         username = username.trim();
 
-        Account account = new DAO().login(username, password);
+        Account account = new AccountDAO().login(username, password);
         if (account == null) {
             request.setAttribute("error", "Tên đăng nhập hoặc mật khẩu không đúng!");
             request.setAttribute("username", username);

@@ -1,0 +1,94 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%--
+    footer.jspf - Khung footer dung chung cho storefront.
+    Giu id="backToTop" (hanh vi chuyen sang js/app.js) va cac URL cu.
+--%>
+<c:set var="ssCtx" value="${pageContext.request.contextPath}" />
+<footer class="ss-footer">
+    <div class="ss-container ss-footer__grid">
+        <div>
+            <a class="ss-brand ss-brand--light" href="${ssCtx}/home" aria-label="Shoes Sneaker - Trang chủ">
+                <span class="ss-brand__mark" aria-hidden="true">S</span>
+                <span class="ss-brand__text">Shoes<em>Sneaker</em></span>
+            </a>
+            <p class="ss-footer__text">
+                Chuyên cung cấp giày sneaker chính hãng, chất lượng đảm bảo và giá cả hợp lý.
+                Đồng hành cùng bạn trong mọi phong cách thời trang.
+            </p>
+            <div class="ss-footer__social">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="ss-footer__title">Sản phẩm</h4>
+            <ul class="ss-footer__links">
+                <li><a href="${ssCtx}/shop">Tất cả sản phẩm</a></li>
+                <li><a href="${ssCtx}/shop">Giày Nike</a></li>
+                <li><a href="${ssCtx}/shop">Giày Adidas</a></li>
+                <li><a href="${ssCtx}/shop">Giày MLB</a></li>
+                <li><a href="${ssCtx}/shop">Giày Puma</a></li>
+                <li><a href="${ssCtx}/shop">Giày New Balance</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="ss-footer__title">Hỗ trợ</h4>
+            <ul class="ss-footer__links">
+                <li><a href="${ssCtx}/managerCart">Giỏ hàng của tôi</a></li>
+                <li><a href="${ssCtx}/invoiceDetail">Đơn hàng của tôi</a></li>
+                <li><a href="${ssCtx}/editProfile">Cập nhật tài khoản</a></li>
+                <li><a href="${ssCtx}/forgotPassword">Quên mật khẩu</a></li>
+                <li><a href="#">Chính sách đổi trả</a></li>
+                <li><a href="#">Chính sách bảo hành</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="ss-footer__title">Liên hệ</h4>
+            <ul class="ss-footer__contact">
+                <li>
+                    <i class="fa fa-map-marker" aria-hidden="true"></i>
+                    <span>Ngõ 789 Thái Hà, Đống Đa, Hà Nội</span>
+                </li>
+                <li>
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                    <span>0931 982 568</span>
+                </li>
+                <li>
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                    <span>shoesneaker@gmail.com</span>
+                </li>
+                <li>
+                    <i class="fa fa-clock-o" aria-hidden="true"></i>
+                    <span>8:00 - 22:00 (Thứ 2 - Chủ nhật)</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="ss-footer__bottom">
+        <div class="ss-container ss-footer__bottom-inner">
+            <p>&copy; 2024 <strong>Shoes Sneaker</strong>. Tất cả quyền được bảo lưu.</p>
+            <div class="ss-footer__pay" aria-label="Phương thức thanh toán">
+                <span class="ss-muted">Thanh toán:</span>
+                <i class="fab fa-cc-visa" aria-hidden="true"></i>
+                <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
+                <i class="fab fa-cc-paypal" aria-hidden="true"></i>
+                <i class="fa fa-money" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="ss-backtop" type="button" aria-label="Lên đầu trang">
+        <i class="fa fa-chevron-up" aria-hidden="true"></i>
+    </button>
+</footer>
+<c:if test="${empty ssAppJsLoaded}">
+    <c:set var="ssAppJsLoaded" value="1" scope="request" />
+    <script src="${ssCtx}/js/app.js" data-ctx="${ssCtx}"></script>
+</c:if>

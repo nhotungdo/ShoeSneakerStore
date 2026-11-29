@@ -5,9 +5,10 @@
 --%>
 
 <%@page import="java.util.List"%>
-<%@page import="your.package.name.Category"%> <!-- Thay your.package.name bằng package chứa class Category -->
-<%@page import="your.package.name.Product"%> <!-- Thay your.package.name bằng package chứa class Product -->
+<%@page import="entity.Category"%>
+<%@page import="entity.Product"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="/WEB-INF/jspf/money.jspf" %>
 <div class="col-sm-3">
     <!-- Categories Card -->
     <div class="card bg-light mb-3">
@@ -47,7 +48,7 @@
             <img class="img-fluid rounded" src="<%= p.getImage() %>" alt="<%= p.getName() %>" style="max-width: 100%; height: auto;" />
             <h5 class="card-title mt-3"><%= p.getName() %></h5>
             <p class="card-text text-muted"><%= p.getTitle() %></p>
-            <p class="bloc_left_price text-success font-weight-bold"><%= p.getPrice() %> $</p>
+            <p class="bloc_left_price text-success font-weight-bold"><fmt:formatNumber value="<%= p.getPrice() %>" maxFractionDigits="0" />đ</p>
             <%
                 } else {
             %>

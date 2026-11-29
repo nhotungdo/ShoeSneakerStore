@@ -5,7 +5,8 @@
 
 package control;
 
-import dao.DAO;
+import dao.CartDAO;
+import dao.ProductDAO;
 import entity.Account;
 import entity.Cart;
 import java.io.IOException;
@@ -38,7 +39,6 @@ public class AddCartControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         request.setCharacterEncoding("UTF-8"); 
-        int productID = Integer.parseInt(request.getParameter("pid"));
         HttpSession session = request.getSession();
         Account a = (Account) session.getAttribute("acc");
         if(a == null) {
@@ -46,23 +46,21 @@ public class AddCartControl extends HttpServlet {
         	return;
         }
         int accountID = a.getId();
-        int amount = Integer.parseInt(request.getParameter("quantity"));
         String size = request.getParameter("size");
-        
-        DAO dao = new DAO();
-        Cart cartExisted = dao.checkCartExist(accountID,productID);
-        int amountExisted;
-        String sizeExisted;
-        if(cartExisted != null) {
-        	 amountExisted = cartExisted.getAmount();
-        	 dao.editAmountAndSizeCart(accountID,productID, (amountExisted+amount), size);
-        	 request.setAttribute("mess", "Da tang so luong san pham!");
-        	 request.getRequestDispatcher("managerCart").forward(request, response);
-        }
-        else {
-        	  dao.insertCart(accountID, productID, amount, size);
-        	  request.setAttribute("mess", "Da them san pham vao gio hang!");
-        	  request.getRequestDispatcher("managerCart").forward(request, response);
+        try {
+            int productID = Integer.parseInt(request.getParameter("pid"));
+            int amount = Integer.parseInt(request.getParameter("quantity"));
+            if (productID < 1 || new ProductDAO().getProductByID(String.valueOf(productID)) == null) {
+                response.sendError(404, "San pham khong ton tai");
+                return;
+            }
+            new CartDAO().addItem(accountID, productID, amount, size == null ? null : size.trim());
+            response.sendRedirect("managerCart");
+        } catch (IllegalArgumentException ex) {
+            response.sendError(400, "So luong phai tu 1 den 999 va phai chon kich thuoc hop le.");
+        } catch (java.sql.SQLException ex) {
+            log("Khong the them vao gio hang", ex);
+            response.sendError(500, "Khong the cap nhat gio hang. Vui long thu lai.");
         }
       
     }
@@ -79,7 +77,7 @@ public class AddCartControl extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
     }
 
     /**

@@ -4,7 +4,7 @@
  */
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import entity.Account;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * Xóa một tài khoản cùng toàn bộ dữ liệu liên quan. Toàn bộ việc xóa nằm trong
- * một transaction ở DAO, nên chỉ báo thành công khi mọi bước đã commit.
+ * một transaction ở AccountDAO, nên chỉ báo thành công khi mọi bước đã commit.
  *
  * @author MY PC
  */
@@ -54,7 +54,7 @@ public class DeleteAccountControl extends HttpServlet {
         }
 
         try {
-            new DAO().deleteAccountWithData(targetID);
+            new AccountDAO().deleteAccountWithData(targetID);
         } catch (SQLException ex) {
             log("Xoa tai khoan " + targetID + " that bai", ex);
             showError(request, response, "Xóa tài khoản thất bại, dữ liệu được giữ nguyên. "

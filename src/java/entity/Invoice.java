@@ -23,6 +23,15 @@ public class Invoice {
         this.date = date;
     }
 
+    public Invoice(int maHD, int accountID, double total, Date date,
+            String receiverName, String receiverPhone, String receiverEmail, String shippingAddress) {
+        this(maHD, accountID, total, date);
+        this.receiverName = receiverName;
+        this.receiverPhone = receiverPhone;
+        this.receiverEmail = receiverEmail;
+        this.shippingAddress = shippingAddress;
+    }
+
     public int getMaHD() {
         return maHD;
     }

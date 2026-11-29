@@ -4,7 +4,7 @@
  */
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import entity.Account;
 import entity.Email;
 import entity.EmailUtils;
@@ -45,7 +45,7 @@ public class ForgotPasswordControl extends HttpServlet {
             String emailAddress = request.getParameter("email");
             String username = request.getParameter("username");
 
-            DAO dao = new DAO();
+            AccountDAO dao = new AccountDAO();
             Account account = dao.checkAccountExistByUsernameAndEmail(username, emailAddress);
             if (account == null) {
                 request.setAttribute("error", "Email hoac username sai!");

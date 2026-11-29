@@ -17,6 +17,8 @@ public class Product {
     private double price;
     private String title;
     private String description;
+    private Integer cateID;
+    private Integer sellID;
     private String model;
     private String color;
     private String delivery;
@@ -39,6 +41,14 @@ public class Product {
         this.image2 = image2;
         this.image3 = image3;
         this.image4 = image4;
+    }
+
+    public Product(int id, String name, String image, double price, String title, String description,
+            Integer cateID, Integer sellID, String model, String color, String delivery,
+            String image2, String image3, String image4) {
+        this(id, name, image, price, title, description, model, color, delivery, image2, image3, image4);
+        this.cateID = cateID;
+        this.sellID = sellID;
     }
 
     public Product() {
@@ -98,6 +108,22 @@ public class Product {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public Integer getCateID() {
+        return cateID;
+    }
+
+    public void setCateID(Integer cateID) {
+        this.cateID = cateID;
+    }
+
+    public Integer getSellID() {
+        return sellID;
+    }
+
+    public void setSellID(Integer sellID) {
+        this.sellID = sellID;
     }
 
     public String getModel() {

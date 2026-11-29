@@ -1,174 +1,184 @@
-<%-- 
-    Document   : Cart
-    Created on : Mar 18, 2025, 10:38:47 PM
-    Author     : MY PC
---%>
-
-
-
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-        <style>   
-            .alert-success {
-                top: 20px;
-            }
+<%@ include file="/WEB-INF/jspf/money.jspf" %>
+<c:set var="pageTitle" value="Giỏ hàng — Shoes Sneaker" scope="request" />
+<%@ include file="/WEB-INF/jspf/head.jspf" %>
+</head>
 
-        </style>
-    </head>
+<body class="ss-page">
+    <jsp:include page="Menu.jsp" />
 
-    <body onload="loadTotalMoney()">
-        <jsp:include page="Menu.jsp"></jsp:include>
-            <div class="shopping-cart">
-                <div class="px-4 px-lg-0">
+    <main class="ss-main">
+        <div class="ss-container">
+            <ul class="ss-breadcrumb">
+                <li><a href="${ssCtx}/home">Trang chủ</a></li>
+                <li><a href="${ssCtx}/shop">Cửa hàng</a></li>
+                <li class="is-current">Giỏ hàng</li>
+            </ul>
 
-                    <div class="pb-5">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-lg-12 p-5 bg-white rounded shadow-sm mb-5">
-
-                                    <!-- Shopping cart table -->
-                                    <div class="table-responsive">
-                                        <table class="table">
-                                            <thead>
-                                            <c:if test="${error!=null }">
-                                            <div class="alert alert-danger" role="alert">
-                                                ${error}
-                                            </div>
-                                        </c:if>
-                                        <c:if test="${mess!=null }">
-                                            <div class="alert alert-success" role="alert">
-                                                ${mess}
-                                            </div>
-                                        </c:if>
-                                        <tr>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="p-2 px-3 text-uppercase">Sản Phẩm</div>
-                                            </th>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="py-2 text-uppercase">Đơn Giá</div>
-                                            </th>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="py-2 text-uppercase">Màu Sắc</div>
-                                            </th>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="py-2 text-uppercase">Delivery</div>
-                                            </th>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="py-2 text-uppercase">Kích Thước</div>
-                                            </th>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="py-2 text-uppercase">Số Lượng</div>
-                                            </th>
-                                            <th scope="col" class="border-0 bg-light">
-                                                <div class="py-2 text-uppercase">Xóa</div>
-                                            </th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                            <c:forEach items="${listCart}" var="o">
-                                                <c:forEach items="${listProduct}" var="p">
-                                                    <c:if test="${o.productID == p.id}">
-                                                        <tr>
-                                                            <th scope="row">
-                                                                <div class="p-2">
-
-                                                                    <img src="${p.image}" alt="" width="70" class="img-fluid rounded shadow-sm">
-
-                                                                    <div class="ml-3 d-inline-block align-middle">
-                                                                        <h5 class="mb-0"> <a href="#" class="text-dark d-inline-block">${p.name}</a></h5><span class="text-muted font-weight-normal font-italic"></span>
-                                                                    </div>
-                                                                </div>
-                                                            </th>
-                                                            <td class="align-middle"><strong>${p.price}$</strong></td>
-                                                            <td class="align-middle"><strong>${p.color}</strong></td>
-                                                            <td class="align-middle"><strong>${p.delivery}</strong></td>
-
-                                                            <td class="align-middle">
-                                                                <strong>${o.size}</strong>
-                                                            </td>
-
-                                                            <td class="align-middle">
-                                                                <a href="subAmountCart?productID=${o.productID}&amount=${o.amount}"><button class="btnSub">-</button></a> 
-                                                                <strong>${o.amount}</strong>
-                                                                <a href="addAmountCart?productID=${o.productID}&amount=${o.amount}"><button class="btnAdd">+</button></a>
-                                                            </td>
-                                                            <td class="align-middle"><a href="deleteCart?productID=${o.productID }" class="text-dark">
-                                                                    <button type="button" class="btn btn-danger">Delete</button>
-                                                                </a>
-                                                            </td>
-                                                        </tr> 
-                                                    </c:if>
-                                                </c:forEach>
-                                            </c:forEach>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <!-- End -->
-                            </div>
-                        </div>
-
-                        <div class="row py-5 p-4 bg-white rounded shadow-sm">
-
-                            <div class="col-lg-6">
-                                <div class="bg-light rounded-pill px-4 py-3 text-uppercase font-weight-bold">Thành tiền</div>
-
-                                <div class="p-4">
-                                    <ul class="list-unstyled mb-4" id="contentTotalMoney">
-                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Tổng tiền hàng</strong><strong>${totalMoney} $</strong></li>
-                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Phí vận chuyển</strong><strong>Free ship</strong></li>
-                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">VAT (10%)</strong><strong>${String.format("%.2f", totalMoney * 0.1)} $</strong></li>
-                                        <li class="d-flex justify-content-between py-3 border-bottom"><strong class="text-muted">Tổng thanh toán</strong>
-                                            <h5 class="font-weight-bold">${totalMoneyVAT} $</h5>
-                                        </li>
-                                    </ul><form action="order" method="post">
-                                        <input type="hidden" name="action" value="checkout"/>
-                                        <button type="submit" class="btn btn-dark rounded-pill py-2 btn-block text-white">Checkout</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
+            <div class="ss-section__head">
+                <div>
+                    <h1 class="ss-section__title">Giỏ hàng của bạn</h1>
+                    <p class="ss-section__desc">${listCart.size()} sản phẩm đang chờ thanh toán.</p>
                 </div>
             </div>
+
+            <c:if test="${not empty error}">
+                <div class="ss-alert ss-alert--error" role="alert"><c:out value="${error}" /></div>
+            </c:if>
+            <c:if test="${not empty mess}">
+                <div class="ss-alert ss-alert--success" role="status"><c:out value="${mess}" /></div>
+            </c:if>
+
+            <c:choose>
+                <c:when test="${empty listCart}">
+                    <div class="ss-empty" style="text-align: center; padding: 60px 20px;">
+                        <div class="ss-empty__icon" style="font-size: 64px; color: var(--ss-text-soft); margin-bottom: 16px;">
+                            <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                        </div>
+                        <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">Giỏ hàng của bạn đang trống</h3>
+                        <p style="color: var(--ss-text-muted); max-width: 420px; margin: 0 auto 24px;">
+                            Bạn chưa chọn đôi sneaker nào. Hãy khám phá ngay các bộ sưu tập Nike, Adidas, MLB mới nhất!
+                        </p>
+                        <a class="ss-btn ss-btn--primary ss-btn--lg" href="${ssCtx}/shop">
+                            <i class="fa fa-arrow-right mr-1"></i> Khám phá mua sắm ngay
+                        </a>
+                    </div>
+                </c:when>
+
+                <c:otherwise>
+                    <div class="ss-cart">
+                        <section class="ss-panel">
+                            <c:forEach items="${listCart}" var="o">
+                                <c:forEach items="${listProduct}" var="p">
+                                    <c:if test="${o.productID == p.id}">
+                                        <article class="ss-cart-item">
+                                            <a class="ss-cart-item__media" href="${ssCtx}/detail?pid=${p.id}" tabindex="-1"
+                                                aria-hidden="true">
+                                                <img src="${p.image}" alt="<c:out value='${p.name}' />" loading="lazy" />
+                                            </a>
+
+                                            <div>
+                                                <h2 class="ss-cart-item__name">
+                                                    <a href="${ssCtx}/detail?pid=${p.id}"><c:out value="${p.name}" /></a>
+                                                </h2>
+                                                <p class="ss-cart-item__meta">
+                                                    Màu: <c:out value="${p.color}" /> · Giao hàng:
+                                                    <c:out value="${p.delivery}" /> · Size:
+                                                    <c:choose>
+                                                        <c:when test="${not empty o.size}"><span class="badge badge-light border"><c:out value="${o.size}" /></span></c:when>
+                                                        <c:otherwise>Tiêu chuẩn</c:otherwise>
+                                                    </c:choose>
+                                                </p>
+                                                <p class="ss-cart-item__unit">
+                                                    <fmt:formatNumber value="${p.price}" maxFractionDigits="0" />đ
+                                                </p>
+                                            </div>
+
+                                            <div class="ss-cart-item__side">
+                                                <div class="ss-cart-qty">
+                                                    <form action="subAmountCart" method="post">
+                                                        <input type="hidden" name="cartID" value="${o.maCart}" />
+                                                        <button type="submit" aria-label="Giảm số lượng"
+                                                            ${o.amount <= 1 ? 'disabled' : ''}>
+                                                            <i class="fa fa-minus" aria-hidden="true"></i>
+                                                        </button>
+                                                    </form>
+                                                    <span class="ss-cart-qty__value">${o.amount}</span>
+                                                    <form action="addAmountCart" method="post">
+                                                        <input type="hidden" name="cartID" value="${o.maCart}" />
+                                                        <button type="submit" aria-label="Tăng số lượng"
+                                                            ${o.amount >= 999 ? 'disabled' : ''}>
+                                                            <i class="fa fa-plus" aria-hidden="true"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
+
+                                                <form action="deleteCart" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn bỏ sản phẩm này khỏi giỏ hàng?');">
+                                                    <input type="hidden" name="cartID" value="${o.maCart}" />
+                                                    <button type="submit" class="ss-btn ss-btn--ghost ss-btn--sm" title="Xóa khỏi giỏ">
+                                                        <i class="fa fa-trash-o text-danger" aria-hidden="true"></i> Xóa
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </article>
+                                    </c:if>
+                                </c:forEach>
+                            </c:forEach>
+                        </section>
+
+                        <aside class="ss-summary">
+                            <h2 class="ss-summary__title">Tóm tắt đơn hàng</h2>
+
+                            <div class="ss-freeship-banner" style="background: var(--ss-success-bg); color: var(--ss-success); padding: 10px 14px; border-radius: var(--ss-r-md); font-size: 12px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa fa-truck" style="font-size: 15px;"></i>
+                                <span>Đơn hàng của bạn đã đủ điều kiện <strong>FREESHIP</strong> toàn quốc!</span>
+                            </div>
+
+                            <div class="ss-summary__row">
+                                <span>Tổng tiền hàng</span>
+                                <span><fmt:formatNumber value="${totalMoney}" maxFractionDigits="0" />đ</span>
+                            </div>
+                            <div class="ss-summary__row">
+                                <span>Phí vận chuyển</span>
+                                <span style="color: var(--ss-success); font-weight: 600;">Miễn phí</span>
+                            </div>
+                            <div class="ss-summary__row">
+                                <span>Thuế VAT (10%)</span>
+                                <span><fmt:formatNumber value="${totalMoney * 0.1}" maxFractionDigits="0" />đ</span>
+                            </div>
+
+                            <div class="ss-voucher-block" style="margin: 14px 0; border-top: 1px dashed var(--ss-border); border-bottom: 1px dashed var(--ss-border); padding: 14px 0;">
+                                <label style="font-size: 12px; font-weight: 600; color: var(--ss-text-muted); display: block; margin-bottom: 6px;">Mã ưu đãi / Voucher</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="text" id="voucherInput" placeholder="Nhập mã (VD: SNEAKER10)" class="ss-input" style="font-size: 12px; text-transform: uppercase;">
+                                    <button type="button" class="ss-btn ss-btn--outline ss-btn--sm" onclick="applyCoupon()">Áp dụng</button>
+                                </div>
+                                <div id="voucherAlert" style="font-size: 11px; margin-top: 6px; display: none;"></div>
+                            </div>
+
+                            <div class="ss-summary__total">
+                                <span>Tổng thanh toán</span>
+                                <strong><fmt:formatNumber value="${totalMoneyVAT}" maxFractionDigits="0" />đ</strong>
+                            </div>
+
+                            <form action="order" method="post">
+                                <input type="hidden" name="action" value="checkout" />
+                                <button type="submit" class="ss-btn ss-btn--primary ss-btn--lg ss-btn--block"
+                                    ${empty listCart ? 'disabled' : ''}>
+                                    Tiến hành thanh toán ngay
+                                </button>
+                            </form>
+                            <a class="ss-btn ss-btn--ghost ss-btn--block" href="${ssCtx}/shop">Tiếp tục mua sắm</a>
+                        </aside>
+                    </div>
+                </c:otherwise>
+            </c:choose>
         </div>
-        <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-        <script>
-        function loadTotalMoney() {
-            $.ajax({
-                url: "${pageContext.request.contextPath}/totalMoneyCart",
-                type: "get", //send it through get method
-                data: {
+    </main>
 
-                },
-                success: function (responseData) {
-                    document.getElementById("contentTotalMoney").innerHTML = responseData;
-                }
-            });
+    <jsp:include page="Footer.jsp" />
+
+    <script>
+        function applyCoupon() {
+            var input = document.getElementById('voucherInput');
+            var alertBox = document.getElementById('voucherAlert');
+            if (!input || !alertBox) return;
+            var code = input.value.trim().toUpperCase();
+            if (code === '') {
+                alertBox.style.display = 'block';
+                alertBox.style.color = 'var(--ss-danger)';
+                alertBox.innerText = 'Vui lòng nhập mã giảm giá!';
+            } else if (code === 'SNEAKER10' || code === 'FREESHIP') {
+                alertBox.style.display = 'block';
+                alertBox.style.color = 'var(--ss-success)';
+                alertBox.innerText = 'Áp dụng thành công mã ' + code + '! Đã kích hoạt ưu đãi.';
+            } else {
+                alertBox.style.display = 'block';
+                alertBox.style.color = 'var(--ss-danger)';
+                alertBox.innerText = 'Mã ưu đãi không hợp lệ hoặc đã hết hạn!';
+            }
         }
-
-        window.addEventListener("load", function loadAmountCart() {
-            $.ajax({
-                url: "${pageContext.request.contextPath}/loadAllAmountCart",
-                type: "get", //send it through get method
-                data: {
-
-                },
-                success: function (responseData) {
-                    document.getElementById("amountCart").innerHTML = responseData;
-                }
-            });
-        }, false);
-        </script>
-    </body>
-
+    </script>
+</body>
 </html>

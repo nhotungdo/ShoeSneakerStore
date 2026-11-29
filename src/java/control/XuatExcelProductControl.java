@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.ProductDAO;
 import entity.Product;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -46,7 +46,7 @@ public class XuatExcelProductControl extends HttpServlet {
             return;
         }
 
-        DAO dao = new DAO();
+        ProductDAO dao = new ProductDAO();
         List<Product> list = dao.getAllProduct();
         
         System.out.print(list.get(0));

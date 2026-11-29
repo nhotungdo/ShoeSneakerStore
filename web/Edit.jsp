@@ -1,119 +1,38 @@
-
-
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<c:set var="adminTitle" value="Chỉnh sửa sản phẩm" scope="request" />
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Edit</title>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto|Varela+Round">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
-        <link href="css/manager.css" rel="stylesheet" type="text/css"/>
-        <style>
-            img{
-                width: 200px;
-                height: 120px;
-            }
-        </style>
-    <body>
-
-        <div class="container">
-            <div class="table-wrapper">
-                <div class="table-title">
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <h2>Edit <b>Product</b></h2>
-                        </div>
-                        <div class="col-sm-6">
-                        </div>
-                    </div>
-                </div>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chỉnh sửa sản phẩm | Shoes Sneaker</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
+    <%@ include file="/WEB-INF/jspf/admin-head.jspf" %>
+</head>
+<body class="ss-admin">
+    <jsp:include page="LeftAdmin.jsp" />
+    <main><div class="container">
+        <form class="card" action="${pageContext.request.contextPath}/edit" method="post">
+            <div class="card-header"><div><h5>Thông tin sản phẩm #${detail.id}</h5><p>Cập nhật nội dung và giá bán của sản phẩm.</p></div><a class="btn btn-default" href="${pageContext.request.contextPath}/manager">← Danh sách sản phẩm</a></div>
+            <div class="card-body admin-product-form">
+                <input value="${detail.id}" name="id" type="hidden">
+                <div class="form-group"><label for="edit-name">Tên sản phẩm</label><input id="edit-name" name="name" value="<c:out value='${detail.name}'/>" type="text" class="form-control" required></div>
+                <div class="form-group"><label for="edit-price">Giá bán (đ)</label><input id="edit-price" name="price" value="${detail.price}" type="number" min="0" step="any" class="form-control"></div>
+                <div class="form-group"><label for="edit-image">Đường dẫn hình ảnh chính</label><input id="edit-image" name="image" value="<c:out value='${detail.image}'/>" type="text" class="form-control"></div>
+                <div class="form-group"><label for="edit-image2">Hình ảnh bổ sung 2</label><input id="edit-image2" name="image2" value="<c:out value='${detail.image2}'/>" type="text" class="form-control"></div>
+                <div class="form-group"><label for="edit-image3">Hình ảnh bổ sung 3</label><input id="edit-image3" name="image3" value="<c:out value='${detail.image3}'/>" type="text" class="form-control"></div>
+                <div class="form-group"><label for="edit-image4">Hình ảnh bổ sung 4</label><input id="edit-image4" name="image4" value="<c:out value='${detail.image4}'/>" type="text" class="form-control"></div>
+                <div class="form-group"><label for="edit-model">Dòng sản phẩm</label><input id="edit-model" name="model" value="<c:out value='${detail.model}'/>" type="text" class="form-control" required></div>
+                <div class="form-group"><label for="edit-color">Màu sắc</label><input id="edit-color" name="color" value="<c:out value='${detail.color}'/>" type="text" class="form-control" required></div>
+                <div class="form-group"><label for="edit-delivery">Thông tin giao hàng</label><textarea id="edit-delivery" name="delivery" class="form-control" rows="3" required><c:out value="${detail.delivery}" /></textarea></div>
+                <div class="form-group"><label for="edit-category">Danh mục</label><select id="edit-category" name="category" class="form-select"><c:forEach items="${listCC}" var="o"><option value="${o.cid}"><c:out value="${o.cname}" /></option></c:forEach></select></div>
+                <div class="form-group admin-form-wide"><label for="edit-title">Tiêu đề giới thiệu</label><textarea id="edit-title" name="title" class="form-control" rows="2" required><c:out value="${detail.title}" /></textarea></div>
+                <div class="form-group admin-form-wide"><label for="edit-description">Mô tả sản phẩm</label><textarea id="edit-description" name="description" class="form-control" rows="5"><c:out value="${detail.description}" /></textarea></div>
             </div>
-            <div id="editEmployeeModal">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <form action="edit" method="post">
-                            <div class="modal-header">						
-                                <h4 class="modal-title">Edit Product</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                            </div>
-                            <div class="modal-body">					
-                                <div class="form-group">
-                                    <!--                          <label>ID</label> -->
-                                    <input value="${detail.id}" name="id" type="hidden" class="form-control" readonly required>
-                                </div> 
-                                <div class="form-group">
-                                    <label>Name</label>
-                                    <input value="${detail.name}" name="name" type="text" class="form-control" required>
-                                </div>
-                                <div class="form-group">
-                                    <label>Image</label>
-                                    <input value="${detail.image}" name="image" type="text" class="form-control" >
-                                </div>
-                                <div class="form-group">
-                                    <label>Image 2</label>
-                                    <input value="${detail.image2}" name="image2" type="text" class="form-control" >
-                                </div>
-                                <div class="form-group">
-                                    <label>Image 3</label>
-                                    <input value="${detail.image3}" name="image3" type="text" class="form-control" >
-                                </div>
-                                <div class="form-group">
-                                    <label>Image 4</label>
-                                    <input value="${detail.image4}" name="image4" type="text" class="form-control" >
-                                </div>
-                                <div class="form-group">
-                                    <label>Price</label>
-                                    <input value="${detail.price}" name="price" type="text" class="form-control" >
-                                </div>
-                                <div class="form-group">
-                                    <label>Title</label>
-                                    <textarea name="title" class="form-control" required>${detail.title}</textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>Model</label>
-                                    <textarea name="model" class="form-control" required>${detail.model}</textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>Color</label>
-                                    <textarea name="color" class="form-control" required>${detail.color}</textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>Delivery</label>
-                                    <textarea name="delivery" class="form-control" required>${detail.delivery}</textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>Description</label>
-                                    <textarea name="description" class="form-control" >${detail.description}</textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>Category</label>
-                                    <select name="category" class="form-select" aria-label="Default select example">
-                                        <c:forEach items="${listCC}" var="o">
-                                            <option value="${o.cid}">${o.cname}</option>
-                                        </c:forEach>
-                                    </select>
-                                </div>
-
-                            </div>
-                            <div class="modal-footer">
-                                <input type="submit" class="btn btn-success" value="Edit">
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-        <script src="js/manager.js" type="text/javascript"></script>
-    </body>
+            <div class="admin-form-actions"><a class="btn btn-default" href="${pageContext.request.contextPath}/manager">Hủy thay đổi</a><button type="submit" class="btn btn-success"><i class="fas fa-check" aria-hidden="true"></i> Lưu thay đổi</button></div>
+        </form>
+    </div></main>
+</body>
 </html>

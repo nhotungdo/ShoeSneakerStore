@@ -1,0 +1,172 @@
+/* ==========================================================================
+   ShoeSneakerStore - Base (reset + typography + utilities)
+   Toan bo style deu scope trong .ss-page / .ss-header / .ss-footer de khong
+   pha vo cac trang JSP chua migrate.
+   ========================================================================== */
+
+/* ---------- Scoped reset ---------- */
+.ss-page,
+.ss-header,
+.ss-footer,
+.ss-shell {
+    font-family: var(--ss-font);
+    font-size: var(--ss-fs-md);
+    line-height: var(--ss-lh-base);
+    color: var(--ss-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.ss-page *,
+.ss-page *::before,
+.ss-page *::after,
+.ss-header *,
+.ss-header *::before,
+.ss-header *::after,
+.ss-footer *,
+.ss-footer *::before,
+.ss-footer *::after,
+.ss-shell *,
+.ss-shell *::before,
+.ss-shell *::after {
+    box-sizing: border-box;
+}
+
+.ss-page img,
+.ss-header img,
+.ss-footer img,
+.ss-shell img {
+    max-width: 100%;
+    height: auto;
+}
+
+.ss-page a,
+.ss-header a,
+.ss-footer a,
+.ss-shell a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--ss-t-fast);
+}
+
+.ss-page button,
+.ss-header button,
+.ss-footer button,
+.ss-shell button {
+    font-family: inherit;
+}
+
+/* ---------- Typography scale ---------- */
+.ss-page h1,
+.ss-page h2,
+.ss-page h3,
+.ss-page h4,
+.ss-page h5,
+.ss-page h6 {
+    margin: 0 0 var(--ss-sp-3);
+    font-weight: 700;
+    line-height: var(--ss-lh-tight);
+    color: var(--ss-text);
+}
+
+.ss-page h1 { font-size: var(--ss-fs-3xl); letter-spacing: -0.02em; }
+.ss-page h2 { font-size: var(--ss-fs-2xl); letter-spacing: -0.01em; }
+.ss-page h3 { font-size: var(--ss-fs-xl); }
+.ss-page h4 { font-size: var(--ss-fs-lg); }
+.ss-page h5 { font-size: var(--ss-fs-md); }
+.ss-page h6 { font-size: var(--ss-fs-sm); }
+
+.ss-page p {
+    margin: 0 0 var(--ss-sp-3);
+}
+
+.ss-page ul,
+.ss-page ol {
+    margin: 0 0 var(--ss-sp-3);
+    padding-left: var(--ss-sp-5);
+}
+
+.ss-display {
+    font-family: var(--ss-font-display);
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.ss-eyebrow {
+    font-size: var(--ss-fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ss-accent-500);
+}
+
+/* ---------- Layout ---------- */
+.ss-container {
+    width: 100%;
+    max-width: var(--ss-container);
+    margin-inline: auto;
+    padding-inline: var(--ss-sp-4);
+}
+
+.ss-section {
+    padding-block: var(--ss-sp-7);
+}
+
+/* ---------- Utilities ---------- */
+.ss-muted { color: var(--ss-text-muted); }
+.ss-soft { color: var(--ss-text-soft); }
+.ss-center { text-align: center; }
+.ss-nowrap { white-space: nowrap; }
+.ss-hidden { display: none !important; }
+.ss-divider { height: 1px; background: var(--ss-border); border: 0; margin: var(--ss-sp-5) 0; }
+
+.ss-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Accessibility ---------- */
+.ss-page :focus-visible,
+.ss-header :focus-visible,
+.ss-footer :focus-visible,
+.ss-shell :focus-visible {
+    outline: 2px solid var(--ss-accent-500);
+    outline-offset: 2px;
+    border-radius: var(--ss-r-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ss-page *,
+    .ss-header *,
+    .ss-footer *,
+    .ss-shell * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Responsive helpers ---------- */
+@media (max-width: 767.98px) {
+    .ss-hide-sm { display: none !important; }
+    .ss-page h1 { font-size: var(--ss-fs-2xl); }
+    .ss-page h2 { font-size: var(--ss-fs-xl); }
+}
+
+@media (min-width: 768px) {
+    .ss-hide-md-up { display: none !important; }
+}
+
+@media (max-width: 991.98px) {
+    .ss-hide-lg-down { display: none !important; }
+}

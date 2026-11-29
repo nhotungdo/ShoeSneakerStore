@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": [
+        "src/java"
+    ],
+    "java.project.outputPath": "web/WEB-INF/classes",
+    "java.project.referencedLibraries": [
+        "lib/*.jar",
+        "web/WEB-INF/lib/*.jar"
+    ]
+}

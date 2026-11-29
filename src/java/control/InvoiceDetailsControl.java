@@ -1,6 +1,7 @@
 package control;
 
 import dao.DAO;
+import dao.InvoiceDAO;
 import entity.Account;
 import entity.Invoice;
 import entity.InvoiceDetail;
@@ -40,6 +41,10 @@ public class InvoiceDetailsControl extends HttpServlet {
             if (maHDStr != null && !maHDStr.trim().isEmpty()) {
                 try {
                     int maHD = Integer.parseInt(maHDStr);
+                    if (!new InvoiceDAO().canViewInvoice(maHD, acc.getId(), acc.getIsAdmin() == 1)) {
+                        response.sendError(404, "Khong tim thay hoa don");
+                        return;
+                    }
                     List<InvoiceDetail> details = dao.getInvoiceDetailsByInvoiceID(maHD);
                     PrintWriter out = response.getWriter();
                     if (details.isEmpty()) {
@@ -52,14 +57,14 @@ public class InvoiceDetailsControl extends HttpServlet {
                         for (InvoiceDetail d : details) {
                             double itemTotal = d.getPrice() * d.getAmount();
                             grandTotal += itemTotal;
-                            String img = d.getProductImage() != null ? d.getProductImage() : "";
+                            String img = Html.escape(d.getProductImage());
                             out.println("<tr>");
                             out.println("<td style='width: 80px;'><img src='" + img + "' class='img-fluid' style='max-height: 60px;'></td>");
-                            out.println("<td><strong>" + (d.getProductName() != null ? d.getProductName() : ("SP #" + d.getProductID())) + "</strong></td>");
-                            out.println("<td>" + (d.getSize() != null ? d.getSize() : "-") + "</td>");
+                            out.println("<td><strong>" + Html.escape(d.getProductName() != null ? d.getProductName() : ("SP #" + d.getProductID())) + "</strong></td>");
+                            out.println("<td>" + Html.escape(d.getSize() != null ? d.getSize() : "-") + "</td>");
                             out.println("<td>" + d.getAmount() + "</td>");
-                            out.println("<td>$" + String.format("%.2f", d.getPrice()) + "</td>");
-                            out.println("<td>$" + String.format("%.2f", itemTotal) + "</td>");
+                            out.println("<td>" + Html.money(d.getPrice()) + "</td>");
+                            out.println("<td>" + Html.money(itemTotal) + "</td>");
                             out.println("</tr>");
                         }
                         out.println("</tbody>");
@@ -67,10 +72,16 @@ public class InvoiceDetailsControl extends HttpServlet {
                     }
                     return;
                 } catch (NumberFormatException ex) {
-                    response.getWriter().println("<div class='alert alert-danger'>Mã hóa đơn không hợp lệ!</div>");
+                    response.sendError(400, "Ma hoa don khong hop le");
+                    return;
+                } catch (java.sql.SQLException ex) {
+                    log("Khong the kiem tra hoa don", ex);
+                    response.sendError(500, "Khong the tai hoa don");
                     return;
                 }
             }
+            response.sendError(400, "Thieu ma hoa don");
+            return;
         }
 
         // Mac dinh: hien thi danh sach hoa don cua nguoi dung

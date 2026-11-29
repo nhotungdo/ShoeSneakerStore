@@ -1,101 +1,87 @@
-﻿<%-- 
-    Document   : EditProfile
-    Created on : Mar 18, 2025, 10:41:26 PM
-    Author     : MY PC
---%>
-
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-         pageEncoding="ISO-8859-1"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<link
-    href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-    rel="stylesheet" id="bootstrap-css">
-<script
-src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-<script
-src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-<!------ Include the above in your HEAD tag ---------->
-
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <link rel="stylesheet"
-              href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-              integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
-              crossorigin="anonymous">
-        <link rel="stylesheet"
-              href="https://use.fontawesome.com/releases/v5.3.1/css/all.css"
-              integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU"
-              crossorigin="anonymous">
-        <link href="css/login.css" rel="stylesheet" type="text/css" />
-        <title>Edit Profile</title>
-    </head>
-    <body>
-        <jsp:include page="Menu.jsp"></jsp:include>
-            <div id="logreg-forms">
-                <form class="form-signin" action="editProfile" method="post">
-                    <h1 class="h3 mb-3 font-weight-normal" style="text-align: center"> Edit Profile</h1>
-                    <p class="text-success">${mess}</p>
-                <p class="text-danger">${error}</p>
-                <label for="username">Username</label>
-                <input name="username" type="text" id="username" class="form-control" value="${sessionScope.acc.user }" required="" autofocus="">
-                <label for="password">Password</label>
-                <input name="password" type="password" id="password" class="form-control" value="${sessionScope.acc.pass }" required="" autofocus="">
-                <label for="email">Email</label>
-                <input name="email" type="text" id="email" class="form-control" value="${sessionScope.acc.email }" required="" autofocus="">
-                <button class="btn btn-success btn-block" type="submit"><i class="fas fa-sign-in-alt"></i> Edit</button> 
-            </form>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hồ sơ của tôi | Shoes Sneaker</title>
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css" />
+</head>
 
+<body class="auth-page">
+    <header class="auth-nav">
+        <a class="auth-brand" href="${pageContext.request.contextPath}/home"
+            aria-label="Shoes Sneaker - Trang chủ"><span>S</span> Shoes<em>Sneaker</em></a>
+        <a class="auth-back" href="${pageContext.request.contextPath}/home">Về trang chủ
+            <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="auth-layout">
+        <aside class="auth-story" aria-label="Shoes Sneaker">
+            <img class="auth-story__image" src="${pageContext.request.contextPath}/images/vector.jpg"
+                alt="Bộ sưu tập giày sneaker nhiều phong cách" />
+            <div class="auth-story__content">
+                <span class="auth-kicker">TÀI KHOẢN CỦA BẠN</span>
+                <h1>Thông tin đúng.<br>Đơn hàng mượt.</h1>
+                <p>
+                    Cập nhật tên đăng nhập, mật khẩu và email để chúng tôi liên hệ và giao hàng chính xác nhất.
+                </p>
+                <div class="auth-story__tags"><span>Bảo mật tài khoản</span><span>Giao hàng chính xác</span></div>
+            </div>
+            <span class="auth-story__edition">SHOES SNEAKER / MY ACCOUNT</span>
+        </aside>
+
+        <div class="auth-content">
+            <div class="auth-form-card">
+                <span class="auth-kicker auth-kicker--accent">HỒ SƠ CỦA TÔI</span>
+                <h2>Cập nhật tài khoản</h2>
+                <p class="auth-description">
+                    Đang đăng nhập với <strong><c:out value="${sessionScope.acc.user}" /></strong>.
+                </p>
+
+                <c:if test="${not empty error}">
+                    <div class="auth-alert auth-alert--error" role="alert"><c:out value="${error}" /></div>
+                </c:if>
+                <c:if test="${not empty mess}">
+                    <div class="auth-alert auth-alert--success" role="status"><c:out value="${mess}" /></div>
+                </c:if>
+
+                <form class="auth-form" action="editProfile" method="post">
+                    <div class="auth-field">
+                        <label for="username">Tên đăng nhập</label>
+                        <input id="username" name="username" type="text" autocomplete="username"
+                            value="<c:out value='${sessionScope.acc.user}' />" required autofocus />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="password">Mật khẩu</label>
+                        <input id="password" name="password" type="password" autocomplete="new-password"
+                            value="<c:out value='${sessionScope.acc.pass}' />" required />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email"
+                            value="<c:out value='${sessionScope.acc.email}' />" required />
+                    </div>
+
+                    <button class="auth-submit" type="submit">Lưu thay đổi <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="auth-switch">
+                    <a href="${pageContext.request.contextPath}/invoiceDetail">Hóa đơn của tôi</a>
+                    ·
+                    <a href="${pageContext.request.contextPath}/managerCart">Giỏ hàng</a>
+                </p>
+                <div class="auth-form-foot"><span aria-hidden="true">◇</span> Thông tin của bạn được bảo mật.</div>
+            </div>
         </div>
+    </main>
 
+    <footer class="auth-footer"><span>© Shoes Sneaker</span><span>YOUR STYLE. YOUR NEXT STEP.</span></footer>
+</body>
 
-        <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-        <script
-            src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-            integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
-        <script>
-            function toggleResetPswd(e) {
-                e.preventDefault();
-                $('#logreg-forms .form-signin').toggle(); // display:block or none
-                $('#logreg-forms .form-reset').toggle(); // display:block or none
-            }
-
-            function toggleSignUp(e) {
-                e.preventDefault();
-                $('#logreg-forms .form-signin').toggle(); // display:block or none
-                $('#logreg-forms .form-signup').toggle(); // display:block or none
-            }
-
-            $(() => {
-                // Login Register Form
-                $('#logreg-forms #forgot_pswd').click(toggleResetPswd);
-                $('#logreg-forms #cancel_reset').click(toggleResetPswd);
-                $('#logreg-forms #btn-signup').click(toggleSignUp);
-                $('#logreg-forms #cancel_signup').click(toggleSignUp);
-            });
-
-            window.addEventListener("load", function loadAmountCart() {
-                $.ajax({
-                    url: "${pageContext.request.contextPath}/loadAllAmountCart",
-                    type: "get", //send it through get method
-                    data: {
-
-                    },
-                    success: function (responseData) {
-                        document.getElementById("amountCart").innerHTML = responseData;
-                    }
-                });
-            }, false);
-
-        </script>
-    </body>
 </html>

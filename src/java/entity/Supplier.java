@@ -7,10 +7,10 @@ public class Supplier {
     private String phoneSupplier;
     private String emailSupplier;
     private String addressSupplier;
-    private int cateID;
+    private Integer cateID;
 
     public Supplier(int idSupplier, String nameSupplier, String phoneSupplier, String emailSupplier,
-        String addressSupplier, int cateID) {
+        String addressSupplier, Integer cateID) {
 
         this.idSupplier = idSupplier;
         this.nameSupplier = nameSupplier;
@@ -71,11 +71,11 @@ public class Supplier {
         this.addressSupplier = addressSupplier;
     }
 
-    public int getCateID() {
+    public Integer getCateID() {
         return cateID;
     }
 
-    public void setCateID(int cateID) {
+    public void setCateID(Integer cateID) {
         this.cateID = cateID;
     }
 }

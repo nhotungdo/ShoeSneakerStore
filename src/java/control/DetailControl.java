@@ -40,6 +40,10 @@ public class DetailControl extends HttpServlet {
         String id = request.getParameter("pid");
         DAO dao = new DAO();
         Product p = dao.getProductByID(id);
+        if (p == null) {
+            response.sendError(404, "San pham khong ton tai");
+            return;
+        }
         
         int cateIDProductDetail = dao.getCateIDByProductID(id);
         List<Product> listRelatedProduct = dao.getRelatedProduct(cateIDProductDetail);

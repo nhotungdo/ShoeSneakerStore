@@ -1,0 +1,12 @@
+<%@ page pageEncoding="UTF-8" %>
+<script>
+    // Chart.js 2 draws on canvas and does not inherit the page's CSS font.
+    Chart.defaults.global.defaultFontFamily = getComputedStyle(document.body).fontFamily;
+    if (document.fonts) {
+        document.fonts.ready.then(function () {
+            Object.keys(Chart.instances).forEach(function (key) {
+                Chart.instances[key].update(0);
+            });
+        });
+    }
+</script>

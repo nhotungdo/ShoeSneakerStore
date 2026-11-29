@@ -4,7 +4,7 @@
  */
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import java.io.IOException;
 import java.sql.SQLException;
 import jakarta.servlet.ServletException;
@@ -52,7 +52,7 @@ public class SignUpControl extends HttpServlet {
             return;
         }
 
-        DAO dao = new DAO();
+        AccountDAO dao = new AccountDAO();
         if (dao.checkAccountExist(user) != null) {
             showError(request, response, "Tên đăng nhập đã tồn tại!");
             return;

@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.AccountDAO;
 import entity.Account;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -39,7 +39,7 @@ public class ManagerAccountControl extends HttpServlet {
         if (RoleCheck.requireAdmin(request, response) == null) {
             return;
         }
-        DAO dao = new DAO();
+        AccountDAO dao = new AccountDAO();
 
         List<Account> list = dao.getAllAccount();
 

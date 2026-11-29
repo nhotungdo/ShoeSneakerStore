@@ -10,7 +10,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 body {
     color: #566787;
     background: #f5f5f5;
-    font-family: 'Varela Round', sans-serif;
+    font-family: var(--ss-font, "Inter", "Segoe UI", Arial, sans-serif);
     font-size: 13px;
 }
 

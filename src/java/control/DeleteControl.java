@@ -4,7 +4,7 @@
  */
 package control;
 
-import dao.DAO;
+import dao.ProductDAO;
 import java.io.IOException;
 import java.sql.SQLException;
 import jakarta.servlet.ServletException;
@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Xóa một sản phẩm cùng dữ liệu liên quan (số lượng đã bán, đánh giá, giỏ hàng).
- * Việc xóa nằm trong một transaction ở DAO nên chỉ báo thành công khi đã commit.
+ * Việc xóa nằm trong một transaction ở ProductDAO nên chỉ báo thành công khi đã commit.
  *
  * @author MY PC
  */
@@ -46,7 +46,7 @@ public class DeleteControl extends HttpServlet {
         }
 
         try {
-            new DAO().deleteProductWithData(productID);
+            new ProductDAO().deleteProductWithData(productID);
         } catch (SQLException ex) {
             log("Xoa san pham " + productID + " that bai", ex);
             showError(request, response, "Xóa sản phẩm thất bại, dữ liệu được giữ nguyên. "

@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.InvoiceDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -38,7 +38,7 @@ public class DoanhThuTheoThangControl extends HttpServlet {
             return;
         }
 
-        DAO dao = new DAO();
+        InvoiceDAO dao = new InvoiceDAO();
         double totalMoneyMonth1 = dao.totalMoneyMonth(1);
         double totalMoneyMonth2 = dao.totalMoneyMonth(2);
         double totalMoneyMonth3 = dao.totalMoneyMonth(3);

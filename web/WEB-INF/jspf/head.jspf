@@ -1,0 +1,24 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%--
+    head.jspf - Phan dau tai lieu dung chung cho cac trang da migrate.
+    Truoc khi include, trang goi nen set:
+      <c:set var="pageTitle" value="..." scope="request"/>
+      <c:set var="pageDesc"  value="..." scope="request"/>   (tuy chon)
+    Trang van tu mo <body> va tu include header.jspf.
+--%>
+<c:set var="ssCtx" value="${pageContext.request.contextPath}" />
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${empty pageTitle ? 'Shoes Sneaker' : pageTitle}</title>
+    <c:if test="${not empty pageDesc}">
+        <meta name="description" content="${pageDesc}" />
+    </c:if>
+    <link rel="icon" href="${ssCtx}/images/placeholder.svg" type="image/svg+xml" />
+    <%@ include file="/WEB-INF/jspf/assets.jspf" %>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css" />
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>

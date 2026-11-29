@@ -5,7 +5,7 @@
 
 package control;
 
-import dao.DAO;
+import dao.ProductDAO;
 import entity.Account;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -57,7 +57,7 @@ public class AddControl extends HttpServlet {
         int sid = account.getId();
         
         
-        DAO dao = new DAO();
+        ProductDAO dao = new ProductDAO();
         dao.insertProduct(pname, pimage, pprice, ptitle, pdescription, pcategory, sid, pmodel, pcolor, pdelivery, pimage2, pimage3, pimage4);
         request.setAttribute("mess", "Product Added!");
         request.getRequestDispatcher("manager").forward(request, response);

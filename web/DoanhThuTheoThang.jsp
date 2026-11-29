@@ -1,180 +1,34 @@
-<%-- 
-    Document   : DoanhThuTheoThang
-    Created on : Mar 19, 2025, 12:30:00 AM
-    Author     : MY PC
---%>
-
+<%@page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<c:set var="adminTitle" value="Doanh thu theo tháng" scope="request" />
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="ISO-8859-1">
-        <title>Statistic</title>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta http-equiv="x-ua-compatible" content="ie=edge">
-        <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-        <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-        <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-        <!------ Include the above in your HEAD tag ------>
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-        <link href="css/style.css" rel="stylesheet" type="text/css"/> 
-
-
-
-        <!-- Font Awesome -->
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
-        <!-- Bootstrap core CSS -->
-        <link rel="stylesheet" href="https://mdbootstrap.com/previews/ecommerce-demo/css/bootstrap.min.css">
-        <!-- Material Design Bootstrap -->
-        <link rel="stylesheet" href="https://mdbootstrap.com/previews/ecommerce-demo/css/mdb-pro.min.css">
-        <!-- Material Design Bootstrap Ecommerce -->
-        <link rel="stylesheet" href="https://mdbootstrap.com/previews/ecommerce-demo/css/mdb.ecommerce.min.css">
-        <!-- Your custom styles (optional) -->
-        <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-        <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-        <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-        <!------ Include the above in your HEAD tag ------>
-        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-        <link href="css/style.css" rel="stylesheet" type="text/css"/> 
-        <style>
-            body {
-                margin: 0;
-                padding: 0;
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doanh thu theo tháng | Shoes Sneaker</title>
+    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
+    <%@ include file="/WEB-INF/jspf/admin-head.jspf" %>
+</head>
+<body class="ss-admin">
+    <jsp:include page="LeftAdmin.jsp" />
+    <main><div class="container">
+        <div class="admin-welcome"><div><h1>Góc nhìn doanh thu theo tháng</h1><p>Tổng giá trị hóa đơn được phân bổ theo tháng để so sánh hiệu quả kinh doanh.</p></div><span class="admin-welcome__tag">Đơn vị: Việt Nam đồng (đ)</span></div>
+        <section class="card"><div class="card-header"><div><h5>Doanh thu 12 tháng</h5><p>Di chuột hoặc chạm vào các cột để xem doanh thu chi tiết.</p></div></div><div class="card-body"><div class="admin-chart-frame"><canvas id="horizontalBar" role="img" aria-label="Biểu đồ doanh thu từ tháng 1 đến tháng 12"></canvas></div></div></section>
+    </div></main>
+    <%@ include file="/WEB-INF/jspf/admin-chart.jspf" %>
+    <script>
+        new Chart(document.getElementById('horizontalBar'), {
+            type: 'bar',
+            data: {
+                labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+                datasets: [{label: 'Doanh thu', data: [${totalMoneyMonth1}, ${totalMoneyMonth2}, ${totalMoneyMonth3}, ${totalMoneyMonth4}, ${totalMoneyMonth5}, ${totalMoneyMonth6}, ${totalMoneyMonth7}, ${totalMoneyMonth8}, ${totalMoneyMonth9}, ${totalMoneyMonth10}, ${totalMoneyMonth11}, ${totalMoneyMonth12}], backgroundColor: '#dc513b', hoverBackgroundColor: '#b63f2d', maxBarThickness: 36}]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, legend: {display: false},
+                scales: {xAxes: [{gridLines: {display: false}, ticks: {maxRotation: 45, minRotation: 0}}], yAxes: [{gridLines: {color: '#edf1f6', drawBorder: false}, ticks: {beginAtZero: true, maxTicksLimit: 6, callback: function (value) { return Number(value).toLocaleString('vi-VN') + 'đ'; }}}]}
             }
-        </style>
-        <link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css"><link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap"><link rel="stylesheet" type="text/css" href="https://mdbootstrap.com/wp-content/themes/mdbootstrap4/css/mdb5/3.8.1/compiled.min.css"><link rel="stylesheet" type="text/css" href="https://mdbootstrap.com/wp-content/themes/mdbootstrap4/css/mdb-plugins-gathered.min.css"><style>body {
-                background-color: #fbfbfb;
-            }
-            @media (min-width: 991.98px) {
-                main {
-                    padding-left: 240px;
-                }
-            }
-
-            /* Sidebar */
-            .sidebar {
-                position: fixed;
-                top: 0;
-                bottom: 0;
-                left: 0;
-                padding: 58px 0 0; /* Height of navbar */
-                box-shadow: 0 2px 5px 0 rgb(0 0 0 / 5%), 0 2px 10px 0 rgb(0 0 0 / 5%);
-                width: 240px;
-                z-index: 600;
-            }
-
-            @media (max-width: 991.98px) {
-                .sidebar {
-                    width: 100%;
-                }
-            }
-            .sidebar .active {
-                border-radius: 5px;
-                box-shadow: 0 2px 5px 0 rgb(0 0 0 / 16%), 0 2px 10px 0 rgb(0 0 0 / 12%);
-            }
-
-            .sidebar-sticky {
-                position: relative;
-                top: 0;
-                height: calc(100vh - 48px);
-                padding-top: 0.5rem;
-                overflow-x: hidden;
-                overflow-y: auto; /* Scrollable contents if viewport is shorter than content. */
-            }</style>
-    </head>
-    <body >
-
-        <!--Main Navigation-->
-        <header>
-            <jsp:include page="LeftAdmin.jsp"></jsp:include>
-
-
-            </header>
-            <!--Main Navigation-->
-
-            <!--Main layout-->
-            <main>
-                <div class="container pt-4">
-
-
-
-                    <!-- Section: Main chart 2 -->
-                    <section class="mb-4" id="doanhThuThang">
-                        <div class="card">
-                            <div class="card-header py-3">
-                                <h5 class="mb-0 text-center"><strong>Doanh thu theo tháng</strong></h5>
-                            </div>
-                            <div class="card-body">
-                                <canvas id="horizontalBar"></canvas>
-                            </div>
-                        </div>
-                    </section>
-                    <!-- Section: Main chart 2 -->
-
-
-
-
-
-
-                </div>
-            </main>
-
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-            <!--Main layout-->
-            <!-- SCRIPTS -->
-            <!-- JQuery -->
-            <script src="https://mdbootstrap.com/previews/ecommerce-demo/js/jquery-3.4.1.min.js"></script>
-            <!-- Bootstrap tooltips -->
-            <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/popper.min.js"></script>
-            <!-- Bootstrap core JavaScript -->
-            <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/bootstrap.js"></script>
-            <!-- MDB core JavaScript -->
-            <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/mdb.min.js"></script>
-            <!-- MDB Ecommerce JavaScript -->
-            <script type="text/javascript" src="https://mdbootstrap.com/previews/ecommerce-demo/js/mdb.ecommerce.min.js"></script>
-            <!-- MDB -->
-            <script type="text/javascript" src="js/mdb.min.js"></script>
-            <!-- Custom scripts -->
-            <script type="text/javascript" src="js/script.js"></script>
-            <script src="https://mdbootstrap.com/api/snippets/static/download/MDB5-Free_3.8.1/js/mdb.min.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
-
-            <script>// Graph
-                //Horizontal Bar Chart
-                new Chart(document.getElementById("horizontalBar"), {
-                    "type": "horizontalBar",
-                    "data": {
-                        "labels": ["Tháng 12", "Tháng 11", "Tháng 10", "Tháng 9", "Tháng 8", "Tháng 7", "Tháng 6", "Tháng 5", "Tháng 4", "Tháng 3", "Tháng 2", "Tháng 1"],
-                        "datasets": [{
-                                "label": "Doanh thu $",
-                                "data": [${totalMoneyMonth12}, ${totalMoneyMonth11}, ${totalMoneyMonth10}, ${totalMoneyMonth9}, ${totalMoneyMonth8}, ${totalMoneyMonth7}, ${totalMoneyMonth6}, ${totalMoneyMonth5}, ${totalMoneyMonth4}, ${totalMoneyMonth3}, ${totalMoneyMonth2}, ${totalMoneyMonth1}],
-                                "fill": false,
-                                "backgroundColor": ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)",
-                                    "rgba(255, 205, 86, 0.2)", "rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)",
-                                    "rgba(153, 102, 255, 0.2)", "rgba(201, 203, 207, 0.2)", "#99FF99", "#FFFF99", "#FFC1C1", "#FFB5C5", "#DDC488"
-                                ],
-                                "borderColor": ["rgb(255, 99, 132)", "rgb(255, 159, 64)", "rgb(255, 205, 86)",
-                                    "rgb(75, 192, 192)", "rgb(54, 162, 235)", "rgb(153, 102, 255)", "rgb(201, 203, 207)", "	#66FF99", "#FFFF66", "#EEB4B4", "#EEA9B8", "#ECAB53"
-                                ],
-                                "borderWidth": 1
-                            }]
-                    },
-                    "options": {
-                        "scales": {
-                            "xAxes": [{
-                                    "ticks": {
-                                        "beginAtZero": true
-                                    }
-                                }]
-                        }
-                    }
-                });
-        </script>
-        <script type="text/javascript" src="https://mdbootstrap.com/wp-content/themes/mdbootstrap4/js/plugins/mdb-plugins-gathered.min.js"></script>
-        <!-- MDB -->
-        <script type="text/javascript" src="js/mdb.min.js"></script>
-        <!-- Custom scripts -->
-        <script type="text/javascript" src="js/script.js"></script>
-    </body>
+        });
+    </script>
+</body>
 </html>
