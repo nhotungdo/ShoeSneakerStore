@@ -16,34 +16,58 @@
                 <li class="is-current">Cửa hàng</li>
             </ul>
 
+            <div class="ss-section__head" data-fx-reveal>
+                <div>
+                    <span class="ss-section__index">Shop / Bộ sưu tập</span>
+                    <h1 class="ss-section__title">
+                        <c:choose>
+                            <c:when test="${not empty selectedCategory}">
+                                <c:out value="${selectedCategory.cname}" />
+                            </c:when>
+                            <c:otherwise>Tất cả sản phẩm</c:otherwise>
+                        </c:choose>
+                    </h1>
+                    <p class="ss-section__desc">
+                        <c:choose>
+                            <c:when test="${not empty selectedCategory}">
+                                ${listP.size()} sản phẩm trong danh mục này.
+                            </c:when>
+                            <c:otherwise>
+                                Trang <strong>${tag}</strong> / ${endPage} — ${listP.size()} sản phẩm
+                            </c:otherwise>
+                        </c:choose>
+                    </p>
+                </div>
+            </div>
+
             <div class="ss-shop">
-                <!-- Bộ lọc -->
-                <aside class="ss-filters">
-                    <div class="ss-panel">
-                        <h2 class="ss-filters__title">Danh mục</h2>
-                        <div class="ss-filter-list">
-                            <a class="ss-filter-link" href="${ssCtx}/shop">Tất cả sản phẩm</a>
+                <aside class="ss-filters" id="shopFilters">
+                    <div class="ss-filter-card">
+                        <h2 class="ss-filters__title">Danh mục <i class="fa fa-tags" aria-hidden="true"></i></h2>
+                        <ss-spark class="ss-filter-list">
+                            <a class="ss-filter-link ${empty selectedCategory ? 'is-active' : ''}"
+                                href="${ssCtx}/shop">Tất cả sản phẩm</a>
                             <c:forEach items="${listCC}" var="o">
-                                <a class="ss-filter-link" href="${ssCtx}/shop"
-                                    onclick="load(${o.cid}); return false;">${o.cname}</a>
+                                <a class="ss-filter-link ${not empty selectedCategory and selectedCategory.cid == o.cid ? 'is-active' : ''}"
+                                    href="${ssCtx}/shop?cid=${o.cid}"><c:out value="${o.cname}" /></a>
                             </c:forEach>
-                        </div>
+                        </ss-spark>
                     </div>
 
-                    <div class="ss-panel">
-                        <h2 class="ss-filters__title">Tìm kiếm</h2>
-                        <div class="ss-search">
+                    <div class="ss-filter-card">
+                        <h2 class="ss-filters__title">Tìm kiếm <i class="fa fa-search" aria-hidden="true"></i></h2>
+                        <ss-search-bar class="ss-search" style="max-width: none;">
                             <label class="ss-sr-only" for="shopSearch">Tìm sản phẩm</label>
-                            <input class="ss-search__input" id="shopSearch" type="text" name="txt" value="${txtS}"
+                            <input class="ss-search__input" id="shopSearch" type="text" name="txt" value="<c:out value='${txtS}'/>"
                                 placeholder="Tên sản phẩm..." autocomplete="off" oninput="searchByName(this)" />
                             <button class="ss-search__btn" type="button" aria-label="Tìm kiếm">
                                 <i class="fa fa-search" aria-hidden="true"></i>
                             </button>
-                        </div>
+                        </ss-search-bar>
                     </div>
 
-                    <div class="ss-panel">
-                        <h2 class="ss-filters__title">Khoảng giá</h2>
+                    <div class="ss-filter-card">
+                        <h2 class="ss-filters__title">Khoảng giá <i class="fa fa-sliders" aria-hidden="true"></i></h2>
                         <label class="ss-radio">
                             <input type="radio" name="priceRange" value="under100" onchange="searchByPriceUnder100()" />
                             Dưới 100
@@ -69,8 +93,8 @@
                         </div>
                     </div>
 
-                    <div class="ss-panel">
-                        <h2 class="ss-filters__title">Màu sắc</h2>
+                    <div class="ss-filter-card">
+                        <h2 class="ss-filters__title">Màu sắc <i class="fa fa-tint" aria-hidden="true"></i></h2>
                         <div class="ss-color-list">
                             <button class="ss-color-dot" type="button" style="background:#ffffff"
                                 title="Trắng" aria-label="Trắng" onclick="searchByColor('white')"></button>
@@ -91,18 +115,18 @@
                         </div>
                     </div>
 
-                    <a class="ss-btn ss-btn--outline ss-btn--sm ss-btn--block" href="${ssCtx}/shop">Xoá bộ lọc</a>
+                    <a class="ss-btn ss-btn--outline ss-btn--sm ss-btn--block" href="${ssCtx}/shop">
+                        <i class="fa fa-times" aria-hidden="true"></i> Xoá bộ lọc
+                    </a>
                 </aside>
 
-                <!-- Danh sách sản phẩm -->
                 <section>
-                    <div class="ss-section__head">
-                        <div>
-                            <h1 class="ss-section__title">Tất cả sản phẩm</h1>
-                            <p class="ss-section__desc">
-                                Trang <strong>${tag}</strong> / ${endPage} — ${listP.size()} sản phẩm
-                            </p>
-                        </div>
+                    <div class="ss-shop__bar">
+                        <span class="ss-shop__count"><strong>${listP.size()}</strong> sản phẩm đang hiển thị</span>
+                        <button class="ss-btn ss-btn--outline ss-btn--sm ss-shop__filter-toggle" type="button"
+                            data-ss-filter-toggle="#shopFilters" aria-expanded="false" aria-controls="shopFilters">
+                            <i class="fa fa-filter" aria-hidden="true"></i> Bộ lọc
+                        </button>
                     </div>
 
                     <div class="ss-product-grid ss-product-grid--3" id="content">
@@ -118,29 +142,31 @@
                         </c:if>
                     </div>
 
-                    <nav id="shopPagination" aria-label="Page navigation">
-                        <ul class="ss-pagination">
-                            <c:if test="${tag != 1}">
-                                <li>
-                                    <a href="${ssCtx}/shop?index=${tag-1}" aria-label="Trang trước">
-                                        <i class="fa fa-angle-left" aria-hidden="true"></i>
-                                    </a>
-                                </li>
-                            </c:if>
-                            <c:forEach begin="1" end="${endPage}" var="i">
-                                <li class="${tag == i ? 'is-active' : ''}">
-                                    <a href="${ssCtx}/shop?index=${i}">${i}</a>
-                                </li>
-                            </c:forEach>
-                            <c:if test="${tag != endPage}">
-                                <li>
-                                    <a href="${ssCtx}/shop?index=${tag+1}" aria-label="Trang sau">
-                                        <i class="fa fa-angle-right" aria-hidden="true"></i>
-                                    </a>
-                                </li>
-                            </c:if>
-                        </ul>
-                    </nav>
+                    <c:if test="${empty selectedCategory}">
+                        <nav id="shopPagination" aria-label="Page navigation">
+                            <ul class="ss-pagination">
+                                <c:if test="${tag != 1}">
+                                    <li>
+                                        <a href="${ssCtx}/shop?index=${tag-1}" aria-label="Trang trước">
+                                            <i class="fa fa-angle-left" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                </c:if>
+                                <c:forEach begin="1" end="${endPage}" var="i">
+                                    <li class="${tag == i ? 'is-active' : ''}">
+                                        <a href="${ssCtx}/shop?index=${i}">${i}</a>
+                                    </li>
+                                </c:forEach>
+                                <c:if test="${tag != endPage}">
+                                    <li>
+                                        <a href="${ssCtx}/shop?index=${tag+1}" aria-label="Trang sau">
+                                            <i class="fa fa-angle-right" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                </c:if>
+                            </ul>
+                        </nav>
+                    </c:if>
                 </section>
             </div>
         </div>

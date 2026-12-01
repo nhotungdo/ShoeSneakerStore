@@ -1,9 +1,3 @@
-/* ==========================================================================
-   ShoeSneakerStore - app.js
-   Hanh vi dung chung cho khung giao dien moi. Khong phu thuoc jQuery de
-   khong dung do cac trang con nap jQuery rieng.
-   Luu y: KHONG dinh nghia lai loadAmountCart() neu trang da dinh nghia.
-   ========================================================================== */
 (function () {
     'use strict';
 
@@ -20,7 +14,6 @@
         }
     }
 
-    /* ---------- Nap fragment HTML vao #content (loc / tim kiem san pham) ---------- */
     window.ssLoadGrid = function (path, params, onDone) {
         var query = [];
         if (params) {
@@ -32,10 +25,14 @@
         }
         var xhr = new XMLHttpRequest();
         xhr.open('GET', CTX + path + (query.length ? '?' + query.join('&') : ''), true);
+        xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
         xhr.onload = function () {
             var container = document.getElementById('content');
             if (xhr.status === 200 && container) {
                 container.innerHTML = xhr.responseText;
+                if (window.SSFX && typeof window.SSFX.enhance === 'function') {
+                    window.SSFX.enhance(container);
+                }
             }
             if (typeof onDone === 'function') {
                 onDone(xhr.status);
@@ -44,7 +41,6 @@
         xhr.send();
     };
 
-    /* ---------- Gio hang: chi them fallback neu trang chua co ---------- */
     function initCartBadge() {
         if (typeof window.loadAmountCart !== 'function') {
             window.loadAmountCart = function () {
@@ -73,21 +69,45 @@
         }
     }
 
-    /* ---------- Menu mobile ---------- */
-    function initMobileNav() {
-        var burger = document.getElementById('ssBurger');
-        var nav = document.getElementById('ssMobileNav');
-        if (!burger || !nav) {
+    function initHeaderState() {
+        var header = document.querySelector('.ss-header');
+        if (!header || document.querySelector('ss-site-header')) {
             return;
         }
 
+        function update() {
+            header.classList.toggle('is-scrolled', window.pageYOffset > 8);
+        }
+
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
+
+    function initMobileNav() {
+        var burger = document.getElementById('ssBurger');
+        var nav = document.getElementById('ssMobileNav');
+        if (!burger || !nav || document.querySelector('ss-site-header')) {
+            return;
+        }
+        var header = nav.closest('.ss-header');
+
         function setOpen(open) {
             nav.classList.toggle('is-open', open);
+            if (header) {
+                header.classList.toggle('is-nav-open', open);
+            }
             burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
         }
 
         burger.addEventListener('click', function () {
             setOpen(!nav.classList.contains('is-open'));
+        });
+
+        nav.addEventListener('click', function (event) {
+            if (event.target.closest('a')) {
+                setOpen(false);
+            }
         });
 
         window.addEventListener('resize', function () {
@@ -101,9 +121,15 @@
                 setOpen(false);
             }
         });
+
+        var backdrop = document.querySelector('.ss-nav-backdrop');
+        if (backdrop) {
+            backdrop.addEventListener('click', function () {
+                setOpen(false);
+            });
+        }
     }
 
-    /* ---------- Dong dropdown khi bam ra ngoai ---------- */
     function initDropdowns() {
         document.addEventListener('click', function (event) {
             var open = document.querySelectorAll('details.ss-dropdown[open]');
@@ -125,7 +151,21 @@
         });
     }
 
-    /* ---------- Nut len dau trang ---------- */
+    function initFilterToggle() {
+        document.addEventListener('click', function (event) {
+            var button = event.target.closest('[data-ss-filter-toggle]');
+            if (!button) {
+                return;
+            }
+            var target = document.querySelector(button.getAttribute('data-ss-filter-toggle'));
+            if (!target) {
+                return;
+            }
+            var open = target.classList.toggle('is-open');
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    }
+
     function initBackToTop() {
         var button = document.getElementById('backToTop');
         if (!button) {
@@ -133,11 +173,7 @@
         }
 
         function toggle() {
-            if (window.pageYOffset > 300) {
-                button.classList.add('is-visible');
-            } else {
-                button.classList.remove('is-visible');
-            }
+            button.classList.toggle('is-visible', window.pageYOffset > 320);
         }
 
         window.addEventListener('scroll', toggle, { passive: true });
@@ -148,37 +184,12 @@
         });
     }
 
-    /* ---------- Bo chon so luong ---------- */
-    function initQuantity() {
-        var boxes = document.querySelectorAll('.ss-qty');
-        for (var i = 0; i < boxes.length; i++) {
-            (function (box) {
-                var input = box.querySelector('input[type="number"]');
-                if (!input) {
-                    return;
-                }
-                var buttons = box.querySelectorAll('[data-step]');
-                for (var j = 0; j < buttons.length; j++) {
-                    buttons[j].addEventListener('click', function () {
-                        var step = parseInt(this.getAttribute('data-step'), 10) || 1;
-                        var min = input.min === '' ? 1 : parseInt(input.min, 10);
-                        var max = input.max === '' ? 999 : parseInt(input.max, 10);
-                        var next = (parseInt(input.value, 10) || 0) + step;
-                        if (isNaN(min)) { min = 1; }
-                        if (isNaN(max)) { max = 999; }
-                        input.value = Math.min(max, Math.max(min, next));
-                        input.dispatchEvent(new Event('change', { bubbles: true }));
-                    });
-                }
-            })(boxes[i]);
-        }
-    }
-
     onReady(function () {
         initCartBadge();
+        initHeaderState();
         initMobileNav();
         initDropdowns();
+        initFilterToggle();
         initBackToTop();
-        initQuantity();
     });
 })();

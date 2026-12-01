@@ -7,8 +7,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quên mật khẩu | Shoes Sneaker</title>
-    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css" />
+    <%@ include file="/WEB-INF/jspf/auth-head.jspf" />
 </head>
 
 <body class="auth-page">
@@ -48,7 +47,7 @@
                     <div class="auth-alert auth-alert--success" role="status"><c:out value="${mess}" /></div>
                 </c:if>
 
-                <form class="auth-form" action="forgotPassword" method="post">
+                <form class="auth-form" action="${pageContext.request.contextPath}/forgotPassword" method="post">
                     <div class="auth-field">
                         <label for="username">Tên đăng nhập</label>
                         <input id="username" name="username" type="text" placeholder="Tên đăng nhập của bạn"
@@ -61,8 +60,7 @@
                             autocomplete="email" required />
                     </div>
 
-                    <button class="auth-submit" type="submit">Gửi mật khẩu qua email <span
-                            aria-hidden="true">→</span></button>
+                    <sakuga-button type="submit" class="ss-sk-block">Gửi mật khẩu qua email</sakuga-button>
                 </form>
 
                 <p class="auth-switch">Đã nhớ ra? <a href="${pageContext.request.contextPath}/login">Đăng nhập</a></p>
@@ -72,6 +70,7 @@
     </main>
 
     <footer class="auth-footer"><span>© Shoes Sneaker</span><span>YOUR STYLE. YOUR NEXT STEP.</span></footer>
+    <script src="${pageContext.request.contextPath}/js/button.js"></script>
 </body>
 
 </html>

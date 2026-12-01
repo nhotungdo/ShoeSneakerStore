@@ -24,9 +24,7 @@
                     <div class="d-flex align-items-center flex-wrap gap-2">
                         <form action="xuatExcelControl" method="get" class="d-flex align-items-center gap-2 m-0"> 
                             <input oninput="searchByDate(this)" type="date" id="dateHoaDon" name="dateHoaDon" class="form-control" style="width: auto; min-width: 170px;" title="Lọc theo ngày xuất hóa đơn">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-file-excel mr-1" aria-hidden="true"></i> Xuất Excel
-                            </button> 
+                            <sakuga-button type="submit" class="ss-sk-sm">Xuất Excel</sakuga-button> 
                         </form> 
                     </div>
                 </div>
@@ -75,9 +73,8 @@
                                         </td>
                                         <td>${i.date}</td> 
                                         <td class="text-center">
-                                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="viewDetail(${i.maHD})">
-                                                <i class="fas fa-eye mr-1"></i> Xem chi tiết
-                                            </button>
+                                            <sakuga-button type="button" variant="secondary" class="ss-sk-sm"
+                                                onclick="viewDetail(${i.maHD})">Xem chi tiết</sakuga-button>
                                         </td>
                                     </tr>
                                 </c:forEach>
@@ -103,14 +100,14 @@
                     <button type="button" class="close text-white" data-dismiss="modal" aria-label="Đóng">&times;</button>
                 </div>
                 <div class="modal-body p-4" id="modalBodyContent">
-                    <div class="text-center py-4">
-                        <div class="spinner-border text-danger" role="status">
-                            <span class="sr-only">Đang tải chi tiết đơn hàng...</span>
-                        </div>
+                    <div class="ss-progress-holder" id="invoiceProgress">
+                        <sakuga-progress label="Đang tải chi tiết đơn hàng"></sakuga-progress>
                     </div>
+                    <div id="invoiceDetail"></div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Đóng</button>
+                    <sakuga-button type="button" variant="secondary" class="ss-sk-sm"
+                        data-dismiss="modal">Đóng</sakuga-button>
                 </div>
             </div>
         </div>
@@ -119,6 +116,7 @@
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="${pageContext.request.contextPath}/js/progress.js"></script>
     <script>
         function searchByDate(param) {
             var txtSearchDate = param.value;
@@ -134,9 +132,62 @@
             });
         }
 
+        // --- Sakuga progress: thanh tien do khi tai chi tiet hoa don ---
+        var invoiceFallbackTimer = null;
+
+        function invoiceProgressBar() {
+            return document.querySelector('#invoiceProgress sakuga-progress');
+        }
+
+        function setInvoiceProgress(value, instant) {
+            var bar = invoiceProgressBar();
+            if (bar && typeof bar.set === 'function') {
+                bar.set(value, instant);
+            }
+        }
+
+        // Thanh da tu chay het (mot nhip sau khi request xong) -> bo lop cho va de lo noi dung.
+        document.addEventListener('sakuga:done', function (event) {
+            if (!event.target || event.target.tagName !== 'SAKUGA-PROGRESS') {
+                return;
+            }
+            if (invoiceFallbackTimer) {
+                clearTimeout(invoiceFallbackTimer);
+                invoiceFallbackTimer = null;
+            }
+            var holder = document.getElementById('invoiceProgress');
+            if (holder) {
+                holder.hidden = true;
+            }
+        });
+
+        $('#detailModal').on('hidden.bs.modal', function () {
+            var holder = document.getElementById('invoiceProgress');
+            if (holder) {
+                holder.hidden = false;
+            }
+            var bar = invoiceProgressBar();
+            if (bar) {
+                bar.reset();
+            }
+        });
+
         function viewDetail(maHD) {
+            var holder = document.getElementById('invoiceProgress');
+            var detail = document.getElementById('invoiceDetail');
+            var bar = invoiceProgressBar();
+            var barReady = !!(bar && typeof bar.set === 'function');
+
             $('#modalTitle').text('Chi tiết hóa đơn #' + maHD);
-            $('#modalBodyContent').html('<div class="text-center py-4"><div class="spinner-border text-danger" role="status"><span class="sr-only">Đang tải...</span></div></div>');
+            detail.innerHTML = '';
+            // progress.js khong tai duoc thi khong chan noi dung
+            if (holder) {
+                holder.hidden = !barReady;
+            }
+            if (barReady) {
+                bar.reset();
+                bar.set(0.05);
+            }
             $('#detailModal').modal('show');
 
             $.ajax({
@@ -146,11 +197,40 @@
                     action: 'detail',
                     maHD: maHD
                 },
+                xhr: function () {
+                    var xhr = $.ajaxSettings.xhr();
+                    if (xhr.addEventListener) {
+                        xhr.addEventListener('progress', function (e) {
+                            if (e.lengthComputable && e.total) {
+                                setInvoiceProgress(Math.min(0.95, e.loaded / e.total));
+                            }
+                        });
+                    }
+                    return xhr;
+                },
                 success: function (data) {
-                    $('#modalBodyContent').html(data);
+                    detail.innerHTML = data;
+                    setInvoiceProgress(1);
+                    if (invoiceFallbackTimer) {
+                        clearTimeout(invoiceFallbackTimer);
+                    }
+                    if (barReady) {
+                        // luoi an toan: khong de lop cho mac ket neu su kien khong toi
+                        invoiceFallbackTimer = setTimeout(function () {
+                            if (holder) {
+                                holder.hidden = true;
+                            }
+                        }, 4000);
+                    }
                 },
                 error: function () {
-                    $('#modalBodyContent').html('<div class="alert alert-danger text-center">Không thể tải chi tiết hóa đơn. Vui lòng thử lại sau!</div>');
+                    if (holder) {
+                        holder.hidden = true;
+                    }
+                    if (bar) {
+                        bar.reset();
+                    }
+                    detail.innerHTML = '<div class="alert alert-danger text-center">Không thể tải chi tiết hóa đơn. Vui lòng thử lại sau!</div>';
                 }
             });
         }

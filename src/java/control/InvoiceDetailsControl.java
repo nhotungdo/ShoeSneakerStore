@@ -88,6 +88,22 @@ public class InvoiceDetailsControl extends HttpServlet {
         List<Invoice> invoices = dao.getInvoicesByUserAccount(acc.getId());
         request.setAttribute("invoices", invoices);
         request.setAttribute("user", acc.getUser());
+
+        // Dat hang vua thanh cong -> hien the xac nhan dung mot lan (da xoa khoi session)
+        Object placed = session.getAttribute("flashOrderSuccess");
+        if (placed instanceof Integer) {
+            int maHD = (Integer) placed;
+            session.removeAttribute("flashOrderSuccess");
+            request.setAttribute("placedMaHD", maHD);
+            request.setAttribute("placedPaymentMethod", session.getAttribute("flashPaymentMethod"));
+            session.removeAttribute("flashPaymentMethod");
+            for (Invoice invoice : invoices) {
+                if (invoice.getMaHD() == maHD) {
+                    request.setAttribute("placedOrder", invoice);
+                    break;
+                }
+            }
+        }
         request.getRequestDispatcher("UserInvoice.jsp").forward(request, response);
     }
 

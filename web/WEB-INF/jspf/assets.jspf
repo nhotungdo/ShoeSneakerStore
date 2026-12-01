@@ -1,14 +1,17 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%--
-    assets.jspf - Nap CSS cua he thong moi, chi mot lan cho moi request.
-    Duoc include tu head.jspf (trang da migrate) va tu header.jspf
-    (trang chua migrate, de header/footer moi van hien dung).
---%>
 <c:if test="${empty ssAssetsLoaded}">
     <c:set var="ssAssetsLoaded" value="1" scope="request" />
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/tokens.css" />
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/base.css" />
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/components.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/effects.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/sakuga.css" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/ui.css" />
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/storefront.css" />
+</c:if>
+<c:if test="${empty ssFxJsLoaded}">
+    <c:set var="ssFxJsLoaded" value="1" scope="request" />
+    <script src="${pageContext.request.contextPath}/js/fx.js" defer></script>
+    <script src="${pageContext.request.contextPath}/js/ui.js" defer></script>
 </c:if>

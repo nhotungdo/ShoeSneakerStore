@@ -21,13 +21,10 @@
                         <p>Danh sách các đối tác cung ứng giày và thương hiệu cho cửa hàng</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#addSupplierModal">
-                            <i class="fas fa-plus mr-1" aria-hidden="true"></i> Thêm nhà cung cấp mới
-                        </button>
+                        <sakuga-button type="button" class="ss-sk-sm"
+                            data-toggle="modal" data-target="#addSupplierModal">Thêm nhà cung cấp mới</sakuga-button>
                         <form action="xuatExcelSupplierControl" method="get" class="m-0"> 
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-file-excel mr-1" aria-hidden="true"></i> Xuất Excel
-                            </button> 
+                            <sakuga-button type="submit" class="ss-sk-sm">Xuất Excel</sakuga-button> 
                         </form>    
                     </div>
                 </div>
@@ -87,7 +84,7 @@
                                             </c:forEach> 
                                         </td>
                                         <td class="text-center">
-                                            <a href="deleteSupplier?id=${o.idSupplier}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp #${o.idSupplier} (${o.nameSupplier})?');" title="Xóa nhà cung cấp">
+                                            <a href="deleteSupplier?id=${o.idSupplier}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp #${o.idSupplier}?');" title="Xóa nhà cung cấp">
                                                 <i class="fas fa-trash-alt" aria-hidden="true"></i> Xóa
                                             </a>
                                         </td> 
@@ -142,8 +139,9 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Hủy bỏ</button>
-                        <button type="submit" class="btn btn-success"><i class="fas fa-check mr-1"></i> Thêm đối tác</button>
+                        <sakuga-button type="button" variant="secondary" class="ss-sk-sm"
+                            data-dismiss="modal">Hủy bỏ</sakuga-button>
+                        <sakuga-button type="submit" class="ss-sk-sm">Thêm đối tác</sakuga-button>
                     </div>
                 </form>
             </div>

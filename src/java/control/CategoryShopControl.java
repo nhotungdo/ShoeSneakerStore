@@ -36,16 +36,31 @@ public class CategoryShopControl extends HttpServlet {
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         String cateID = request.getParameter("cid");
+        // Endpoint nay chi de tra fragment cho AJAX. Mo thang tren trinh duyet thi
+        // dieu huong ve trang Shop day du (co CSS, header, footer) theo dung danh muc.
+        if (!isAjax(request)) {
+            String trimmed = cateID == null ? "" : cateID.trim();
+            response.sendRedirect(trimmed.isEmpty() ? "shop"
+                    : "shop?cid=" + java.net.URLEncoder.encode(trimmed, "UTF-8"));
+            return;
+        }
         //da lay dc category id ve roi
         ProductDAO dao = new ProductDAO();
         List<Product> list = dao.getProductByCID(cateID);
-        //in list p day
-
         // Dung chung fragment productGrid.jsp -> card giong het card server-render
         request.setAttribute("listP", list);
         request.getRequestDispatcher("/WEB-INF/jspf/productGrid.jsp").forward(request, response);
 
 
+    }
+
+    /** Request do ssLoadGrid (app.js) hoac jQuery gui di, khong phai dieu huong trang. */
+    private static boolean isAjax(HttpServletRequest request) {
+        if ("XMLHttpRequest".equals(request.getHeader("X-Requested-With"))) {
+            return true;
+        }
+        String accept = request.getHeader("Accept");
+        return accept != null && !accept.contains("text/html");
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

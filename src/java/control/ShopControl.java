@@ -43,29 +43,45 @@ public class ShopControl extends HttpServlet {
 
        
         
-        String index = request.getParameter("index");
-        if(index == null) {
-        	index="1";
+        String cid = request.getParameter("cid");
+        Category selectedCategory = null;
+        if (cid != null && !cid.trim().isEmpty()) {
+            for (Category c : listC) {
+                if (String.valueOf(c.getCid()).equals(cid.trim())) {
+                    selectedCategory = c;
+                    break;
+                }
+            }
+            if (selectedCategory == null) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Danh muc khong ton tai");
+                return;
+            }
         }
-        int indexPage;
-        try {
-            indexPage = Math.max(1, Integer.parseInt(index));
-        } catch (NumberFormatException ex) {
-            indexPage = 1;
+
+        int indexPage = 1;
+        int endPage = 1;
+        List<Product> list;
+        if (selectedCategory != null) {
+            // Dang xem theo danh muc: mot danh sach, khong phan trang
+            list = dao.getProductByCID(String.valueOf(selectedCategory.getCid()));
+        } else {
+            String index = request.getParameter("index");
+            try {
+                indexPage = Math.max(1, Integer.parseInt(index));
+            } catch (NumberFormatException ex) {
+                indexPage = 1;
+            }
+            int allProduct = dao.countAllProduct();
+            endPage = allProduct / 9;
+            if (allProduct % 9 != 0) {
+                endPage++;
+            }
+            endPage = Math.max(1, endPage);
+            indexPage = Math.min(indexPage, endPage);
+            list = dao.getProductByIndex(indexPage);
         }
-        
-      
-//        List<Category> listC = dao.getAllCategory();
-        int allProduct = dao.countAllProduct();
-        int endPage = allProduct/9;
-        if(allProduct % 9 != 0) {
-        	endPage++;
-        }
-        endPage = Math.max(1, endPage);
-        indexPage = Math.min(indexPage, endPage);
-        List<Product> list = dao.getProductByIndex(indexPage);
-        
-        
+
+        request.setAttribute("selectedCategory", selectedCategory);
         request.setAttribute("tag", indexPage);
         request.setAttribute("endPage", endPage);
         request.setAttribute("listCC", listC);

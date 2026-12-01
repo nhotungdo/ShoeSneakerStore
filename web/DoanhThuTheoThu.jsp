@@ -22,7 +22,7 @@
             type: 'doughnut',
             data: {
                 labels: ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'],
-                datasets: [{data: [${totalMoney2}, ${totalMoney3}, ${totalMoney4}, ${totalMoney5}, ${totalMoney6}, ${totalMoney7}, ${totalMoney1}], backgroundColor: ['#dc513b', '#ed8a69', '#efba84', '#8098b7', '#536d90', '#9dc8b6', '#6ca28c'], borderWidth: 4, borderColor: '#fff'}]
+                datasets: [{data: [${totalMoney2}, ${totalMoney3}, ${totalMoney4}, ${totalMoney5}, ${totalMoney6}, ${totalMoney7}, ${totalMoney1}], backgroundColor: ['#0d0b18', '#ff2e5b', '#c8ff2e', '#3ee6ff', '#6f5cff', '#ff8fa6', '#b9a8ff'], borderWidth: 4, borderColor: '#f3f0e6'}]
             },
             options: {responsive: true, maintainAspectRatio: false, cutoutPercentage: 72, legend: {position: 'bottom', labels: {usePointStyle: true, padding: 22}}}
         });

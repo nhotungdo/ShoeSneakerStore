@@ -1,0 +1,517 @@
+/* ==========================================================================
+   SHOES//SNEAKER - Effects v3
+   Manga ink textures, halftone, speed lines, petals, glitch, reveal and
+   micro-interaction primitives used by ui.js / fx.js.
+   ========================================================================== */
+
+/* ==========================================================================
+   PAPER GRAIN / NOISE
+   ========================================================================== */
+.ss-grain::before,
+.ss-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ss-noise--light::before { opacity: 0.09; mix-blend-mode: screen; }
+
+/* ==========================================================================
+   HALFTONE
+   ========================================================================== */
+.ss-halftone {
+    position: relative;
+    isolation: isolate;
+}
+
+.ss-halftone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
+    background-size: 11px 11px;
+    opacity: 0.35;
+    mask-image: radial-gradient(120% 100% at 50% 0%, #000 0%, transparent 78%);
+}
+
+.ss-halftone--hot { color: var(--hot-500); }
+.ss-halftone--volt { color: var(--volt-500); }
+.ss-halftone--ink { color: var(--ink-900); }
+
+/* Edge dot gradient used on editorial blocks */
+.ss-halftone-edge {
+    position: relative;
+}
+
+.ss-halftone-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(var(--ink-900) 1px, transparent 1px);
+    background-size: 8px 8px;
+    opacity: 0.16;
+    mask-image: linear-gradient(90deg, #000, transparent 42%);
+}
+
+/* ==========================================================================
+   SPEED LINES
+   ========================================================================== */
+.ss-speedlines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ss-speedlines::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 255, 255, 0.14) 0deg 0.35deg,
+        transparent 0.35deg 2.1deg
+    );
+    mask-image: radial-gradient(closest-side, transparent 32%, #000 78%);
+    animation: ssSpeedSpin 90s linear infinite;
+}
+
+.ss-speedlines--hot::before {
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255, 46, 91, 0.5) 0deg 0.4deg,
+        transparent 0.4deg 2.6deg
+    );
+}
+
+.ss-speedlines--dark::before {
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(13, 11, 24, 0.42) 0deg 0.35deg,
+        transparent 0.35deg 2.2deg
+    );
+}
+
+@keyframes ssSpeedSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ssSheen {
+    0% { transform: translateX(-130%); }
+    55%, 100% { transform: translateX(130%); }
+}
+
+@keyframes ssBadgeFloat {
+    0%, 100% { transform: rotate(9deg) translateY(0); }
+    50% { transform: rotate(14deg) translateY(-7px); }
+}
+
+@keyframes ssSizePop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.12) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* One-shot vertical speed lines for entrances */
+.ss-rush {
+    position: relative;
+    overflow: hidden;
+}
+
+.ss-rush::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 255, 255, 0.26) 14px 16px);
+    transform: translateX(-110%);
+    animation: ssRush 900ms var(--ease-impact) both;
+}
+
+@keyframes ssRush {
+    0% { transform: translateX(-110%); opacity: 0.8; }
+    55% { opacity: 0.5; }
+    100% { transform: translateX(110%); opacity: 0; }
+}
+
+/* ==========================================================================
+   STICKERS / ROTATED LABELS
+   ========================================================================== */
+.ss-sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1.5px solid var(--ink-900);
+    border-radius: var(--r-sm);
+    background: var(--volt-500);
+    color: var(--ink-900);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    box-shadow: 4px 5px 0 var(--ink-900);
+    transform: rotate(-3deg);
+}
+
+.ss-sticker--hot { background: var(--hot-500); }
+.ss-sticker--paper { background: var(--paper-2); }
+.ss-sticker--violet { background: var(--violet-500); color: #fff; }
+.ss-sticker--dark { background: var(--ink-900); color: var(--volt-500); box-shadow: 4px 5px 0 var(--hot-500); }
+.ss-sticker--right { transform: rotate(3deg); }
+.ss-sticker--flat { transform: none; }
+
+.ss-tape {
+    position: absolute;
+    width: 96px;
+    height: 26px;
+    background: rgba(200, 255, 46, 0.72);
+    border-inline: 1px dashed rgba(13, 11, 24, 0.25);
+    transform: rotate(-8deg);
+    backdrop-filter: blur(1px);
+}
+
+/* ==========================================================================
+   GLITCH
+   ========================================================================== */
+.ss-glitch {
+    position: relative;
+    display: inline-block;
+    color: var(--ink-900);
+}
+
+.ss-glitch::before,
+.ss-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+}
+
+.ss-glitch:hover::before,
+.ss-glitch.is-glitching::before {
+    opacity: 0.85;
+    color: var(--hot-500);
+    animation: ssGlitchTop 520ms steps(2, end) both;
+}
+
+.ss-glitch:hover::after,
+.ss-glitch.is-glitching::after {
+    opacity: 0.85;
+    color: var(--cyan-600);
+    animation: ssGlitchBottom 620ms steps(2, end) both;
+}
+
+@keyframes ssGlitchTop {
+    0% { clip-path: inset(0 0 72% 0); transform: translate(0); }
+    20% { clip-path: inset(12% 0 58% 0); transform: translate(-5px, -2px); }
+    40% { clip-path: inset(30% 0 42% 0); transform: translate(4px, 1px); }
+    60% { clip-path: inset(6% 0 80% 0); transform: translate(-3px); }
+    80% { clip-path: inset(44% 0 28% 0); transform: translate(3px, -1px); }
+    100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+}
+
+@keyframes ssGlitchBottom {
+    0% { clip-path: inset(72% 0 0 0); transform: translate(0); }
+    25% { clip-path: inset(58% 0 8% 0); transform: translate(5px, 2px); }
+    50% { clip-path: inset(80% 0 4% 0); transform: translate(-4px, -1px); }
+    75% { clip-path: inset(64% 0 12% 0); transform: translate(2px, 1px); }
+    100% { clip-path: inset(100% 0 0 0); transform: translate(0); }
+}
+
+/* ==========================================================================
+   MARQUEE
+   ========================================================================== */
+.ss-marquee {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.ss-marquee__track {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-width: 100%;
+    animation: ssMarquee var(--marquee-duration, 32s) linear infinite;
+    will-change: transform;
+}
+
+.ss-marquee__track--reverse { animation-direction: reverse; }
+.ss-marquee:hover .ss-marquee__track { animation-play-state: paused; }
+
+.ss-marquee__group {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    flex: 0 0 auto;
+}
+
+@keyframes ssMarquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-100%, 0, 0); }
+}
+
+/* ==========================================================================
+   PETALS / PARTICLES
+   ========================================================================== */
+.ss-petals {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ss-petal {
+    position: absolute;
+    top: -24px;
+    left: var(--x, 50%);
+    width: var(--size, 12px);
+    height: calc(var(--size, 12px) * 0.72);
+    border-radius: 70% 20% 70% 30%;
+    background: var(--petal-color, rgba(255, 46, 91, 0.75));
+    opacity: var(--opacity, 0.7);
+    animation: ssPetalFall var(--duration, 9s) var(--delay, 0s) linear infinite;
+    will-change: transform, opacity;
+}
+
+.ss-petal--volt { background: rgba(200, 255, 46, 0.7); }
+.ss-petal--cyan { background: rgba(62, 230, 255, 0.65); }
+.ss-petal--paper { background: rgba(255, 255, 255, 0.85); }
+
+@keyframes ssPetalFall {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: var(--opacity, 0.8); }
+    35% { transform: translate3d(38px, 32vh, 0) rotate(140deg); }
+    65% { transform: translate3d(-30px, 66vh, 0) rotate(290deg); }
+    92% { opacity: var(--opacity, 0.8); }
+    100% { transform: translate3d(24px, 108vh, 0) rotate(420deg); opacity: 0; }
+}
+
+/* Confetti-ish impact particles */
+.ss-burst {
+    position: fixed;
+    z-index: 9000;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    pointer-events: none;
+    animation: ssBurst 700ms var(--ease-impact) forwards;
+}
+
+@keyframes ssBurst {
+    0% { transform: translate(0, 0) scale(1) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(var(--rot, 220deg)); opacity: 0; }
+}
+
+/* ==========================================================================
+   REVEAL
+   ========================================================================== */
+.ss-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 700ms var(--ease-out),
+        transform 700ms var(--ease-impact);
+    transition-delay: var(--delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.ss-reveal.is-visible { opacity: 1; transform: none; }
+
+.ss-reveal--left { transform: translateX(-36px); }
+.ss-reveal--right { transform: translateX(36px); }
+.ss-reveal--scale { transform: scale(0.94); }
+.ss-reveal--clip {
+    clip-path: inset(0 0 100% 0);
+    transform: none;
+    transition: clip-path 900ms var(--ease-impact), opacity 500ms var(--ease-out);
+}
+.ss-reveal--clip.is-visible { clip-path: inset(0 0 0 0); }
+
+/* Auto-stagger helper used by JS when [data-reveal-group] exists */
+[data-reveal-group] > .ss-reveal:nth-child(1) { --delay: 0ms; }
+[data-reveal-group] > .ss-reveal:nth-child(2) { --delay: 60ms; }
+[data-reveal-group] > .ss-reveal:nth-child(3) { --delay: 120ms; }
+[data-reveal-group] > .ss-reveal:nth-child(4) { --delay: 180ms; }
+[data-reveal-group] > .ss-reveal:nth-child(5) { --delay: 240ms; }
+[data-reveal-group] > .ss-reveal:nth-child(6) { --delay: 300ms; }
+[data-reveal-group] > .ss-reveal:nth-child(7) { --delay: 360ms; }
+[data-reveal-group] > .ss-reveal:nth-child(8) { --delay: 420ms; }
+
+/* ==========================================================================
+   SCROLL PROGRESS + BACK TO TOP
+   ========================================================================== */
+.ss-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-top);
+    width: 100%;
+    height: 4px;
+    transform-origin: 0 50%;
+    transform: scaleX(var(--progress, 0));
+    background: linear-gradient(90deg, var(--hot-500), var(--volt-500) 55%, var(--cyan-500));
+    box-shadow: 0 0 12px rgba(255, 46, 91, 0.65);
+    pointer-events: none;
+}
+
+.ss-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: calc(var(--z-top) - 1);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--ink-900);
+    border-radius: 50%;
+    background: var(--volt-500);
+    color: var(--ink-900);
+    font-size: var(--fs-md);
+    box-shadow: 4px 5px 0 var(--ink-900);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) rotate(-8deg);
+    transition: opacity var(--t), transform var(--t), visibility var(--t), background var(--t-fast);
+    cursor: pointer;
+}
+
+.ss-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.ss-to-top:hover { background: var(--hot-500); transform: translateY(-3px) rotate(-10deg); }
+
+/* ==========================================================================
+   HOVER MICRO-INTERACTIONS
+   ========================================================================== */
+.ss-tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transition: transform 240ms var(--ease-out);
+    will-change: transform;
+}
+
+.ss-lift { transition: transform var(--t), box-shadow var(--t); }
+.ss-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+
+.ss-magnet { display: inline-flex; transition: transform 320ms var(--ease-spring); will-change: transform; }
+
+.ss-underline-sweep {
+    position: relative;
+    display: inline-block;
+}
+
+.ss-underline-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 2px;
+    background: var(--hot-500);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 320ms var(--ease-impact);
+}
+
+.ss-underline-sweep:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.ss-press { transition: transform 120ms var(--ease-out); }
+.ss-press:active { transform: scale(0.96); }
+
+/* Image panel with clip-path reveal on hover */
+.ss-clip-media {
+    position: relative;
+    overflow: hidden;
+    clip-path: inset(0 round var(--r-md));
+}
+
+.ss-clip-media img {
+    transition: transform 800ms var(--ease-impact), filter 500ms var(--ease-out);
+}
+
+.ss-clip-media:hover img { transform: scale(1.06); filter: saturate(1.1); }
+
+/* Countdown / count values */
+.ss-count {
+    display: inline-flex;
+    align-items: baseline;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+/* ==========================================================================
+   CURSOR SPOTLIGHT (desktop only)
+   ========================================================================== */
+.ss-spotlight {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: var(--spot-size, 420px);
+    height: var(--spot-size, 420px);
+    margin: calc(var(--spot-size, 420px) / -2) 0 0 calc(var(--spot-size, 420px) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 46, 91, 0.1), transparent 62%);
+    pointer-events: none;
+    transform: translate(var(--spot-x, -999px), var(--spot-y, -999px));
+    transition: opacity 300ms ease;
+    will-change: transform;
+}
+
+/* ==========================================================================
+   SECTION SHAPES
+   ========================================================================== */
+.ss-slant-top { clip-path: polygon(0 0, 100% 4vw, 100% 100%, 0 100%); }
+.ss-slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 4vw)); }
+.ss-blob {
+    border-radius: 46% 54% 62% 38% / 42% 38% 62% 58%;
+    animation: ssBlobMorph 14s ease-in-out infinite alternate;
+}
+
+@keyframes ssBlobMorph {
+    0% { border-radius: 46% 54% 62% 38% / 42% 38% 62% 58%; }
+    50% { border-radius: 62% 38% 42% 58% / 54% 62% 38% 46%; }
+    100% { border-radius: 38% 62% 54% 46% / 58% 42% 58% 42%; }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .ss-reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+    .ss-petal,
+    .ss-speedlines::before,
+    .ss-marquee__track,
+    .ss-blob,
+    .ss-stage__shine,
+    .ss-hero__badge,
+    .ss-size label.is-pop,
+    .ss-cart-qty__value.is-bump,
+    .ss-product-card__media::before { animation: none !important; }
+    .ss-spotlight { display: none; }
+}
+
+@media (hover: none) {
+    .ss-spotlight { display: none; }
+    .ss-product-card__quick { transform: none; }
+}

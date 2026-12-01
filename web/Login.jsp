@@ -7,8 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${showSignup ? 'Đăng ký' : 'Đăng nhập'} | Shoes Sneaker</title>
-    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css">
+    <%@ include file="/WEB-INF/jspf/auth-head.jspf" %>
     <script src="${pageContext.request.contextPath}/js/login_register.js" defer></script>
 </head>
 <body class="auth-page">
@@ -44,7 +43,7 @@
                         <div class="auth-field"><label for="login-user">Tên đăng nhập</label><input id="login-user" name="user" value="<c:out value='${username}'/>" type="text" placeholder="Nhập tên đăng nhập" autocomplete="username" required></div>
                         <div class="auth-field"><label for="login-pass">Mật khẩu</label><div class="auth-password"><input id="login-pass" name="pass" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required><button type="button" data-password-toggle="login-pass" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button></div></div>
                         <div class="auth-options"><label class="auth-check"><input type="checkbox" name="remember" value="1" ${not empty cookie.userC.value ? 'checked' : ''}> Ghi nhớ đăng nhập</label><a href="${pageContext.request.contextPath}/forgotPassword">Quên mật khẩu?</a></div>
-                        <button type="submit" class="auth-submit">Đăng nhập <span aria-hidden="true">→</span></button>
+                        <sakuga-button type="submit" class="ss-sk-block">Đăng nhập</sakuga-button>
                     </form>
                     <p class="auth-switch">Chưa có tài khoản? <a id="btn-signup" href="${pageContext.request.contextPath}/login?mode=signup" data-auth-tab="signup">Đăng ký ngay</a></p>
                 </section>
@@ -58,7 +57,7 @@
                         <div class="auth-field"><label for="signup-email">Địa chỉ email</label><input id="signup-email" name="email" value="<c:out value='${showSignup ? param.email : ""}'/>" type="email" placeholder="ban@example.com" autocomplete="email" required></div>
                         <div class="auth-field"><label for="signup-pass">Mật khẩu</label><div class="auth-password"><input id="signup-pass" name="pass" type="password" placeholder="Tạo mật khẩu" autocomplete="new-password" required><button type="button" data-password-toggle="signup-pass" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button></div></div>
                         <div class="auth-field"><label for="signup-repass">Xác nhận mật khẩu</label><div class="auth-password"><input id="signup-repass" name="repass" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" aria-describedby="password-match" required><button type="button" data-password-toggle="signup-repass" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button></div><small id="password-match" aria-live="polite"></small></div>
-                        <button type="submit" class="auth-submit">Tạo tài khoản <span aria-hidden="true">→</span></button>
+                        <sakuga-button type="submit" class="ss-sk-block">Tạo tài khoản</sakuga-button>
                     </form>
                     <p class="auth-switch">Đã có tài khoản? <a id="cancel_signup" href="${pageContext.request.contextPath}/login" data-auth-tab="login">Đăng nhập</a></p>
                 </section>
@@ -67,5 +66,6 @@
         </div>
     </main>
     <footer class="auth-footer"><span>© Shoes Sneaker</span><span>YOUR STYLE. YOUR NEXT STEP.</span></footer>
+    <script src="${pageContext.request.contextPath}/js/button.js"></script>
 </body>
 </html>

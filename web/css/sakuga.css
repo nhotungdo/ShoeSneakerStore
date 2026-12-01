@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Sakuga controls - shared by storefront, auth and admin
+   ========================================================================== */
+
+sakuga-button {
+    --sk-card: var(--hot-500);
+    --sk-ink: var(--ink-900);
+    --sk-dim: var(--ink-400);
+    --sk-soft: var(--hot-200);
+    --sk-pri: var(--violet-500);
+    --sk-pri-ink: #fff;
+    --sk-acc: var(--ink-900);
+    --sk-track: var(--ink-200);
+    --sk-r: 14px;
+    --sk-bw: 2px;
+    --sk-sh: 5px 6px 0 var(--ink-900);
+    --sk-btn-sh: 5px 6px 0 var(--ink-900);
+    --sk-btn-line: var(--ink-900);
+    --sk-alt-sh: 4px 5px 0 var(--ink-200);
+    --sk-alt-line: var(--ink-900);
+    --sk-tick: var(--ink-900);
+    --sk-fill: var(--ink-900);
+    --sk-on-pri: #fff;
+}
+
+sakuga-button[variant="secondary"] {
+    --sk-card: var(--surface);
+    --sk-btn-sh: 4px 5px 0 var(--ink-200);
+}
+
+sakuga-button::part(button) {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+sakuga-button.ss-sk-block,
+sakuga-button.ss-sk-block::part(button) {
+    display: block;
+    width: 100%;
+}
+
+sakuga-button.ss-sk-sm::part(button) {
+    padding: 10px 18px;
+    font-size: 11px;
+    border-width: 1.8px;
+}
+
+sakuga-button[disabled] {
+    pointer-events: none;
+}
+
+@media (max-width: 991px) {
+    sakuga-button {
+        overflow: clip;
+    }
+}

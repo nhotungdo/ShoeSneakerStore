@@ -45,6 +45,17 @@ public class ManagerCartControl extends HttpServlet {
             return;
         }
         int accountID = a.getId();
+        // Thong bao mot lan do servlet khac dat vao session (them vao gio, loi dat hang...)
+        Object flashError = session.getAttribute("flashError");
+        if (flashError != null) {
+            request.setAttribute("error", flashError);
+            session.removeAttribute("flashError");
+        }
+        Object flashMess = session.getAttribute("flashMess");
+        if (flashMess != null) {
+            request.setAttribute("mess", flashMess);
+            session.removeAttribute("flashMess");
+        }
         DAO dao = new DAO();
         List<Cart> list = dao.getCartByAccountID(accountID);
         List<Product> list2 = dao.getAllProduct();
@@ -58,10 +69,13 @@ public class ManagerCartControl extends HttpServlet {
             }
         }
         
-        double totalMoneyVAT = totalMoney + totalMoney * 0.1;
+        double vatMoney = java.math.BigDecimal.valueOf(totalMoney).multiply(new java.math.BigDecimal("0.10"))
+                .setScale(0, java.math.RoundingMode.HALF_UP).doubleValue();
+        double totalMoneyVAT = totalMoney + vatMoney;
        
         request.setAttribute("listCart", list);
         request.setAttribute("listProduct", list2);
+        request.setAttribute("vatMoney", vatMoney);
         request.setAttribute("totalMoney", totalMoney);
         request.setAttribute("totalMoneyVAT", totalMoneyVAT);
         request.getRequestDispatcher("Cart.jsp").forward(request, response);

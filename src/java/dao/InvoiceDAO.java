@@ -179,7 +179,8 @@ public class InvoiceDAO extends DaoSupport {
     }
 
    public List<Invoice> getInvoicesByUserAccount(int accountID) {
-    String query = "SELECT maHD, accountID, total, [date], receiverName, receiverPhone, receiverEmail, shippingAddress FROM Invoice WHERE accountID = ?";
+    String query = "SELECT maHD, accountID, total, [date], receiverName, receiverPhone, receiverEmail, shippingAddress "
+            + "FROM Invoice WHERE accountID = ? ORDER BY maHD DESC";
     List<Invoice> invoices = new ArrayList<>();
 
     try (Connection conn = new DBContext().getConnection();

@@ -422,6 +422,12 @@ public class DAO {
         return invoiceDAO.placeOrder(accountID, receiverName, receiverPhone, receiverEmail, shippingAddress);
     }
 
+    public int placeOrder(int accountID, String receiverName, String receiverPhone,
+            String receiverEmail, String shippingAddress, String expectedFingerprint) throws SQLException {
+        return invoiceDAO.placeOrder(accountID, receiverName, receiverPhone, receiverEmail, shippingAddress,
+                expectedFingerprint);
+    }
+
     public List<InvoiceDetail> getInvoiceDetailsByInvoiceID(int maHD) {
         return invoiceDAO.getInvoiceDetailsByInvoiceID(maHD);
     }

@@ -22,11 +22,11 @@
             type: 'bar',
             data: {
                 labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6', 'Tháng 7', 'Tháng 8', 'Tháng 9', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
-                datasets: [{label: 'Doanh thu', data: [${totalMoneyMonth1}, ${totalMoneyMonth2}, ${totalMoneyMonth3}, ${totalMoneyMonth4}, ${totalMoneyMonth5}, ${totalMoneyMonth6}, ${totalMoneyMonth7}, ${totalMoneyMonth8}, ${totalMoneyMonth9}, ${totalMoneyMonth10}, ${totalMoneyMonth11}, ${totalMoneyMonth12}], backgroundColor: '#dc513b', hoverBackgroundColor: '#b63f2d', maxBarThickness: 36}]
+                datasets: [{label: 'Doanh thu', data: [${totalMoneyMonth1}, ${totalMoneyMonth2}, ${totalMoneyMonth3}, ${totalMoneyMonth4}, ${totalMoneyMonth5}, ${totalMoneyMonth6}, ${totalMoneyMonth7}, ${totalMoneyMonth8}, ${totalMoneyMonth9}, ${totalMoneyMonth10}, ${totalMoneyMonth11}, ${totalMoneyMonth12}], backgroundColor: '#ff2e5b', hoverBackgroundColor: '#0d0b18', maxBarThickness: 32}]
             },
             options: {
                 responsive: true, maintainAspectRatio: false, legend: {display: false},
-                scales: {xAxes: [{gridLines: {display: false}, ticks: {maxRotation: 45, minRotation: 0}}], yAxes: [{gridLines: {color: '#edf1f6', drawBorder: false}, ticks: {beginAtZero: true, maxTicksLimit: 6, callback: function (value) { return Number(value).toLocaleString('vi-VN') + 'đ'; }}}]}
+                scales: {xAxes: [{gridLines: {display: false}, ticks: {maxRotation: 45, minRotation: 0}}], yAxes: [{gridLines: {color: '#e7e2d6', drawBorder: false}, ticks: {beginAtZero: true, maxTicksLimit: 6, callback: function (value) { return Number(value).toLocaleString('vi-VN') + 'đ'; }}}]}
             }
         });
     </script>

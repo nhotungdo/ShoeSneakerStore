@@ -50,11 +50,21 @@ public class AddCartControl extends HttpServlet {
         try {
             int productID = Integer.parseInt(request.getParameter("pid"));
             int amount = Integer.parseInt(request.getParameter("quantity"));
-            if (productID < 1 || new ProductDAO().getProductByID(String.valueOf(productID)) == null) {
+            entity.Product product = productID < 1 ? null
+                    : new ProductDAO().getProductByID(String.valueOf(productID));
+            if (product == null) {
                 response.sendError(404, "San pham khong ton tai");
                 return;
             }
-            new CartDAO().addItem(accountID, productID, amount, size == null ? null : size.trim());
+            String chosenSize = size == null ? "" : size.trim();
+            new CartDAO().addItem(accountID, productID, amount, chosenSize);
+            // Nut "Mua ngay" o DetailProduct: mon hang da vao gio, di thang toi buoc thanh toan
+            if ("checkout".equals(request.getParameter("go"))) {
+                response.sendRedirect("order");
+                return;
+            }
+            session.setAttribute("flashMess", "Đã thêm " + product.getName()
+                    + (chosenSize.isEmpty() ? "" : " (size " + chosenSize + ")") + " vào giỏ hàng.");
             response.sendRedirect("managerCart");
         } catch (IllegalArgumentException ex) {
             response.sendError(400, "So luong phai tu 1 den 999 va phai chon kich thuoc hop le.");

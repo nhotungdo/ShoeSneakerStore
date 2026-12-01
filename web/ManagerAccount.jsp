@@ -21,13 +21,10 @@
                         <p>Danh sách tài khoản khách hàng, người bán hàng và quản trị viên</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#addAccountModal">
-                            <i class="fas fa-user-plus mr-1" aria-hidden="true"></i> Thêm tài khoản mới
-                        </button>
+                        <sakuga-button type="button" class="ss-sk-sm"
+                            data-toggle="modal" data-target="#addAccountModal">Thêm tài khoản mới</sakuga-button>
                         <form action="xuatExcelAccountControl" method="get" class="m-0"> 
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-file-excel mr-1" aria-hidden="true"></i> Xuất Excel
-                            </button> 
+                            <sakuga-button type="submit" class="ss-sk-sm">Xuất Excel</sakuga-button> 
                         </form>    
                     </div>
                 </div>
@@ -87,7 +84,7 @@
                                                     <span class="badge badge-light border px-2 py-1 text-muted">Đang đăng nhập</span>
                                                 </c:when>
                                                 <c:otherwise>
-                                                    <a href="deleteAccount?id=${o.id}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa tài khoản ${o.user}?');" title="Xóa tài khoản">
+                                                    <a href="deleteAccount?id=${o.id}" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc chắn muốn xóa tài khoản #${o.id}?');" title="Xóa tài khoản">
                                                         <i class="fas fa-trash-alt" aria-hidden="true"></i> Xóa
                                                     </a>
                                                 </c:otherwise>
@@ -147,8 +144,9 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Hủy bỏ</button>
-                        <button type="submit" class="btn btn-success"><i class="fas fa-check mr-1"></i> Tạo tài khoản</button>
+                        <sakuga-button type="button" variant="secondary" class="ss-sk-sm"
+                            data-dismiss="modal">Hủy bỏ</sakuga-button>
+                        <sakuga-button type="submit" class="ss-sk-sm">Tạo tài khoản</sakuga-button>
                     </div>
                 </form>
             </div>

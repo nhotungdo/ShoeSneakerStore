@@ -80,11 +80,12 @@
     document.addEventListener('click', function (event) {
         var trigger = event.target.closest('[data-toggle="modal"]');
         var dismiss = event.target.closest('[data-dismiss="modal"]');
+        var shade = event.target.closest('.admin-modal-backdrop');
         if (trigger) {
             event.preventDefault();
             event.stopImmediatePropagation();
             openModal(trigger.getAttribute('data-target') || trigger.getAttribute('href'));
-        } else if (activeModal && (dismiss || event.target === activeModal)) {
+        } else if (activeModal && (dismiss || shade || event.target === activeModal)) {
             event.preventDefault();
             event.stopImmediatePropagation();
             closeModal();

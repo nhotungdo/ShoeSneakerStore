@@ -7,8 +7,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hồ sơ của tôi | Shoes Sneaker</title>
-    <%@ include file="/WEB-INF/jspf/typography.jspf" %>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/auth.css" />
+    <%@ include file="/WEB-INF/jspf/auth-head.jspf" />
 </head>
 
 <body class="auth-page">
@@ -49,7 +48,7 @@
                     <div class="auth-alert auth-alert--success" role="status"><c:out value="${mess}" /></div>
                 </c:if>
 
-                <form class="auth-form" action="editProfile" method="post">
+                <form class="auth-form" action="${pageContext.request.contextPath}/editProfile" method="post">
                     <div class="auth-field">
                         <label for="username">Tên đăng nhập</label>
                         <input id="username" name="username" type="text" autocomplete="username"
@@ -59,7 +58,7 @@
                     <div class="auth-field">
                         <label for="password">Mật khẩu</label>
                         <input id="password" name="password" type="password" autocomplete="new-password"
-                            value="<c:out value='${sessionScope.acc.pass}' />" required />
+                            placeholder="Nhập mật khẩu mới" required />
                     </div>
 
                     <div class="auth-field">
@@ -68,7 +67,7 @@
                             value="<c:out value='${sessionScope.acc.email}' />" required />
                     </div>
 
-                    <button class="auth-submit" type="submit">Lưu thay đổi <span aria-hidden="true">→</span></button>
+                    <sakuga-button type="submit" class="ss-sk-block">Lưu thay đổi</sakuga-button>
                 </form>
 
                 <p class="auth-switch">
@@ -82,6 +81,7 @@
     </main>
 
     <footer class="auth-footer"><span>© Shoes Sneaker</span><span>YOUR STYLE. YOUR NEXT STEP.</span></footer>
+    <script src="${pageContext.request.contextPath}/js/button.js"></script>
 </body>
 
 </html>

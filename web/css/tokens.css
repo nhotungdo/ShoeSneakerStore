@@ -1,98 +1,264 @@
 /* ==========================================================================
-   ShoeSneakerStore - Design tokens
-   Phase 0 cua ke hoach lam lai giao dien. Moi gia tri thiet ke dung chung
-   deu khai bao o day, khong hard-code mau/kich thuoc trong trang.
+   SHOES//SNEAKER - NEON RUSH design tokens (v3)
+   A manga / anime editorial system: paper, ink, hot coral, electric violet,
+   acid lime and cyan. Legacy --ss-* names are kept as aliases so older JSP
+   markup and the admin/auth screens keep working.
    ========================================================================== */
 
 :root {
-    /* ---- Brand ---- */
-    --ss-brand-900: #0b0d11;
-    --ss-brand-800: #111318;
-    --ss-brand-700: #1b1f26;
-    --ss-brand-600: #23272f;
-    --ss-brand-500: #343a44;
+    color-scheme: light;
 
-    /* ---- Accent (CTA) ---- */
-    --ss-accent-700: #a82f1b;
-    --ss-accent-600: #c93a23;
-    --ss-accent-500: #e8452c;
-    --ss-accent-400: #ff6a4d;
-    --ss-accent-100: #ffe7e1;
+    /* ---------- Core ink ---------- */
+    --ink-950: #07060d;
+    --ink-900: #0d0b18;
+    --ink-800: #161228;
+    --ink-700: #211c3a;
+    --ink-600: #302a4d;
+    --ink-500: #4a4168;
+    --ink-400: #6c6288;
+    --ink-300: #9086ab;
+    --ink-200: #c3bcd6;
+    --ink-100: #e8e4f2;
+    --ink-050: #f4f1fa;
 
-    /* ---- Surface ---- */
-    --ss-bg: #f6f7f9;
-    --ss-surface: #ffffff;
-    --ss-surface-2: #f0f2f5;
-    --ss-surface-3: #e9ecf1;
+    /* ---------- Paper ---------- */
+    --paper: #f3f0e6;
+    --paper-2: #faf8f1;
+    --paper-3: #ebe6d8;
+    --surface: #ffffff;
 
-    /* ---- Text & border ---- */
-    --ss-text: #14161a;
-    --ss-text-muted: #6b7280;
-    --ss-text-soft: #9aa1ac;
-    --ss-text-invert: #ffffff;
-    --ss-text-invert-muted: #b3b9c4;
-    --ss-border: #e5e7eb;
-    --ss-border-strong: #d3d7de;
+    /* ---------- Hot coral (primary) ---------- */
+    --hot-700: #a80b31;
+    --hot-600: #d61340;
+    --hot-500: #ff2e5b;
+    --hot-400: #ff5c7f;
+    --hot-200: #ffc2ce;
+    --hot-100: #ffe6ec;
 
-    /* ---- Status ---- */
-    --ss-success: #12a150;
-    --ss-success-bg: #e6f7ee;
-    --ss-warning: #b7791f;
-    --ss-warning-bg: #fdf5e4;
-    --ss-danger: #dc2626;
-    --ss-danger-bg: #fdecec;
-    --ss-info: #2563eb;
-    --ss-info-bg: #e8f0fe;
+    /* ---------- Volt lime (accent) ---------- */
+    --volt-700: #647f00;
+    --volt-600: #8db000;
+    --volt-500: #c8ff2e;
+    --volt-400: #d9ff6e;
+    --volt-200: #ecffb4;
+    --volt-100: #f7ffde;
 
-    /* ---- Radius ---- */
-    --ss-r-sm: 6px;
-    --ss-r-md: 10px;
-    --ss-r-lg: 16px;
-    --ss-r-pill: 999px;
+    /* ---------- Violet / cyan (secondary) ---------- */
+    --violet-700: #3a28b8;
+    --violet-600: #4b38e0;
+    --violet-500: #6f5cff;
+    --violet-300: #a79bff;
+    --violet-100: #eeebff;
 
-    /* ---- Shadow ---- */
-    --ss-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.06);
-    --ss-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
-    --ss-shadow-md: 0 4px 10px rgba(16, 24, 40, 0.07), 0 10px 24px rgba(16, 24, 40, 0.06);
-    --ss-shadow-lg: 0 18px 40px rgba(16, 24, 40, 0.14);
+    --cyan-700: #007d96;
+    --cyan-600: #00a9c9;
+    --cyan-500: #3ee6ff;
+    --cyan-300: #9bf2ff;
+    --cyan-100: #e4fcff;
 
-    /* ---- Spacing scale (4px base) ---- */
-    --ss-sp-1: 4px;
-    --ss-sp-2: 8px;
-    --ss-sp-3: 12px;
-    --ss-sp-4: 16px;
-    --ss-sp-5: 24px;
-    --ss-sp-6: 32px;
-    --ss-sp-7: 48px;
-    --ss-sp-8: 64px;
+    /* ---------- Status ---------- */
+    --success: #0fa96b;
+    --success-bg: #e3fbef;
+    --warning: #b96d00;
+    --warning-bg: #fff3d6;
+    --danger: #e01840;
+    --danger-bg: #ffe8ed;
+    --info: #1c68e0;
+    --info-bg: #e7f0ff;
 
-    /* ---- Layout ---- */
-    --ss-container: 1200px;
-    --ss-header-h: 72px;
-    --ss-header-h-sm: 56px;
-    --ss-sidebar-w: 240px;
+    /* ---------- Text / border aliases ---------- */
+    --text: var(--ink-900);
+    --text-muted: #6d6489;
+    --text-soft: #9a92b2;
+    --text-invert: #ffffff;
+    --text-invert-muted: #b9b3cf;
+    --border: #ded8ca;
+    --border-strong: var(--ink-900);
+    --border-soft: #ece7dc;
 
-    /* ---- Typography ---- */
-    --ss-font: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --ss-font-display: var(--ss-font);
-    --ss-fs-xs: 12px;
-    --ss-fs-sm: 14px;
-    --ss-fs-md: 16px;
-    --ss-fs-lg: 18px;
-    --ss-fs-xl: 24px;
-    --ss-fs-2xl: 32px;
-    --ss-fs-3xl: 48px;
-    --ss-fs-4xl: 64px;
-    --ss-lh-tight: 1.2;
+    /* ---------- Legacy --ss-* palette aliases ---------- */
+    --ss-navy-900: var(--ink-950);
+    --ss-navy-800: var(--ink-900);
+    --ss-navy-700: var(--ink-800);
+    --ss-navy-600: var(--ink-700);
+    --ss-navy-500: var(--violet-600);
+    --ss-navy-100: var(--violet-100);
+
+    --ss-sky-700: var(--violet-700);
+    --ss-sky-600: var(--violet-600);
+    --ss-sky-500: var(--violet-500);
+    --ss-sky-400: var(--cyan-500);
+    --ss-sky-200: var(--cyan-300);
+    --ss-sky-100: var(--cyan-100);
+
+    --ss-sun-700: var(--volt-700);
+    --ss-sun-600: var(--volt-600);
+    --ss-sun-500: var(--volt-500);
+    --ss-sun-200: var(--volt-200);
+    --ss-sun-100: var(--volt-100);
+
+    --ss-brand-900: var(--ink-950);
+    --ss-brand-800: var(--ink-900);
+    --ss-brand-700: var(--ink-800);
+    --ss-brand-600: var(--ink-700);
+    --ss-brand-500: var(--violet-600);
+    --ss-accent-700: var(--volt-700);
+    --ss-accent-600: var(--volt-600);
+    --ss-accent-500: var(--volt-500);
+    --ss-accent-400: var(--volt-200);
+    --ss-accent-100: var(--volt-100);
+    --ss-link: var(--violet-600);
+
+    --ss-bg: var(--paper);
+    --ss-surface: var(--surface);
+    --ss-surface-2: var(--paper-2);
+    --ss-surface-3: var(--paper-3);
+
+    --ss-text: var(--text);
+    --ss-text-muted: var(--text-muted);
+    --ss-text-soft: var(--text-soft);
+    --ss-text-invert: var(--text-invert);
+    --ss-text-invert-muted: var(--text-invert-muted);
+    --ss-border: var(--border);
+    --ss-border-strong: var(--border);
+
+    --ss-success: var(--success);
+    --ss-success-bg: var(--success-bg);
+    --ss-warning: var(--warning);
+    --ss-warning-bg: var(--warning-bg);
+    --ss-danger: var(--danger);
+    --ss-danger-bg: var(--danger-bg);
+    --ss-info: var(--info);
+    --ss-info-bg: var(--info-bg);
+
+    /* ---------- Radii ---------- */
+    --r-xs: 8px;
+    --r-sm: 12px;
+    --r-md: 18px;
+    --r-lg: 26px;
+    --r-xl: 36px;
+    --r-2xl: 48px;
+    --r-pill: 999px;
+    --ss-r-sm: var(--r-sm);
+    --ss-r-md: var(--r-md);
+    --ss-r-lg: var(--r-lg);
+    --ss-r-xl: var(--r-xl);
+    --ss-r-pill: var(--r-pill);
+
+    /* ---------- Shadows ---------- */
+    --shadow-hard: 5px 6px 0 var(--ink-900);
+    --shadow-hard-sm: 3px 4px 0 var(--ink-900);
+    --shadow-hot: 7px 8px 0 var(--hot-500);
+    --shadow-volt: 7px 8px 0 var(--volt-500);
+    --shadow-violet: 7px 8px 0 var(--violet-500);
+    --shadow-soft: 0 24px 60px rgba(13, 11, 24, 0.12);
+    --shadow-card: 0 2px 0 rgba(13, 11, 24, 0.04), 0 18px 40px rgba(13, 11, 24, 0.08);
+    --ss-shadow-xs: 0 1px 2px rgba(13, 11, 24, 0.06);
+    --ss-shadow-sm: 0 2px 8px rgba(13, 11, 24, 0.07);
+    --ss-shadow-md: var(--shadow-card);
+    --ss-shadow-lg: var(--shadow-soft);
+    --ss-sticker: var(--shadow-hard-sm);
+    --ss-sticker-sky: var(--shadow-violet);
+
+    /* ---------- Spacing ---------- */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+    --sp-7: 48px;
+    --sp-8: 64px;
+    --sp-9: 96px;
+    --sp-10: 128px;
+    --ss-sp-1: var(--sp-1);
+    --ss-sp-2: var(--sp-2);
+    --ss-sp-3: var(--sp-3);
+    --ss-sp-4: var(--sp-4);
+    --ss-sp-5: var(--sp-5);
+    --ss-sp-6: var(--sp-6);
+    --ss-sp-7: var(--sp-7);
+    --ss-sp-8: var(--sp-8);
+    --ss-sp-9: var(--sp-9);
+
+    /* ---------- Layout ---------- */
+    --container: 1320px;
+    --ss-container: var(--container);
+    --header-main: 76px;
+    --header-h: var(--header-main);
+    --ss-header-h: var(--header-h);
+    --ss-header-h-sm: 96px;
+    --ss-sidebar-w: 264px;
+
+    /* ---------- Typography ---------- */
+    --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Space Grotesk", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "Space Grotesk", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --ss-font: var(--font-body);
+    --ss-font-display: var(--font-display);
+    --fs-2xs: 10px;
+    --fs-xs: 12px;
+    --fs-sm: 14px;
+    --fs-md: 16px;
+    --fs-lg: 19px;
+    --fs-xl: 26px;
+    --fs-2xl: 40px;
+    --fs-3xl: 58px;
+    --fs-4xl: 82px;
+    --fs-5xl: 120px;
+    --ss-fs-xs: var(--fs-xs);
+    --ss-fs-sm: var(--fs-sm);
+    --ss-fs-md: var(--fs-md);
+    --ss-fs-lg: var(--fs-lg);
+    --ss-fs-xl: var(--fs-xl);
+    --ss-fs-2xl: var(--fs-2xl);
+    --ss-fs-3xl: var(--fs-3xl);
+    --ss-fs-4xl: var(--fs-4xl);
+    --lh-tight: 0.96;
+    --lh-title: 1.05;
+    --lh-base: 1.65;
+    --lh-loose: 1.8;
+    --ss-lh-tight: 1;
     --ss-lh-base: 1.6;
     --ss-lh-loose: 1.75;
 
-    /* ---- Motion ---- */
-    --ss-t-fast: 150ms ease;
-    --ss-t: 250ms ease;
+    /* ---------- Motion ---------- */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-impact: cubic-bezier(0.16, 1, 0.3, 1);
+    --t-fast: 140ms var(--ease-out);
+    --t: 240ms var(--ease-out);
+    --t-slow: 520ms var(--ease-impact);
+    --ss-t-fast: var(--t-fast);
+    --ss-t: var(--t);
 
-    /* ---- Layers ---- */
-    --ss-z-header: 1030;
-    --ss-z-drawer: 1040;
-    --ss-z-top: 1050;
+    /* ---------- Layers ---------- */
+    --z-header: 1030;
+    --z-drawer: 1040;
+    --z-top: 1050;
+    --z-toast: 9100;
+    --z-cursor: 9200;
+    --ss-z-header: var(--z-header);
+    --ss-z-drawer: var(--z-drawer);
+    --ss-z-top: var(--z-top);
+
+    /* ---------- Sakuga button bridge ---------- */
+    --sk-card: var(--surface);
+    --sk-ink: var(--ink-900);
+    --sk-dim: var(--ink-400);
+    --sk-soft: var(--hot-200);
+    --sk-pri: var(--violet-500);
+    --sk-pri-ink: var(--ink-900);
+    --sk-acc: var(--hot-500);
+    --sk-track: var(--ink-200);
+    --sk-r: 14px;
+    --sk-bw: 2.5px;
+    --sk-sh: 5px 6px 0 var(--hot-200);
+    --sk-btn-sh: 5px 6px 0 var(--hot-200);
+    --sk-btn-line: var(--ink-900);
+    --sk-alt-sh: 4px 5px 0 var(--ink-200);
+    --sk-alt-line: var(--ink-900);
+    --sk-tick: var(--ink-900);
+    --sk-fill: var(--hot-500);
+    --sk-on-pri: #fff;
 }

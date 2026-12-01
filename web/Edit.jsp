@@ -15,7 +15,7 @@
     <jsp:include page="LeftAdmin.jsp" />
     <main><div class="container">
         <form class="card" action="${pageContext.request.contextPath}/edit" method="post">
-            <div class="card-header"><div><h5>Thông tin sản phẩm #${detail.id}</h5><p>Cập nhật nội dung và giá bán của sản phẩm.</p></div><a class="btn btn-default" href="${pageContext.request.contextPath}/manager">← Danh sách sản phẩm</a></div>
+            <div class="card-header"><div><h5>Thông tin sản phẩm #${detail.id}</h5><p>Cập nhật nội dung và giá bán của sản phẩm.</p></div><a class="ss-btn ss-btn--outline ss-btn--sm" href="${pageContext.request.contextPath}/manager">← Danh sách sản phẩm</a></div>
             <div class="card-body admin-product-form">
                 <input value="${detail.id}" name="id" type="hidden">
                 <div class="form-group"><label for="edit-name">Tên sản phẩm</label><input id="edit-name" name="name" value="<c:out value='${detail.name}'/>" type="text" class="form-control" required></div>
@@ -31,7 +31,7 @@
                 <div class="form-group admin-form-wide"><label for="edit-title">Tiêu đề giới thiệu</label><textarea id="edit-title" name="title" class="form-control" rows="2" required><c:out value="${detail.title}" /></textarea></div>
                 <div class="form-group admin-form-wide"><label for="edit-description">Mô tả sản phẩm</label><textarea id="edit-description" name="description" class="form-control" rows="5"><c:out value="${detail.description}" /></textarea></div>
             </div>
-            <div class="admin-form-actions"><a class="btn btn-default" href="${pageContext.request.contextPath}/manager">Hủy thay đổi</a><button type="submit" class="btn btn-success"><i class="fas fa-check" aria-hidden="true"></i> Lưu thay đổi</button></div>
+            <div class="admin-form-actions"><a class="ss-btn ss-btn--outline" href="${pageContext.request.contextPath}/manager">Hủy thay đổi</a><sakuga-button type="submit">Lưu thay đổi</sakuga-button></div>
         </form>
     </div></main>
 </body>

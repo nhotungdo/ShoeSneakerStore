@@ -22,14 +22,11 @@
                         <p>Danh sách tất cả giày sneaker trong hệ thống cửa hàng</p>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <button type="button" class="btn btn-success" data-toggle="modal" data-target="#addEmployeeModal">
-                            <i class="fas fa-plus" aria-hidden="true"></i> Thêm sản phẩm mới
-                        </button>
+                        <sakuga-button type="button" class="ss-sk-sm"
+                            data-toggle="modal" data-target="#addEmployeeModal">Thêm sản phẩm mới</sakuga-button>
                         <c:if test="${sessionScope.acc.isAdmin == 1}">
                             <form action="xuatExcelProductControl" method="get" class="m-0"> 
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-file-excel mr-1" aria-hidden="true"></i> Xuất Excel
-                                </button> 
+                                <sakuga-button type="submit" class="ss-sk-sm">Xuất Excel</sakuga-button> 
                             </form>   
                         </c:if>
                     </div>
@@ -63,7 +60,7 @@
                                     <tr>
                                         <td><strong>#${o.id}</strong></td>
                                         <td>
-                                            <img src="<c:out value='${o.image}'/>" alt="${o.name}" loading="lazy" style="width: 52px; height: 52px; object-fit: cover; border-radius: 8px;">
+                                            <img src="<c:out value='${o.image}'/>" alt="<c:out value='${o.name}'/>" loading="lazy" style="width: 52px; height: 52px; object-fit: cover; border-radius: 8px;">
                                         </td>
                                         <td>
                                             <div class="font-weight-bold text-dark"><c:out value="${o.name}" /></div>
@@ -181,8 +178,9 @@
                         </div>
                     </div>
                     <div class="modal-footer">  
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Hủy bỏ</button>
-                        <button type="submit" class="btn btn-success"><i class="fas fa-check mr-1"></i> Thêm sản phẩm</button>
+                        <sakuga-button type="button" variant="secondary" class="ss-sk-sm"
+                            data-dismiss="modal">Hủy bỏ</sakuga-button>
+                        <sakuga-button type="submit" class="ss-sk-sm">Thêm sản phẩm</sakuga-button>
                     </div>
                 </form>
             </div>

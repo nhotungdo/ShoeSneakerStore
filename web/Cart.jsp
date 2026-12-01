@@ -16,12 +16,19 @@
                 <li class="is-current">Giỏ hàng</li>
             </ul>
 
-            <div class="ss-section__head">
+            <div class="ss-section__head" data-fx-reveal>
                 <div>
+                    <span class="ss-section__index">Bag / 01</span>
                     <h1 class="ss-section__title">Giỏ hàng của bạn</h1>
                     <p class="ss-section__desc">${listCart.size()} sản phẩm đang chờ thanh toán.</p>
                 </div>
             </div>
+
+            <ol class="ss-steps">
+                <li class="is-active"><b>1</b> Giỏ hàng</li>
+                <li><b>2</b> Thông tin</li>
+                <li><b>3</b> Hoàn tất</li>
+            </ol>
 
             <c:if test="${not empty error}">
                 <div class="ss-alert ss-alert--error" role="alert"><c:out value="${error}" /></div>
@@ -32,30 +39,27 @@
 
             <c:choose>
                 <c:when test="${empty listCart}">
-                    <div class="ss-empty" style="text-align: center; padding: 60px 20px;">
-                        <div class="ss-empty__icon" style="font-size: 64px; color: var(--ss-text-soft); margin-bottom: 16px;">
-                            <i class="fa fa-shopping-bag" aria-hidden="true"></i>
-                        </div>
-                        <h3 style="font-size: 22px; font-weight: 700; margin-bottom: 8px;">Giỏ hàng của bạn đang trống</h3>
-                        <p style="color: var(--ss-text-muted); max-width: 420px; margin: 0 auto 24px;">
-                            Bạn chưa chọn đôi sneaker nào. Hãy khám phá ngay các bộ sưu tập Nike, Adidas, MLB mới nhất!
-                        </p>
+                    <div class="ss-empty">
+                        <div class="ss-empty__icon"><i class="fa fa-shopping-bag" aria-hidden="true"></i></div>
+                        <h3>Giỏ hàng của bạn đang trống</h3>
+                        <p>Bạn chưa chọn đôi sneaker nào. Hãy khám phá ngay các bộ sưu tập Nike, Adidas, MLB mới nhất!</p>
                         <a class="ss-btn ss-btn--primary ss-btn--lg" href="${ssCtx}/shop">
-                            <i class="fa fa-arrow-right mr-1"></i> Khám phá mua sắm ngay
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i> Khám phá mua sắm ngay
                         </a>
                     </div>
                 </c:when>
 
                 <c:otherwise>
                     <div class="ss-cart">
-                        <section class="ss-panel">
+                        <section>
                             <c:forEach items="${listCart}" var="o">
                                 <c:forEach items="${listProduct}" var="p">
                                     <c:if test="${o.productID == p.id}">
                                         <article class="ss-cart-item">
                                             <a class="ss-cart-item__media" href="${ssCtx}/detail?pid=${p.id}" tabindex="-1"
                                                 aria-hidden="true">
-                                                <img src="${p.image}" alt="<c:out value='${p.name}' />" loading="lazy" />
+                                                <img src="${p.image}" alt="<c:out value='${p.name}' />" loading="lazy"
+                                                    onerror="this.onerror=null;this.src='${ssCtx}/images/placeholder.svg';" />
                                             </a>
 
                                             <div>
@@ -66,7 +70,9 @@
                                                     Màu: <c:out value="${p.color}" /> · Giao hàng:
                                                     <c:out value="${p.delivery}" /> · Size:
                                                     <c:choose>
-                                                        <c:when test="${not empty o.size}"><span class="badge badge-light border"><c:out value="${o.size}" /></span></c:when>
+                                                        <c:when test="${not empty o.size}">
+                                                            <span class="ss-badge"><c:out value="${o.size}" /></span>
+                                                        </c:when>
                                                         <c:otherwise>Tiêu chuẩn</c:otherwise>
                                                     </c:choose>
                                                 </p>
@@ -94,11 +100,11 @@
                                                     </form>
                                                 </div>
 
-                                                <form action="deleteCart" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn bỏ sản phẩm này khỏi giỏ hàng?');">
+                                                <form action="deleteCart" method="post"
+                                                    onsubmit="return confirm('Bạn có chắc chắn muốn bỏ sản phẩm này khỏi giỏ hàng?');">
                                                     <input type="hidden" name="cartID" value="${o.maCart}" />
-                                                    <button type="submit" class="ss-btn ss-btn--ghost ss-btn--sm" title="Xóa khỏi giỏ">
-                                                        <i class="fa fa-trash-o text-danger" aria-hidden="true"></i> Xóa
-                                                    </button>
+                                                    <sakuga-button type="submit" variant="secondary" class="ss-sk-sm"
+                                                        title="Xóa khỏi giỏ">Xóa</sakuga-button>
                                                 </form>
                                             </div>
                                         </article>
@@ -108,10 +114,9 @@
                         </section>
 
                         <aside class="ss-summary">
-                            <h2 class="ss-summary__title">Tóm tắt đơn hàng</h2>
+                            <h2 class="ss-summary__title">Tóm tắt đơn hàng <span class="ss-badge ss-badge--new">${listCart.size()}</span></h2>
 
-                            <div class="ss-freeship-banner" style="background: var(--ss-success-bg); color: var(--ss-success); padding: 10px 14px; border-radius: var(--ss-r-md); font-size: 12px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                                <i class="fa fa-truck" style="font-size: 15px;"></i>
+                            <div class="ss-alert ss-alert--success" style="margin-bottom: 12px;">
                                 <span>Đơn hàng của bạn đã đủ điều kiện <strong>FREESHIP</strong> toàn quốc!</span>
                             </div>
 
@@ -121,20 +126,11 @@
                             </div>
                             <div class="ss-summary__row">
                                 <span>Phí vận chuyển</span>
-                                <span style="color: var(--ss-success); font-weight: 600;">Miễn phí</span>
+                                <span style="color: var(--success); font-weight: 700;">Miễn phí</span>
                             </div>
                             <div class="ss-summary__row">
                                 <span>Thuế VAT (10%)</span>
-                                <span><fmt:formatNumber value="${totalMoney * 0.1}" maxFractionDigits="0" />đ</span>
-                            </div>
-
-                            <div class="ss-voucher-block" style="margin: 14px 0; border-top: 1px dashed var(--ss-border); border-bottom: 1px dashed var(--ss-border); padding: 14px 0;">
-                                <label style="font-size: 12px; font-weight: 600; color: var(--ss-text-muted); display: block; margin-bottom: 6px;">Mã ưu đãi / Voucher</label>
-                                <div style="display: flex; gap: 8px;">
-                                    <input type="text" id="voucherInput" placeholder="Nhập mã (VD: SNEAKER10)" class="ss-input" style="font-size: 12px; text-transform: uppercase;">
-                                    <button type="button" class="ss-btn ss-btn--outline ss-btn--sm" onclick="applyCoupon()">Áp dụng</button>
-                                </div>
-                                <div id="voucherAlert" style="font-size: 11px; margin-top: 6px; display: none;"></div>
+                                <span><fmt:formatNumber value="${vatMoney}" maxFractionDigits="0" />đ</span>
                             </div>
 
                             <div class="ss-summary__total">
@@ -144,12 +140,14 @@
 
                             <form action="order" method="post">
                                 <input type="hidden" name="action" value="checkout" />
-                                <button type="submit" class="ss-btn ss-btn--primary ss-btn--lg ss-btn--block"
-                                    ${empty listCart ? 'disabled' : ''}>
-                                    Tiến hành thanh toán ngay
-                                </button>
+                                <sakuga-button type="submit" class="ss-sk-block"
+                                    ${empty listCart ? 'disabled' : ''}>Tiến hành thanh toán ngay</sakuga-button>
                             </form>
                             <a class="ss-btn ss-btn--ghost ss-btn--block" href="${ssCtx}/shop">Tiếp tục mua sắm</a>
+
+                            <p class="ss-help ss-center" style="margin: 14px 0 0;">
+                                <i class="fa fa-lock" aria-hidden="true"></i> Thanh toán an toàn &amp; bảo mật
+                            </p>
                         </aside>
                     </div>
                 </c:otherwise>
@@ -158,27 +156,5 @@
     </main>
 
     <jsp:include page="Footer.jsp" />
-
-    <script>
-        function applyCoupon() {
-            var input = document.getElementById('voucherInput');
-            var alertBox = document.getElementById('voucherAlert');
-            if (!input || !alertBox) return;
-            var code = input.value.trim().toUpperCase();
-            if (code === '') {
-                alertBox.style.display = 'block';
-                alertBox.style.color = 'var(--ss-danger)';
-                alertBox.innerText = 'Vui lòng nhập mã giảm giá!';
-            } else if (code === 'SNEAKER10' || code === 'FREESHIP') {
-                alertBox.style.display = 'block';
-                alertBox.style.color = 'var(--ss-success)';
-                alertBox.innerText = 'Áp dụng thành công mã ' + code + '! Đã kích hoạt ưu đãi.';
-            } else {
-                alertBox.style.display = 'block';
-                alertBox.style.color = 'var(--ss-danger)';
-                alertBox.innerText = 'Mã ưu đãi không hợp lệ hoặc đã hết hạn!';
-            }
-        }
-    </script>
 </body>
 </html>

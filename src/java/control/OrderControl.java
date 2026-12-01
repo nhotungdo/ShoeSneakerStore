@@ -4,10 +4,15 @@
  */
 package control;
 
+import dao.CartDAO;
+import dao.CheckoutException;
 import dao.DAO;
 import entity.Account;
+import entity.Cart;
+import entity.CheckoutSummary;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.List;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -17,10 +22,15 @@ import jakarta.servlet.http.HttpSession;
 
 /**
  * Luồng đặt hàng:
- * - GET /order: chỉ hiển thị form thông tin giao hàng, không ghi dữ liệu.
- * - POST /order với action=checkout (nút Checkout ở Cart.jsp): hiển thị form.
+ * - GET /order: hiển thị form thông tin giao hàng kèm tóm tắt giỏ, không ghi dữ liệu.
+ * - POST /order với action=checkout (nút ở Cart.jsp) hoặc từ nút "Mua ngay" của
+ *   DetailProduct: chỉ mở form.
  * - POST /order kèm thông tin giao hàng: tạo hóa đơn + cập nhật doanh thu + xóa giỏ
- *   trong cùng một transaction.
+ *   trong cùng một transaction (InvoiceDAO), rồi redirect sang /invoiceDetail kèm
+ *   thông báo đặt hàng thành công.
+ *
+ * Form gửi kèm "cartFingerprint" của giỏ tại thời điểm xem trang: nếu giỏ hoặc giá
+ * thay đổi ở tab khác, đơn không được tạo và người dùng được yêu cầu xác nhận lại.
  *
  * @author MY PC
  */
@@ -60,28 +70,38 @@ public class OrderControl extends HttpServlet {
         String phone = trim(request.getParameter("phoneNumber"));
         String email = trim(request.getParameter("email"));
         String address = trim(request.getParameter("deliveryAddress"));
+        String payment = "QR".equals(request.getParameter("paymentMethod")) ? "QR" : "COD";
 
         if (name.isEmpty() || name.length() > 100 || address.isEmpty() || address.length() > 255
                 || !phone.matches("\\+?[0-9 ()-]{8,20}") || email.length() > 150
                 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             request.setAttribute("error", "Vui lòng nhập họ tên, số điện thoại, email và địa chỉ giao hàng hợp lệ.");
-            request.getRequestDispatcher("Order.jsp").forward(request, response);
+            showOrderForm(request, response, a);
             return;
         }
 
+        String fingerprint = trim(request.getParameter("cartFingerprint"));
         try {
-            int maHD = new DAO().placeOrder(a.getId(), name, phone, email, address);
+            int maHD = new DAO().placeOrder(a.getId(), name, phone, email, address,
+                    fingerprint.isEmpty() ? null : fingerprint);
             if (maHD < 0) {
-                request.setAttribute("error", "Giỏ hàng của bạn đang trống.");
-                request.getRequestDispatcher("Order.jsp").forward(request, response);
+                request.getSession().setAttribute("flashError", "Giỏ hàng của bạn đang trống.");
+                response.sendRedirect("managerCart");
                 return;
             }
+            HttpSession session = request.getSession();
+            session.setAttribute("flashOrderSuccess", maHD);
+            session.setAttribute("flashPaymentMethod", payment);
             // Chuyển hướng sau POST để refresh không tạo lại hóa đơn
             response.sendRedirect("invoiceDetail");
+        } catch (CheckoutException ex) {
+            // Giỏ hoặc giá đã thay đổi giữa lúc mở form và lúc bấm đặt hàng
+            request.setAttribute("error", ex.getMessage());
+            showOrderForm(request, response, a);
         } catch (SQLException ex) {
             log("Dat hang that bai cho account " + a.getId(), ex);
             request.setAttribute("error", "Đặt hàng thất bại, vui lòng thử lại sau.");
-            request.getRequestDispatcher("Order.jsp").forward(request, response);
+            showOrderForm(request, response, a);
         }
     }
 
@@ -90,29 +110,41 @@ public class OrderControl extends HttpServlet {
         return (Account) session.getAttribute("acc");
     }
 
-    private void showOrderForm(HttpServletRequest request, HttpServletResponse response, Account a)
+    /**
+     * Nạp giỏ + tiền + fingerprint rồi forward sang Order.jsp. Nếu giỏ trống hoặc có
+     * sản phẩm không còn khả dụng thì đưa người dùng về giỏ hàng kèm thông báo.
+     *
+     * @return false khi đã redirect (caller không được forward nữa)
+     */
+    private boolean showOrderForm(HttpServletRequest request, HttpServletResponse response, Account a)
             throws ServletException, IOException {
         DAO dao = new DAO();
-        java.util.List<entity.Cart> cart = dao.getCartByAccountID(a.getId());
+        List<Cart> cart = dao.getCartByAccountID(a.getId());
         if (cart.isEmpty()) {
-            request.setAttribute("error", "Giỏ hàng của bạn đang trống.");
-        } else {
-            java.util.List<entity.Product> listProduct = dao.getAllProduct();
-            double totalMoney = 0;
-            for (entity.Cart c : cart) {
-                for (entity.Product p : listProduct) {
-                    if (c.getProductID() == p.getId()) {
-                        totalMoney += p.getPrice() * c.getAmount();
-                    }
-                }
-            }
-            double totalMoneyVAT = totalMoney * 1.1;
-            request.setAttribute("listCart", cart);
-            request.setAttribute("listProduct", listProduct);
-            request.setAttribute("totalMoney", totalMoney);
-            request.setAttribute("totalMoneyVAT", totalMoneyVAT);
+            request.getSession().setAttribute("flashError", "Giỏ hàng của bạn đang trống.");
+            response.sendRedirect("managerCart");
+            return false;
         }
-        request.getRequestDispatcher("Order.jsp").forward(request, response);
+        try {
+            CheckoutSummary summary = new CartDAO().getCheckoutSummary(a.getId());
+            request.setAttribute("listCart", cart);
+            request.setAttribute("listProduct", dao.getAllProduct());
+            request.setAttribute("totalMoney", summary.getSubtotal().doubleValue());
+            request.setAttribute("vatMoney", summary.getVat().doubleValue());
+            request.setAttribute("totalMoneyVAT", summary.getTotal().doubleValue());
+            request.setAttribute("cartFingerprint", summary.getFingerprint());
+            request.getRequestDispatcher("Order.jsp").forward(request, response);
+            return true;
+        } catch (CheckoutException ex) {
+            request.getSession().setAttribute("flashError", ex.getMessage());
+            response.sendRedirect("managerCart");
+            return false;
+        } catch (SQLException ex) {
+            log("Khong the doc gio hang cua account " + a.getId(), ex);
+            request.getSession().setAttribute("flashError", "Không thể tải giỏ hàng. Vui lòng thử lại sau.");
+            response.sendRedirect("managerCart");
+            return false;
+        }
     }
 
     private String trim(String value) {

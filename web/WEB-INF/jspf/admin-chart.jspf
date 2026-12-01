@@ -2,13 +2,15 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
 <%@ include file="/WEB-INF/jspf/chart-typography.jspf" %>
 <script>
-    Chart.defaults.global.defaultFontColor = '#8996a8';
-    Chart.defaults.global.defaultFontSize = 11;
-    Chart.defaults.global.animation.duration = 350;
-    Chart.defaults.global.tooltips.backgroundColor = '#1c293d';
+    Chart.defaults.global.defaultFontColor = '#746f80';
+    Chart.defaults.global.defaultFontSize = 10;
+    Chart.defaults.global.animation.duration = 500;
+    Chart.defaults.global.tooltips.backgroundColor = '#0d0b18';
+    Chart.defaults.global.tooltips.titleFontSize = 11;
+    Chart.defaults.global.tooltips.bodyFontSize = 11;
     Chart.defaults.global.tooltips.xPadding = 14;
     Chart.defaults.global.tooltips.yPadding = 12;
-    Chart.defaults.global.tooltips.cornerRadius = 8;
+    Chart.defaults.global.tooltips.cornerRadius = 6;
     Chart.defaults.global.tooltips.callbacks.label = function (item, data) {
         var value = data.datasets[item.datasetIndex].data[item.index];
         return ' ' + Number(value).toLocaleString('vi-VN', {maximumFractionDigits: 0}) + 'đ';

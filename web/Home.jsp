@@ -10,41 +10,81 @@
     <jsp:include page="Menu.jsp" />
 
     <main class="ss-main">
-        <!-- Hero -->
         <section class="ss-hero">
+            <div class="ss-speedlines ss-speedlines--dark" aria-hidden="true"></div>
+            <div class="ss-hero__deco" aria-hidden="true"></div>
             <div class="ss-container ss-hero__inner">
-                <div>
-                    <span class="ss-eyebrow">Bộ sưu tập 2026</span>
-                    <h1 class="ss-hero__title">Giày sneaker chính hãng cho mọi phong cách</h1>
+                <div class="ss-hero__copy" data-fx-reveal>
+                    <span class="ss-eyebrow">Drop 026 / Bộ sưu tập 2026</span>
+                    <h1 class="ss-hero__title">
+                        <span>Không chỉ</span>
+                        <span class="is-outline">là giày.</span>
+                        <span class="is-hot ss-glitch" data-text="Là cá tính.">Là cá tính.</span>
+                    </h1>
                     <p class="ss-hero__text">
                         Từ Nike, Adidas, MLB đến Puma và New Balance — chọn cho mình một đôi
                         vừa vặn, bền bỉ và đúng gu. Giao hàng toàn quốc, thanh toán khi nhận hàng.
                     </p>
                     <div class="ss-hero__actions">
-                        <a class="ss-btn ss-btn--primary ss-btn--lg" href="${ssCtx}/shop">Mua sắm ngay</a>
+                        <a class="ss-btn ss-btn--primary ss-btn--lg" href="${ssCtx}/shop" data-magnet="8" data-fx-burst="lines">
+                            Mua sắm ngay <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
                         <a class="ss-btn ss-btn--outline ss-btn--lg" href="#danh-muc">Xem danh mục</a>
                     </div>
-                    <p class="ss-muted">
+                    <p class="ss-hero__meta">
                         Hiện có <strong>${totalProduct}</strong> sản phẩm trong cửa hàng
+                        <span>Giao nhanh 24h nội thành</span>
                     </p>
+                    <div class="ss-hero__stats">
+                        <div class="ss-hero__stat">
+                            <b><ss-count to="${totalProduct}" duration="1400">0</ss-count>+</b>
+                            <span>Sản phẩm</span>
+                        </div>
+                        <div class="ss-hero__stat">
+                            <b>4.9/5</b>
+                            <span>Khách hàng</span>
+                        </div>
+                        <div class="ss-hero__stat">
+                            <b>60<span style="font-size:12px"> ngày</span></b>
+                            <span>Bảo hành</span>
+                        </div>
+                    </div>
                 </div>
 
+                <ss-stage class="ss-hero__stage" data-fx-reveal data-fx-delay="120">
                 <div class="ss-hero__media">
+                    <span class="ss-hero__badge">New<br />drop</span>
                     <c:choose>
                         <c:when test="${not empty listP}">
-                            <img src="${listP[0].image}" alt="${listP[0].name}" />
+                            <img src="${listP[0].image}" alt="<c:out value='${listP[0].name}' />" />
                         </c:when>
                         <c:otherwise>
-                            <img src="${ssCtx}/images/placeholder.svg" alt="" />
+                            <img src="${ssCtx}/images/placeholder.svg" alt="Shoes Sneaker" />
                         </c:otherwise>
                     </c:choose>
+                    <span class="ss-sticker ss-hero__sticker">
+                        <i class="fa fa-bolt" aria-hidden="true"></i> Fresh kicks only
+                    </span>
                 </div>
+                </ss-stage>
             </div>
+
+            <ss-petals count="14"></ss-petals>
         </section>
 
-        <!-- Ưu điểm -->
+        <div class="ss-band">
+            <ss-marquee duration="26s">
+                <span>Giày tuyển chọn</span>
+                <span>Streetwear</span>
+                <span>Limited drop</span>
+                <span>Chính hãng</span>
+                <span>Free ship</span>
+                <span>Đổi trả 30 ngày</span>
+            </ss-marquee>
+        </div>
+
         <section class="ss-block ss-block--tight">
-            <div class="ss-container ss-usp">
+            <div class="ss-container ss-usp" data-fx-reveal>
                 <div class="ss-usp__item">
                     <span class="ss-usp__icon"><i class="fa fa-truck" aria-hidden="true"></i></span>
                     <div>
@@ -76,50 +116,66 @@
             </div>
         </section>
 
-        <!-- Danh mục -->
-        <section class="ss-block ss-block--tight" id="danh-muc">
-            <div class="ss-container">
-                <div class="ss-section__head">
-                    <div>
-                        <h2 class="ss-section__title">Danh mục sản phẩm</h2>
-                        <p class="ss-section__desc">Chọn nhanh theo thương hiệu bạn yêu thích.</p>
+        <c:if test="${not empty listCC}">
+            <section class="ss-block ss-block--tight" id="danh-muc">
+                <div class="ss-container">
+                    <div class="ss-section__head" data-fx-reveal>
+                        <div>
+                            <span class="ss-section__index">01 / Danh mục</span>
+                            <h2 class="ss-section__title">Chọn gu của bạn</h2>
+                            <p class="ss-section__desc">Chọn nhanh theo thương hiệu bạn yêu thích.</p>
+                        </div>
+                        <a class="ss-btn ss-btn--ghost ss-btn--sm" href="${ssCtx}/shop">Xem tất cả</a>
                     </div>
-                    <a class="ss-btn ss-btn--ghost ss-btn--sm" href="${ssCtx}/shop">Xem tất cả</a>
+                    <div class="ss-cat-grid" data-reveal-group>
+                        <c:forEach items="${listCC}" var="o" varStatus="loop" begin="0" end="2">
+                            <a class="ss-cat-card" href="${ssCtx}/shop?cid=${o.cid}" data-fx-reveal>
+                                <span class="ss-cat-card__bg" aria-hidden="true"></span>
+                                <div class="ss-cat-card__head">
+                                    <span class="ss-cat-card__label">Brand / 0${loop.index + 1}</span>
+                                    <h3 class="ss-cat-card__title"><c:out value="${o.cname}" /></h3>
+                                </div>
+                                <span class="ss-cat-card__link">
+                                    Khám phá <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                </span>
+                            </a>
+                        </c:forEach>
+                    </div>
+                    <ss-spark class="ss-chip-row" style="margin-top: 18px;">
+                        <a class="ss-chip" href="${ssCtx}/shop">Tất cả sản phẩm</a>
+                        <c:forEach items="${listCC}" var="o">
+                            <a class="ss-chip" href="${ssCtx}/shop?cid=${o.cid}"><c:out value="${o.cname}" /></a>
+                        </c:forEach>
+                    </ss-spark>
                 </div>
-                <div class="ss-chip-row">
-                    <a class="ss-chip" href="${ssCtx}/shop">Tất cả sản phẩm</a>
-                    <c:forEach items="${listCC}" var="o">
-                        <a class="ss-chip" href="${ssCtx}/categoryShop?cid=${o.cid}"><c:out value="${o.cname}" /></a>
-                    </c:forEach>
-                </div>
-            </div>
-        </section>
+            </section>
+        </c:if>
 
-        <!-- Sản phẩm -->
         <section class="ss-block">
             <div class="ss-container">
-                <div class="ss-section__head">
+                <div class="ss-section__head" data-fx-reveal>
                     <div>
-                        <h2 class="ss-section__title">Sản phẩm</h2>
+                        <span class="ss-section__index">02 / Sản phẩm</span>
+                        <h2 class="ss-section__title">Mới lên kệ</h2>
                         <p class="ss-section__desc">Danh sách được nhóm theo thương hiệu.</p>
                     </div>
-                    <div class="ss-search">
+                    <ss-search-bar class="ss-search" style="max-width: 300px;">
                         <label class="ss-sr-only" for="ssHomeSearch">Lọc sản phẩm</label>
-                        <input class="ss-search__input" id="ssHomeSearch" type="text" name="txt" value="${txtS}"
+                        <input class="ss-search__input" id="ssHomeSearch" type="text" name="txt" value="<c:out value='${txtS}'/>"
                             placeholder="Lọc nhanh sản phẩm..." autocomplete="off" oninput="searchByName(this)" />
                         <button class="ss-search__btn" type="button" aria-label="Tìm kiếm">
                             <i class="fa fa-search" aria-hidden="true"></i>
                         </button>
-                    </div>
+                    </ss-search-bar>
                 </div>
 
-                <div id="content">
+                <div id="content" class="ss-cat-feed">
                     <c:choose>
                         <c:when test="${not empty categorizedProducts}">
                             <c:forEach items="${categorizedProducts}" var="categoryEntry">
                                 <div class="ss-cat">
                                     <div class="ss-cat__head">
-                                        <h3 class="ss-cat__title">${categoryEntry.key}</h3>
+                                        <h3 class="ss-cat__title"><c:out value="${categoryEntry.key}" /></h3>
                                         <span class="ss-muted">${categoryEntry.value.size()} sản phẩm</span>
                                     </div>
                                     <div class="ss-product-grid">
@@ -162,34 +218,57 @@
             </div>
         </section>
 
-        <!-- Về chúng tôi -->
         <section class="ss-block ss-block--tight">
             <div class="ss-container">
-                <div class="ss-about">
-                    <div>
-                        <span class="ss-eyebrow">Về chúng tôi</span>
-                        <h2 class="ss-section__title">Shoes Sneaker</h2>
-                        <p class="ss-section__desc">
-                            Uy tín lâu năm chuyên cung cấp giày thể thao sneaker nam, nữ hàng Replica 1:1-Like Auth
-                            với chất lượng đảm bảo và giá tốt nhất tại Hà Nội.
-                        </p>
-                        <p class="ss-muted">
-                            Bạn đang cần một đôi giày sneaker đẹp, hợp thời trang đến từ các thương hiệu lớn nhưng
-                            không đủ hầu bao cho hàng chính hãng? Hãy đến với Shoes Sneaker — nơi bạn thoả lòng
-                            mong ước mà chỉ phải chi ra một phần nhỏ so với giá store, vẫn sắm được đôi giày
-                            chất lượng từ rep 1:1 đến siêu cấp like auth.
-                        </p>
-                        <a class="ss-btn ss-btn--dark" href="${ssCtx}/shop">Khám phá cửa hàng</a>
+                <div class="ss-stats" data-fx-reveal>
+                    <div class="ss-stat">
+                        <span class="ss-stat__value"><ss-count to="12000" suffix="+">0</ss-count></span>
+                        <span class="ss-stat__label">Khách hàng tin chọn</span>
                     </div>
-                    <div class="ss-about__media">
+                    <div class="ss-stat">
+                        <span class="ss-stat__value"><ss-count to="98" suffix="%">0</ss-count></span>
+                        <span class="ss-stat__label">Đánh giá hài lòng</span>
+                    </div>
+                    <div class="ss-stat">
+                        <span class="ss-stat__value">24<span style="font-size:18px">h</span></span>
+                        <span class="ss-stat__label">Giao nội thành</span>
+                    </div>
+                    <div class="ss-stat">
+                        <span class="ss-stat__value">30<span style="font-size:18px"> ngày</span></span>
+                        <span class="ss-stat__label">Đổi trả miễn phí</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ss-block">
+            <div class="ss-container">
+                <div class="ss-editorial" data-fx-reveal>
+                    <div class="ss-editorial__media">
                         <c:choose>
                             <c:when test="${not empty listP}">
-                                <img src="${listP[0].image}" alt="${listP[0].name}" loading="lazy" />
+                                <img src="${listP[0].image}" alt="<c:out value='${listP[0].name}' />" loading="lazy" />
                             </c:when>
                             <c:otherwise>
-                                <img src="${ssCtx}/images/placeholder.svg" alt="" />
+                                <img src="${ssCtx}/images/placeholder.svg" alt="Shoes Sneaker" />
                             </c:otherwise>
                         </c:choose>
+                    </div>
+                    <div class="ss-editorial__body">
+                        <span class="ss-editorial__stamp">Shoes<br />Sneaker<br />Club</span>
+                        <span class="ss-eyebrow ss-eyebrow--light">Về chúng tôi</span>
+                        <h2 class="ss-section__title">Không chạy theo xu hướng. Chọn đúng đôi.</h2>
+                        <p class="ss-editorial__text">
+                            Uy tín lâu năm chuyên cung cấp giày thể thao sneaker nam, nữ với chất lượng
+                            đảm bảo và giá tốt nhất tại Hà Nội. Bạn đang cần một đôi giày sneaker đẹp,
+                            hợp thời trang đến từ các thương hiệu lớn nhưng không đủ hầu bao cho hàng
+                            chính hãng? Hãy đến với Shoes Sneaker — nơi bạn thoả lòng mong ước mà chỉ
+                            phải chi ra một phần nhỏ so với giá store.
+                        </p>
+                        <div class="ss-editorial__actions">
+                            <a class="ss-btn ss-btn--lime" href="${ssCtx}/shop">Khám phá cửa hàng</a>
+                            <a class="ss-btn ss-btn--ghost-light" href="${ssCtx}/invoiceDetail">Đơn hàng của tôi</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -201,8 +280,6 @@
     <script>
         var ssSearchTimer = null;
 
-        // ssLoadGrid() nam trong js/app.js, nap fragment vao #content
-        // Tim kiem co debounce de khong ban request lien tuc
         function searchByName(inputElement) {
             if (!inputElement) {
                 return;

@@ -1,11 +1,28 @@
 <%@ page pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%--
-    footer.jspf - Khung footer dung chung cho storefront.
-    Giu id="backToTop" (hanh vi chuyen sang js/app.js) va cac URL cu.
---%>
 <c:set var="ssCtx" value="${pageContext.request.contextPath}" />
 <footer class="ss-footer">
+    <div class="ss-footer__news">
+        <div class="ss-container">
+            <ss-newsletter>
+                <div class="ss-newsletter">
+                    <div class="ss-newsletter__copy">
+                        <span class="ss-eyebrow">Newsletter / 01</span>
+                        <h2 class="ss-newsletter__title">Đăng ký nhận<br />drop sớm nhất</h2>
+                        <p class="ss-newsletter__text">
+                            Ưu đãi riêng, bộ sưu tập giới hạn và lịch restock — gửi thẳng vào hộp thư của bạn.
+                        </p>
+                    </div>
+                    <form class="ss-newsletter__form" action="#" method="post">
+                        <label class="ss-sr-only" for="ssNewsletterEmail">Email của bạn</label>
+                        <input id="ssNewsletterEmail" type="email" name="email" placeholder="email@cua-ban.com" required />
+                        <button class="ss-btn ss-btn--dark" type="submit">Đăng ký</button>
+                    </form>
+                </div>
+            </ss-newsletter>
+        </div>
+    </div>
+
     <div class="ss-container ss-footer__grid">
         <div>
             <a class="ss-brand ss-brand--light" href="${ssCtx}/home" aria-label="Shoes Sneaker - Trang chủ">
@@ -13,7 +30,7 @@
                 <span class="ss-brand__text">Shoes<em>Sneaker</em></span>
             </a>
             <p class="ss-footer__text">
-                Chuyên cung cấp giày sneaker chính hãng, chất lượng đảm bảo và giá cả hợp lý.
+                Chuyên cung cấp giày sneaker tuyển chọn, chất lượng đảm bảo và giá cả hợp lý.
                 Đồng hành cùng bạn trong mọi phong cách thời trang.
             </p>
             <div class="ss-footer__social">
@@ -73,9 +90,9 @@
 
     <div class="ss-footer__bottom">
         <div class="ss-container ss-footer__bottom-inner">
-            <p>&copy; 2024 <strong>Shoes Sneaker</strong>. Tất cả quyền được bảo lưu.</p>
+            <p>&copy; 2026 <strong>Shoes Sneaker</strong>. Tất cả quyền được bảo lưu.</p>
             <div class="ss-footer__pay" aria-label="Phương thức thanh toán">
-                <span class="ss-muted">Thanh toán:</span>
+                <span class="ss-muted">Thanh toán</span>
                 <i class="fab fa-cc-visa" aria-hidden="true"></i>
                 <i class="fab fa-cc-mastercard" aria-hidden="true"></i>
                 <i class="fab fa-cc-paypal" aria-hidden="true"></i>
@@ -91,4 +108,8 @@
 <c:if test="${empty ssAppJsLoaded}">
     <c:set var="ssAppJsLoaded" value="1" scope="request" />
     <script src="${ssCtx}/js/app.js" data-ctx="${ssCtx}"></script>
+</c:if>
+<c:if test="${empty ssButtonJsLoaded}">
+    <c:set var="ssButtonJsLoaded" value="1" scope="request" />
+    <script src="${ssCtx}/js/button.js"></script>
 </c:if>
